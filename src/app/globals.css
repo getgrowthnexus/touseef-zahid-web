@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #fbfaf8;
+  --color-surface: #ffffff;
+  --color-primary: #3b35c9;
+  --color-primaryDark: #2d2899;
+  --color-text: #1a1714;
+  --color-textSec: #6b625c;
+  --color-outline: #e8e4de;
+  --color-container: #eeedfb;
+  --color-dark: #211c3d;
+  --color-footer: #16121e;
+  --color-online: #2e9e6b;
+
+  --font-heading: var(--font-syne), "Syne", sans-serif;
+  --font-body: var(--font-inter), Inter, sans-serif;
+  --font-label: var(--font-montserrat), Montserrat, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+}
+
+@layer components {
+  /* Scroll-reveal: IntersectionObserver adds .tz-revealed (threshold 0.12, one-shot). */
+  .tz-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  .tz-reveal.tz-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (scripting: none) {
+    .tz-reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Section horizontal padding: 80px desktop → 40px tablet → 24px mobile. */
+  .tz-pad {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+  @media (max-width: 1024px) {
+    .tz-pad {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tz-pad {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+}
