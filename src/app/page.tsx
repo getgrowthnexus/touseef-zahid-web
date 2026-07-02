@@ -4,6 +4,7 @@ import About from "@/components/home/About";
 import Numbers from "@/components/home/Numbers";
 import Services from "@/components/home/Services";
 import Work from "@/components/home/Work";
+import Contact from "@/components/home/Contact";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Numbers />
       <Services />
       <Work />
+      <Contact />
     </main>
   );
 }
