@@ -147,4 +147,54 @@
       display: none;
     }
   }
+
+  /* Hero portrait float. */
+  .tz-float {
+    animation: tz-float 6s ease-in-out infinite;
+  }
+
+  /* Capabilities marquee — two identical track halves, so -50% loops seamlessly. */
+  .tz-marquee-track {
+    animation: tz-marquee 32s linear infinite;
+  }
+
+  .tz-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Availability / online dot pulse. */
+  .tz-dot-pulse {
+    animation: tz-dot-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes tz-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes tz-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tz-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(46, 158, 107, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0);
+  }
 }
