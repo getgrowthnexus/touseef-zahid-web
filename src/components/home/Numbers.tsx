@@ -57,7 +57,7 @@ export default function Numbers() {
         <div className="tz-reveal">
           <div className="mb-5 h-0.5 w-4 bg-primary" />
           <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-[rgba(255,255,255,0.65)]">
-            02 — Proof
+            Proof
           </p>
           <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em] text-white">
             The numbers carry it.
