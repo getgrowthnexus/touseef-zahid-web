@@ -21,6 +21,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* anchored sections clear the sticky navbar */
     -webkit-font-smoothing: antialiased;
   }
 
@@ -70,6 +71,80 @@
     .tz-pad {
       padding-left: 24px;
       padding-right: 24px;
+    }
+  }
+
+  /* Nav link — the signature indigo underline, wiping left → right. */
+  .tz-navlink {
+    position: relative;
+    color: var(--color-text);
+    transition: color 0.18s ease;
+  }
+
+  .tz-navlink::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tz-navlink:hover,
+  .tz-navlink:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .tz-navlink:hover::after,
+  .tz-navlink:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Custom cursor — dot follows instantly, ring lerps behind (desktop only). */
+  .tz-cursor-dot,
+  .tz-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 999px;
+  }
+
+  .tz-cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: var(--color-primary);
+  }
+
+  .tz-cursor-ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1.5px solid rgba(59, 53, 201, 0.5);
+    transition:
+      width 0.25s ease,
+      height 0.25s ease,
+      margin 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  body.hov .tz-cursor-ring {
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+    border-color: rgba(59, 53, 201, 0.85);
+  }
+
+  @media (pointer: coarse) {
+    .tz-cursor-dot,
+    .tz-cursor-ring {
+      display: none;
     }
   }
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat, Syne } from "next/font/google";
+import PublicShell from "@/components/site/PublicShell";
 import "./globals.css";
 
 const syne = Syne({
@@ -230,7 +231,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <PublicShell>{children}</PublicShell>
       </body>
     </html>
   );
