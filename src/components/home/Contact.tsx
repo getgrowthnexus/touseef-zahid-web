@@ -59,6 +59,8 @@ type Fields = {
   email: string;
   projectType: string;
   message: string;
+  /* Honeypot — hidden from real users, only bots fill it. */
+  company: string;
 };
 
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
@@ -68,6 +70,7 @@ const EMPTY_FIELDS: Fields = {
   email: "",
   projectType: PROJECT_TYPES[0],
   message: "",
+  company: "",
 };
 
 function validate(fields: Fields): FieldErrors {
@@ -86,6 +89,7 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">(
     "idle",
   );
+  const [submitError, setSubmitError] = useState(false);
 
   const setField =
     (key: keyof Fields) =>
@@ -95,23 +99,37 @@ export default function Contact() {
       >,
     ) => {
       setFields((f) => ({ ...f, [key]: e.target.value }));
-      if (key !== "projectType")
+      if (key !== "projectType" && key !== "company")
         setErrors((prev) => ({ ...prev, [key]: undefined }));
     };
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const nextErrors = validate(fields);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    // TODO Phase 3: replace simulated submit with real POST to /api/contact
-    // (Supabase insert + Resend). Keep the submitting/success states as-is.
     setStatus("submitting");
-    window.setTimeout(() => {
+    setSubmitError(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fields.name,
+          email: fields.email,
+          project_type: fields.projectType,
+          message: fields.message,
+          company: fields.company,
+        }),
+      });
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
       setStatus("success");
       setFields(EMPTY_FIELDS);
-    }, 600);
+    } catch {
+      setStatus("idle");
+      setSubmitError(true);
+    }
   }
 
   const errorText = (message?: string) =>
@@ -222,6 +240,24 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
+                {/* Honeypot — offscreen (not display:none, which some bots
+                    detect). Real users never see or tab into it. */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="contact-company">Company</label>
+                  <input
+                    id="contact-company"
+                    name="company"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={fields.company}
+                    onChange={setField("company")}
+                  />
+                </div>
+
                 <div className="grid grid-cols-2 gap-5 max-[640px]:grid-cols-1">
                   <div>
                     <label htmlFor="contact-name" className={LABEL_CLASS}>
@@ -298,6 +334,16 @@ export default function Contact() {
                   />
                   {errorText(errors.message)}
                 </div>
+
+                {submitError && (
+                  <p
+                    className="mt-5 text-[14px] leading-[1.6]"
+                    style={{ color: ERROR_COLOR }}
+                    role="alert"
+                  >
+                    Something went wrong — please email me directly.
+                  </p>
+                )}
 
                 <button
                   type="submit"
