@@ -16,11 +16,19 @@ export default function Numbers() {
     const el = sectionRef.current;
     if (!el) return;
 
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     let raf = 0;
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting) return;
         observer.disconnect();
+        if (reduced) {
+          setValues(STATS.map((s) => s.target));
+          return;
+        }
         const start = performance.now();
         const tick = (now: number) => {
           const p = Math.min((now - start) / 1500, 1);
@@ -43,23 +51,23 @@ export default function Numbers() {
     <section
       ref={sectionRef}
       id="numbers"
-      className="tz-pad relative overflow-hidden bg-dark py-24 max-[640px]:py-16"
+      className="tz-pad relative overflow-hidden bg-brown py-24 max-[640px]:py-16"
     >
+      {/* Ghost numeral bleeding off the band's right edge. */}
       <div
         aria-hidden
-        className="absolute -right-40 -top-40 h-[560px] w-[560px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(59,53,201,0.35) 0%, transparent 60%)",
-        }}
-      />
+        className="tz-ghost absolute -bottom-8 -right-6 text-[clamp(160px,20vw,300px)]"
+      >
+        200+
+      </div>
+
       <div className="relative mx-auto w-full max-w-[1200px]">
         <div className="tz-reveal">
-          <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-[rgba(255,255,255,0.65)]">
+          <div className="mb-5 h-0.5 w-4 bg-accent2" />
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-accent2">
             Proof
           </p>
-          <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em] text-white">
+          <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em] text-paper">
             The numbers carry it.
           </h2>
         </div>
@@ -70,16 +78,16 @@ export default function Numbers() {
               key={stat.label}
               className={
                 i > 0
-                  ? "border-l border-[rgba(255,255,255,0.10)] pl-10 max-[640px]:mt-8 max-[640px]:border-l-0 max-[640px]:border-t max-[640px]:pl-0 max-[640px]:pt-8"
+                  ? "border-l border-line pl-10 max-[640px]:mt-8 max-[640px]:border-l-0 max-[640px]:border-t max-[640px]:pl-0 max-[640px]:pt-8"
                   : "pr-10"
               }
             >
-              <div className="border-l-2 border-primary pl-5">
-                <div className="font-heading text-[clamp(34px,4vw,48px)] font-bold leading-none text-white">
+              <div className="border-l-2 border-accent pl-5">
+                <div className="font-heading text-[clamp(40px,4.6vw,64px)] font-bold leading-none text-paper">
                   {values[i]}
-                  <span>{stat.suffix}</span>
+                  <span className="text-accent2">{stat.suffix}</span>
                 </div>
-                <div className="mt-3 font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-[rgba(255,255,255,0.6)]">
+                <div className="mt-3 font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-grey">
                   {stat.label}
                 </div>
               </div>

@@ -5,7 +5,7 @@ const ICON_PROPS = {
   height: 24,
   viewBox: "0 0 24 24",
   fill: "none",
-  stroke: "#3B35C9",
+  stroke: "currentColor",
   strokeWidth: 1.8,
   strokeLinecap: "round",
   strokeLinejoin: "round",
@@ -87,48 +87,60 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="tz-pad bg-bg py-[110px] max-[640px]:py-16">
-      <div className="mx-auto w-full max-w-[1200px]">
+    <section
+      id="services"
+      className="tz-pad relative overflow-hidden bg-ink py-[110px] max-[640px]:py-16"
+    >
+      <div
+        aria-hidden
+        className="tz-ghost absolute -right-6 -top-12 text-[clamp(200px,26vw,380px)]"
+      >
+        02
+      </div>
+
+      <div className="relative mx-auto w-full max-w-[1200px]">
         <div className="tz-reveal">
-          <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
+          <div className="mb-5 h-0.5 w-4 bg-accent" />
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-accent2">
             02 — Services
           </p>
-          <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em]">
-            Built for <em className="not-italic text-primary">results.</em>
+          <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em] text-paper">
+            Built for <em className="not-italic text-accent2">results.</em>
           </h2>
-          <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.7] text-textSec">
+          <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.7] text-grey">
             Six engagements I take on most often — each one carried from first
             brief to launch.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-3 gap-6 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1">
+        {/* A ledger, not a card grid: hairline rows, index, title, brief, mark. */}
+        <ol className="mt-14 border-t border-line">
           {SERVICES.map((service, i) => (
-            <div
+            <li
               key={service.title}
-              className="tz-reveal"
+              className="tz-reveal border-b border-line"
               style={{ transitionDelay: `${i * 60}ms` }}
             >
-              <article className="h-full rounded-[4px] border border-outline bg-surface p-8 transition-[transform,box-shadow] duration-300 ease-[ease] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(26,23,20,0.16)]">
-                <div className="flex items-start justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-[4px] bg-container">
-                    {service.icon}
-                  </div>
-                  <span className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-textSec">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-6 font-heading text-[22px] font-semibold tracking-[-0.01em]">
+              <article className="group grid grid-cols-[72px_1.1fr_1.6fr_48px] items-baseline gap-x-8 py-8 transition-colors duration-300 hover:bg-panel max-[900px]:grid-cols-[56px_1fr_48px] max-[640px]:grid-cols-[44px_1fr] max-[640px]:gap-x-4 max-[640px]:py-6">
+                <span className="font-heading text-[15px] font-semibold text-accent transition-colors duration-300 group-hover:text-accent2">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-heading text-[22px] font-semibold tracking-[-0.01em] text-paper max-[900px]:col-span-1">
                   {service.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-[1.7] text-textSec">
+                <p className="text-[15px] leading-[1.7] text-grey max-[900px]:col-start-2 max-[900px]:mt-2 max-[640px]:col-start-2">
                   {service.description}
                 </p>
+                <span
+                  aria-hidden
+                  className="flex h-11 w-11 -translate-y-1 items-center justify-center self-center rounded-[2px] border border-line text-accent2 transition-[border-color,transform] duration-300 group-hover:-translate-y-2 group-hover:border-accent max-[900px]:col-start-3 max-[900px]:row-start-1 max-[640px]:hidden"
+                >
+                  {service.icon}
+                </span>
               </article>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

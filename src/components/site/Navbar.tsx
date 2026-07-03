@@ -23,8 +23,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-outline bg-[rgba(251,250,248,0.97)] backdrop-blur-[12px] ${
-        scrolled ? "shadow-[0_4px_20px_rgba(26,23,20,0.07)]" : ""
+      className={`sticky top-0 z-50 border-b border-line bg-[rgba(10,10,10,0.92)] backdrop-blur-[12px] ${
+        scrolled ? "shadow-[0_4px_20px_rgba(0,0,0,0.4)]" : ""
       }`}
     >
       <nav
@@ -35,9 +35,9 @@ export default function Navbar() {
       >
         <a
           href="#top"
-          className="font-heading text-[19px] font-semibold tracking-[-0.01em] text-text"
+          className="font-heading text-[19px] font-semibold tracking-[-0.01em] text-paper"
         >
-          Touseef Zahid<span className="text-primary">.</span>
+          Touseef Zahid<span className="text-accent">.</span>
         </a>
 
         <div className="flex items-center gap-10">
@@ -56,7 +56,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="rounded-[4px] bg-primary px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-primaryDark max-[900px]:hidden"
+            className="rounded-[2px] border border-accent px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-accent2 transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-paper max-[900px]:hidden"
           >
             Book a Consultation
           </a>
@@ -71,13 +71,13 @@ export default function Navbar() {
           >
             <span
               aria-hidden
-              className={`absolute h-[1.5px] w-[22px] bg-text transition-transform duration-300 ${
+              className={`absolute h-[1.5px] w-[22px] bg-paper transition-transform duration-300 ${
                 open ? "rotate-45" : "-translate-y-1"
               }`}
             />
             <span
               aria-hidden
-              className={`absolute h-[1.5px] w-[22px] bg-text transition-transform duration-300 ${
+              className={`absolute h-[1.5px] w-[22px] bg-paper transition-transform duration-300 ${
                 open ? "-rotate-45" : "translate-y-1"
               }`}
             />
@@ -87,20 +87,20 @@ export default function Navbar() {
 
       <div
         id="tz-mobile-menu"
-        className={`absolute inset-x-0 top-full hidden overflow-hidden bg-[rgba(251,250,248,0.97)] backdrop-blur-[12px] [transition:grid-template-rows_0.32s_ease] max-[900px]:grid ${
+        className={`absolute inset-x-0 top-full hidden overflow-hidden bg-[rgba(10,10,10,0.96)] backdrop-blur-[12px] [transition:grid-template-rows_0.32s_ease] max-[900px]:grid ${
           open
-            ? "grid-rows-[1fr] border-b border-outline shadow-[0_4px_20px_rgba(26,23,20,0.07)]"
+            ? "grid-rows-[1fr] border-b border-line shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
             : "grid-rows-[0fr]"
         }`}
       >
         <div className="overflow-hidden">
           <ul className="tz-pad flex flex-col py-3">
             {NAV_LINKS.map((link) => (
-              <li key={link.href} className="border-b border-outline/60">
+              <li key={link.href} className="border-b border-line/60">
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-4 font-label text-xs font-semibold uppercase tracking-[0.1em] text-text transition-colors duration-[180ms] hover:text-primary"
+                  className="block py-4 font-label text-xs font-semibold uppercase tracking-[0.1em] text-paper transition-colors duration-[180ms] hover:text-accent2"
                 >
                   {link.label}
                 </a>
@@ -110,7 +110,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="inline-block rounded-[4px] bg-primary px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-primaryDark"
+                className="inline-block rounded-[2px] border border-accent px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-accent2 transition-colors duration-200 hover:bg-accent hover:text-paper"
               >
                 Book a Consultation
               </a>
