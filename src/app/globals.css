@@ -167,13 +167,9 @@
     }
   }
 
-  /* Capabilities marquee — two identical track halves, -50% loops seamlessly. */
-  .tz-marquee-track {
-    animation: tz-marquee 44s linear infinite;
-  }
-
-  .tz-marquee-track:hover {
-    animation-play-state: paused;
+  /* Blinking caret — the "currently building" heading's live cursor. */
+  .tz-caret {
+    animation: tz-caret 1.1s steps(2, jump-none) infinite;
   }
 
   /* Availability dot pulse. */
@@ -190,7 +186,7 @@
       scroll-behavior: auto;
     }
 
-    .tz-marquee-track,
+    .tz-caret,
     .tz-dot-pulse {
       animation: none;
     }
@@ -206,12 +202,12 @@
   }
 }
 
-@keyframes tz-marquee {
+@keyframes tz-caret {
   from {
-    transform: translateX(0);
+    opacity: 1;
   }
   to {
-    transform: translateX(-50%);
+    opacity: 0;
   }
 }
 

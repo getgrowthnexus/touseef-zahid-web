@@ -1,10 +1,13 @@
 "use client";
 
+import Clock from "./Clock";
+
 const QUICK_LINKS = [
   { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
+  { label: "Story", href: "#story" },
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
+  { label: "Now", href: "#now" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -81,8 +84,10 @@ export default function Footer() {
           <p className="text-[13px] text-greyDeep">
             © {new Date().getFullYear()} Touseef Zahid. All rights reserved.
           </p>
+          {/* The site signs off the way it opened — with local time. */}
           <p className="font-label text-[10px] font-semibold uppercase tracking-[0.22em] text-greyDeep">
-            Founder, Growth Nexus
+            Karachi, Pakistan ·{" "}
+            <Clock timeZone="Asia/Karachi" className="text-grey tabular-nums" />
           </p>
         </div>
       </div>

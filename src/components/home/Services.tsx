@@ -56,15 +56,15 @@ export default function Services() {
       id="services"
       className="tz-pad relative overflow-hidden bg-ink py-32 text-paper max-[640px]:py-20"
     >
-      <GhostNumeral n="03" className="-top-8 right-[-0.05em] text-paper/[0.04]" />
+      <GhostNumeral n="04" className="-top-8 right-[-0.05em] text-paper/[0.04]" />
 
       <div className="relative mx-auto w-full max-w-[1400px]">
         <Reveal>
           <p className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-greyDeep">
-            03 — Services
+            04 — Services
           </p>
           <h2 className="mt-6 max-w-[16ch] font-heading text-[clamp(36px,4.2vw,64px)] font-bold leading-[1.05] tracking-[-0.02em]">
-            <WordReveal text="Built for results." />
+            <WordReveal text="What I take on." />
           </h2>
           <p className="mt-6 max-w-[52ch] text-[15px] leading-[1.7] text-grey">
             Six engagements I take on most often — each one carried from first

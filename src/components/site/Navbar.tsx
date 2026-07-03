@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { lenisStore } from "./lenis";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
+  { label: "Story", href: "#story" },
   { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "Now", href: "#now" },
   { label: "Contact", href: "#contact" },
 ];
 

@@ -80,6 +80,59 @@ export function WordReveal({
   );
 }
 
+/* Per-character staggered reveal — letters rise out of a clipped line.
+   For short display strings (the hero name); words keep their own clip
+   spans so wrapping never splits a glyph mid-line. */
+export function CharReveal({
+  text,
+  delay = 0,
+  className,
+}: {
+  text: string;
+  delay?: number;
+  className?: string;
+}) {
+  const words = text.split(" ");
+  return (
+    <motion.span
+      className={className}
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: 0.032, delayChildren: delay },
+        },
+      }}
+      aria-label={text}
+    >
+      {words.map((word, wi) => (
+        <span
+          key={`${word}-${wi}`}
+          aria-hidden
+          className="inline-block whitespace-nowrap"
+        >
+          {word.split("").map((char, ci) => (
+            <span
+              key={`${char}-${ci}`}
+              className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]"
+            >
+              <motion.span
+                className="inline-block"
+                variants={{ hidden: { y: "112%" }, visible: { y: "0%" } }}
+                transition={{ duration: 0.7, ease: EASE }}
+              >
+                {char}
+              </motion.span>
+            </span>
+          ))}
+          {wi < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </motion.span>
+  );
+}
+
 /* Magnetic hover — the wrapped element lerps toward the pointer. */
 export function Magnetic({
   children,

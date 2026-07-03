@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import CustomCursor from "./CustomCursor";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import ScrollProgress from "./ScrollProgress";
 import { lenisStore } from "./lenis";
 
 export default function PublicShell({
@@ -51,6 +52,7 @@ export default function PublicShell({
   return (
     <MotionConfig reducedMotion="user">
       <CustomCursor />
+      <ScrollProgress />
       <Navbar />
       {children}
       <Footer />

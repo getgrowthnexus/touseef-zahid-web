@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Clock from "@/components/site/Clock";
 import {
   GhostNumeral,
   Magnetic,
@@ -126,12 +127,22 @@ export default function Contact() {
       id="contact"
       className="tz-pad relative overflow-hidden bg-ink py-32 text-paper max-[640px]:py-20"
     >
-      <GhostNumeral n="05" className="-top-8 right-[-0.05em] text-paper/[0.04]" />
+      <GhostNumeral n="06" className="-top-8 right-[-0.05em] text-paper/[0.04]" />
 
       <div className="relative mx-auto w-full max-w-[1400px]">
         <Reveal>
           <p className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-greyDeep">
-            05 — Contact
+            06 — Contact
+          </p>
+          <p className="mt-8 flex items-center gap-3">
+            <span
+              aria-hidden
+              className="tz-dot-pulse h-1.5 w-1.5 rounded-full bg-paper"
+            />
+            <span className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-grey">
+              Open for collaborations — Karachi{" "}
+              <Clock timeZone="Asia/Karachi" className="text-paper tabular-nums" />
+            </span>
           </p>
           <h2 className="mt-6 max-w-[12ch] font-heading text-[clamp(44px,7vw,110px)] font-bold leading-[1.02] tracking-[-0.03em]">
             <WordReveal text="Let's build something real." />
