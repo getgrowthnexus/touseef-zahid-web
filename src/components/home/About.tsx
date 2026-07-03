@@ -1,6 +1,14 @@
 "use client";
 
-const PILLS = [
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef } from "react";
+import {
+  GhostNumeral,
+  Reveal,
+  WordReveal,
+} from "@/components/motion/primitives";
+
+const CAPABILITIES = [
   "Brand & Identity",
   "Next.js & React",
   "WordPress & Shopify",
@@ -43,68 +51,119 @@ const TIMELINE = [
 ];
 
 export default function About() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.85", "end 0.4"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 28 });
+
   return (
-    <section id="about" className="tz-pad py-[110px] max-[640px]:py-16">
-      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-12 items-start gap-x-16 gap-y-14 max-[900px]:grid-cols-1">
-        <div className="col-span-5 max-[900px]:col-auto">
-          <div className="sticky top-[120px] max-[900px]:static">
-            <div className="tz-reveal">
-              <div className="mb-5 h-0.5 w-4 bg-primary" />
-              <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
-                01 — About
-              </p>
-              <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em]">
-                The work, and the{" "}
-                <em className="not-italic text-primary">thinking</em> behind
-                it.
-              </h2>
-              <p className="mt-5 max-w-[46ch] text-[15px] leading-[1.7] text-textSec">
+    <section
+      id="about"
+      className="tz-light tz-pad relative overflow-hidden bg-paper py-32 text-ink max-[640px]:py-20"
+    >
+      <GhostNumeral n="01" className="-top-10 right-[-0.05em] text-ink/[0.05]" />
+
+      <div className="relative mx-auto w-full max-w-[1400px]">
+        <div className="grid grid-cols-12 gap-x-12 gap-y-12 max-[900px]:grid-cols-1">
+          <div className="col-span-5 max-[900px]:col-auto">
+            <div className="sticky top-32 max-[900px]:static">
+              <Reveal>
+                <p className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-greyDeep">
+                  01 — About
+                </p>
+                <h2 className="mt-6 font-heading text-[clamp(36px,4.2vw,64px)] font-bold leading-[1.05] tracking-[-0.02em]">
+                  <WordReveal text="The work, and the thinking behind it." />
+                </h2>
+              </Reveal>
+            </div>
+          </div>
+
+          <div className="col-span-6 col-start-8 max-[900px]:col-auto max-[900px]:col-start-auto">
+            <Reveal delay={0.1}>
+              <p className="max-w-[52ch] text-[17px] leading-[1.8] text-[#3d3d3d]">
                 Founder of Growth Nexus, and still hands-on with the work. I
                 take a small number of projects at a time and carry each one
                 from first brief to launch — strategy, design, and the
                 engineering underneath. The short version of how I got here is
-                on the right; the longer version shows up in the work itself.
+                below; the longer version shows up in the work itself.
               </p>
-            </div>
-            <div className="tz-reveal mt-8 flex flex-wrap gap-2.5 [transition-delay:80ms]">
-              {PILLS.map((pill) => (
-                <span
-                  key={pill}
-                  className="rounded-[4px] border border-outline px-3.5 py-2 text-xs font-medium text-text transition-colors duration-200 hover:bg-container hover:text-primary"
-                >
-                  {pill}
-                </span>
-              ))}
-            </div>
+            </Reveal>
+            <Reveal delay={0.18} className="mt-12">
+              <p className="font-label text-[10px] font-semibold uppercase tracking-[0.22em] text-greyDeep">
+                Capabilities
+              </p>
+              <ul className="mt-4 grid grid-cols-2 gap-x-10 max-[480px]:grid-cols-1">
+                {CAPABILITIES.map((item) => (
+                  <li
+                    key={item}
+                    className="border-t border-hairlineLight py-3 text-[14px] text-ink"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
 
-        <div className="col-span-7 max-[900px]:col-auto">
-          <div className="relative">
-            <div
-              aria-hidden
-              className="absolute bottom-2 left-1 top-2 w-px bg-outline"
+        {/* Story timeline — scroll-linked progress line, horizontal on
+            desktop, vertical on mobile. */}
+        <div ref={timelineRef} className="mt-32 max-[900px]:mt-16">
+          <div className="relative max-[900px]:hidden">
+            <div className="absolute inset-x-0 top-0 h-px bg-ink/10" />
+            <motion.div
+              style={{ scaleX: progress }}
+              className="absolute inset-x-0 top-0 h-px origin-left bg-ink"
+            />
+            <ol className="grid grid-cols-5 gap-x-8 pt-12">
+              {TIMELINE.map((node, i) => (
+                <li key={node.label} className="relative">
+                  <span
+                    aria-hidden
+                    className="absolute -top-12 left-0 mt-[-3.5px] h-[7px] w-[7px] rotate-45 bg-ink"
+                  />
+                  <Reveal delay={i * 0.08} y={24}>
+                    <p className="font-label text-[10px] font-semibold uppercase tracking-[0.18em] text-greyDeep">
+                      {node.label}
+                    </p>
+                    <h3 className="mt-3 font-heading text-[19px] font-bold leading-snug tracking-[-0.01em]">
+                      {node.title}
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-[1.7] text-[#3d3d3d]">
+                      {node.description}
+                    </p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="relative hidden max-[900px]:block">
+            <div className="absolute bottom-2 left-[3px] top-1 w-px bg-ink/10" />
+            <motion.div
+              style={{ scaleY: progress }}
+              className="absolute bottom-2 left-[3px] top-1 w-px origin-top bg-ink"
             />
             <ol>
               {TIMELINE.map((node, i) => (
-                <li
-                  key={node.label}
-                  className="tz-reveal relative pb-12 pl-10 last:pb-0"
-                  style={{ transitionDelay: `${i * 80}ms` }}
-                >
+                <li key={node.label} className="relative pb-12 pl-9 last:pb-0">
                   <span
                     aria-hidden
-                    className="absolute left-0 top-[5px] h-[9px] w-[9px] rounded-full bg-primary ring-4 ring-bg"
+                    className="absolute left-0 top-[7px] h-[7px] w-[7px] rotate-45 bg-ink"
                   />
-                  <p className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-textSec">
-                    {node.label}
-                  </p>
-                  <h3 className="mt-2 font-heading text-lg font-semibold tracking-[-0.01em]">
-                    {node.title}
-                  </h3>
-                  <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.7] text-textSec">
-                    {node.description}
-                  </p>
+                  <Reveal delay={i * 0.06} y={24}>
+                    <p className="font-label text-[10px] font-semibold uppercase tracking-[0.18em] text-greyDeep">
+                      {node.label}
+                    </p>
+                    <h3 className="mt-2 font-heading text-[19px] font-bold leading-snug tracking-[-0.01em]">
+                      {node.title}
+                    </h3>
+                    <p className="mt-2 max-w-[52ch] text-[14px] leading-[1.7] text-[#3d3d3d]">
+                      {node.description}
+                    </p>
+                  </Reveal>
                 </li>
               ))}
             </ol>

@@ -1,6 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { motion, useScroll } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { EASE, Magnetic, WordReveal } from "@/components/motion/primitives";
+
+/* The canvas loads after the LCP text has painted. */
+const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
 const STATS = [
   { target: 4, suffix: "+", label: "Years" },
@@ -9,9 +15,23 @@ const STATS = [
   { target: 80, suffix: "%", label: "Repeat Clients" },
 ];
 
+/* Hairline dividers for the 4-up strip (2-up at ≤640px). */
+const STAT_BORDERS = [
+  "",
+  "border-l border-hairline",
+  "min-[641px]:border-l border-hairline max-[640px]:border-t",
+  "border-l border-hairline max-[640px]:border-t",
+];
+
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState(() => STATS.map(() => 0));
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
 
   useEffect(() => {
     const el = statsRef.current;
@@ -22,6 +42,11 @@ export default function Hero() {
       (entries) => {
         if (!entries[0].isIntersecting) return;
         observer.disconnect();
+        /* Reduced motion: jump straight to the final numbers. */
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setValues(STATS.map((s) => s.target));
+          return;
+        }
         const start = performance.now();
         const tick = (now: number) => {
           const p = Math.min((now - start) / 1300, 1);
@@ -41,102 +66,100 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="top" className="tz-pad flex min-h-[88vh] items-center">
-      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-12 items-center gap-x-12 gap-y-16 py-16 max-[900px]:grid-cols-1">
-        <div className="col-span-7 max-[900px]:col-auto">
-          <div className="tz-reveal">
-            <div className="mb-5 h-0.5 w-4 bg-primary" />
-            <div className="flex items-center gap-2.5">
-              <span className="tz-dot-pulse h-2 w-2 rounded-full bg-online" />
-              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-textSec">
-                Open for Collaborations
-              </span>
-            </div>
-            <h1 className="mt-6 font-heading text-[clamp(44px,5.5vw,76px)] font-extrabold leading-[1.05] tracking-[-0.02em] max-[640px]:text-[40px] max-[480px]:text-[34px]">
-              Touseef Zahid<span className="text-primary">.</span>
-            </h1>
-            <p className="mt-4 font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-text">
-              Freelancer <span className="text-textSec">·</span> Entrepreneur{" "}
-              <span className="text-textSec">·</span> Founder of Growth Nexus
-            </p>
-          </div>
+    <section
+      ref={sectionRef}
+      id="top"
+      className="relative flex min-h-svh flex-col overflow-hidden bg-ink text-paper"
+    >
+      <motion.div
+        className="absolute inset-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.6, delay: 0.3, ease: "easeOut" }}
+      >
+        <HeroScene scrollProgress={scrollYProgress} />
+      </motion.div>
 
-          <div className="tz-reveal [transition-delay:80ms]">
-            <p className="mt-6 max-w-[46ch] text-lg leading-[1.7] text-textSec">
+      <div className="tz-pad relative z-10 flex flex-1 flex-col justify-center pb-16 pt-36 max-[640px]:pt-28">
+        <div className="mx-auto w-full max-w-[1400px]">
+          <motion.div
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <span className="tz-dot-pulse h-1.5 w-1.5 rounded-full bg-paper" />
+            <span className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-grey">
+              Open for collaborations
+            </span>
+          </motion.div>
+
+          <h1 className="mt-8 max-w-[12ch] font-heading text-[clamp(64px,10vw,160px)] font-extrabold leading-[0.95] tracking-[-0.03em]">
+            <WordReveal text="Touseef Zahid." delay={0.15} />
+          </h1>
+
+          <motion.p
+            className="mt-7 font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-grey"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+          >
+            Freelancer <span className="text-greyDeep">/</span> Entrepreneur{" "}
+            <span className="text-greyDeep">/</span> Founder of Growth Nexus
+          </motion.p>
+
+          {/* Offset editorial column — deliberately off the left edge. */}
+          <motion.div
+            className="ml-[38%] mt-16 max-w-[46ch] max-[900px]:ml-0 max-[900px]:mt-12"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.85, ease: EASE }}
+          >
+            <p className="text-[17px] leading-[1.75] text-grey">
               I design and build digital products end to end — brand, website,
-              and the platform behind it. Fewer clients, deeper work, results
-              that hold up.
+              and the platform behind it. Fewer clients, deeper work.
             </p>
-            <div className="mt-9 flex items-center gap-4 max-[640px]:flex-col max-[640px]:items-stretch">
-              <a
-                href="#contact"
-                className="rounded-[4px] bg-primary px-7 py-[14px] text-center font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-primaryDark"
-              >
-                Book a Consultation
-              </a>
+            <div className="mt-9 flex items-center gap-10 max-[480px]:flex-col max-[480px]:items-start max-[480px]:gap-6">
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="tz-link py-2 font-label text-xs font-bold uppercase tracking-[0.18em] text-paper"
+                >
+                  Start a project&ensp;
+                  <span aria-hidden className="inline-block">
+                    ↗
+                  </span>
+                </a>
+              </Magnetic>
               <a
                 href="#work"
-                className="rounded-[4px] border border-text px-7 py-[14px] text-center font-label text-xs font-semibold uppercase tracking-[0.1em] text-text transition-colors duration-200 hover:bg-text hover:text-white"
+                className="tz-link py-2 font-label text-xs font-semibold uppercase tracking-[0.18em] text-grey transition-colors duration-200 hover:text-paper"
               >
-                View Work
+                View selected work
               </a>
             </div>
-          </div>
+          </motion.div>
+        </div>
+      </div>
 
-          <div
-            ref={statsRef}
-            className="tz-reveal mt-14 grid grid-cols-4 gap-6 max-[640px]:grid-cols-2 max-[640px]:gap-y-8 [transition-delay:160ms]"
-          >
+      {/* Hairline stat strip pinned to the hero's bottom edge. */}
+      <div ref={statsRef} className="relative z-10 border-t border-hairline">
+        <div className="tz-pad">
+          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-4 max-[640px]:grid-cols-2">
             {STATS.map((stat, i) => (
-              <div key={stat.label} className="border-l-2 border-primary pl-4">
-                <div className="font-heading text-[34px] font-bold leading-none">
+              <div
+                key={stat.label}
+                className={`py-6 ${i === 0 ? "" : "pl-8 max-[640px]:pl-5"} ${STAT_BORDERS[i]}`}
+              >
+                <div className="font-heading text-[clamp(24px,2.4vw,36px)] font-bold leading-none">
                   {values[i]}
-                  <span className="text-primary">{stat.suffix}</span>
+                  <span className="text-grey">{stat.suffix}</span>
                 </div>
-                <div className="mt-2 font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-textSec">
+                <div className="mt-2 font-label text-[10px] font-semibold uppercase tracking-[0.18em] text-greyDeep">
                   {stat.label}
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-
-        <div className="tz-reveal col-span-5 max-[900px]:col-auto [transition-delay:80ms]">
-          <div className="relative ml-auto w-full max-w-[440px] max-[900px]:mx-auto">
-            <div
-              aria-hidden
-              className="absolute -inset-14"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(59,53,201,0.35) 0%, transparent 60%)",
-              }}
-            />
-            <div
-              aria-hidden
-              className="absolute -right-4 -top-4 h-[120px] w-[120px] border-r border-t border-outline"
-            />
-            <div className="tz-float relative overflow-hidden rounded-[4px] bg-container shadow-[0_24px_48px_-16px_rgba(26,23,20,0.18)]">
-              {/* Hero portrait stays in colour at rest — the §6.4 exception. */}
-              <img
-                src="/tz-portrait.jpg"
-                alt="Touseef Zahid — freelancer, entrepreneur, founder of Growth Nexus"
-                className="block aspect-[4/5] w-full object-cover"
-              />
-              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-outline bg-[rgba(255,255,255,0.92)] px-3 py-1.5 backdrop-blur-[14px]">
-                <span className="tz-dot-pulse h-1.5 w-1.5 rounded-full bg-online" />
-                <span className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-text">
-                  Online
-                </span>
-              </div>
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-                <span className="rounded-[4px] border border-outline bg-[rgba(255,255,255,0.92)] px-3 py-1.5 text-xs font-medium text-text backdrop-blur-[14px]">
-                  Founder · Growth Nexus
-                </span>
-                <span className="rounded-full bg-[rgba(26,23,20,0.85)] px-3 py-1.5 font-label text-[11px] font-semibold tracking-[0.05em] text-white backdrop-blur-[14px]">
-                  @onemanprophecy
-                </span>
-              </div>
-            </div>
           </div>
         </div>
       </div>

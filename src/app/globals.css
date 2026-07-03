@@ -1,17 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #fbfaf8;
-  --color-surface: #ffffff;
-  --color-primary: #3b35c9;
-  --color-primaryDark: #2d2899;
-  --color-text: #1a1714;
-  --color-textSec: #6b625c;
-  --color-outline: #e8e4de;
-  --color-container: #eeedfb;
-  --color-dark: #211c3d;
-  --color-footer: #16121e;
-  --color-online: #2e9e6b;
+  --color-ink: #0a0a0a;
+  --color-panel: #141414;
+  --color-panel2: #1e1e1e;
+  --color-paper: #fafafa;
+  --color-grey: #999999;
+  --color-greyDeep: #666666;
+  --color-hairline: rgba(255, 255, 255, 0.1);
+  --color-hairlineLight: #e5e5e5;
 
   --font-heading: var(--font-syne), "Syne", sans-serif;
   --font-body: var(--font-inter), Inter, sans-serif;
@@ -21,39 +18,48 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px; /* anchored sections clear the sticky navbar */
+    scroll-padding-top: 96px; /* anchored sections clear the fixed navbar */
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Lenis smooth scroll (initialised in PublicShell). */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
     font-family: var(--font-body);
+  }
+
+  ::selection {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Keyboard focus — white ring on dark surfaces, ink ring inside light
+     (.tz-light) sections. Form fields carry their own focus border + ring. */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+
+  .tz-light a:focus-visible,
+  .tz-light button:focus-visible,
+  .tz-light [tabindex]:focus-visible {
+    outline-color: var(--color-ink);
   }
 }
 
 @layer components {
-  /* Scroll-reveal: IntersectionObserver adds .tz-revealed (threshold 0.12, one-shot). */
-  .tz-reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
-  }
-
-  .tz-reveal.tz-revealed {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (scripting: none) {
-    .tz-reveal {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
   /* Section horizontal padding: 80px desktop → 40px tablet → 24px mobile. */
   .tz-pad {
     padding-left: 80px;
@@ -74,37 +80,49 @@
     }
   }
 
-  /* Nav link — the signature indigo underline, wiping left → right. */
-  .tz-navlink {
+  /* Underline-draw link — hairline wipes in from the left, exits right. */
+  .tz-link {
     position: relative;
-    color: var(--color-text);
-    transition: color 0.18s ease;
+    display: inline-block;
   }
 
-  .tz-navlink::after {
+  .tz-link::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -6px;
-    height: 2px;
-    background: var(--color-primary);
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
     transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: right center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .tz-navlink:hover,
-  .tz-navlink:focus-visible {
-    color: var(--color-primary);
-  }
-
-  .tz-navlink:hover::after,
-  .tz-navlink:focus-visible::after {
+  .tz-link:hover::after,
+  .tz-link:focus-visible::after {
     transform: scaleX(1);
+    transform-origin: left center;
   }
 
-  /* Custom cursor — dot follows instantly, ring lerps behind (desktop only). */
+  /* Outline display type — the ticker / footer wordmark device. */
+  .tz-stroke {
+    -webkit-text-stroke: 1px rgba(250, 250, 250, 0.5);
+    color: transparent;
+  }
+
+  /* Film-grain overlay — fixed, ~4% opacity, above content, below cursor. */
+  .tz-noise {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Custom cursor — white dot + lerping ring, inverted over light sections
+     via mix-blend difference (desktop, fine-pointer only). */
   .tz-cursor-dot,
   .tz-cursor-ring {
     position: fixed;
@@ -113,20 +131,21 @@
     z-index: 9999;
     pointer-events: none;
     border-radius: 999px;
+    mix-blend-mode: difference;
   }
 
   .tz-cursor-dot {
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;
-    background: var(--color-primary);
+    background: #fafafa;
   }
 
   .tz-cursor-ring {
     width: 34px;
     height: 34px;
     margin: -17px 0 0 -17px;
-    border: 1.5px solid rgba(59, 53, 201, 0.5);
+    border: 1px solid rgba(250, 250, 250, 0.65);
     transition:
       width 0.25s ease,
       height 0.25s ease,
@@ -135,10 +154,10 @@
   }
 
   body.hov .tz-cursor-ring {
-    width: 54px;
-    height: 54px;
-    margin: -27px 0 0 -27px;
-    border-color: rgba(59, 53, 201, 0.85);
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-color: #fafafa;
   }
 
   @media (pointer: coarse) {
@@ -148,33 +167,42 @@
     }
   }
 
-  /* Hero portrait float. */
-  .tz-float {
-    animation: tz-float 6s ease-in-out infinite;
-  }
-
-  /* Capabilities marquee — two identical track halves, so -50% loops seamlessly. */
+  /* Capabilities marquee — two identical track halves, -50% loops seamlessly. */
   .tz-marquee-track {
-    animation: tz-marquee 32s linear infinite;
+    animation: tz-marquee 44s linear infinite;
   }
 
   .tz-marquee-track:hover {
     animation-play-state: paused;
   }
 
-  /* Availability / online dot pulse. */
+  /* Availability dot pulse. */
   .tz-dot-pulse {
     animation: tz-dot-pulse 2.2s ease-in-out infinite;
   }
-}
 
-@keyframes tz-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
+  /* Reduced motion — everything settles to its final, static state.
+     (Counters jump straight to targets in JS, the cursor never mounts,
+     Lenis never initialises, the hero canvas renders one still frame,
+     and framer-motion is globally clamped via MotionConfig.) */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .tz-marquee-track,
+    .tz-dot-pulse {
+      animation: none;
+    }
+
+    .tz-link::after {
+      transition: none;
+    }
+
+    .tz-cursor-dot,
+    .tz-cursor-ring {
+      display: none;
+    }
   }
 }
 
@@ -189,12 +217,12 @@
 
 @keyframes tz-dot-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0.45);
+    box-shadow: 0 0 0 0 rgba(250, 250, 250, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(46, 158, 107, 0);
+    box-shadow: 0 0 0 6px rgba(250, 250, 250, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0);
+    box-shadow: 0 0 0 0 rgba(250, 250, 250, 0);
   }
 }

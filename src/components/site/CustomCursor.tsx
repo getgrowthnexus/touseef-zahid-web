@@ -1,18 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const HOVER_TARGETS = "a, button, [data-cursor]";
 
+const CURSOR_BLOCKERS = ["(pointer: coarse)", "(prefers-reduced-motion: reduce)"];
+
+function subscribe(onChange: () => void) {
+  const queries = CURSOR_BLOCKERS.map((q) => window.matchMedia(q));
+  queries.forEach((mq) => mq.addEventListener("change", onChange));
+  return () =>
+    queries.forEach((mq) => mq.removeEventListener("change", onChange));
+}
+
+function getSnapshot() {
+  return CURSOR_BLOCKERS.every((q) => !window.matchMedia(q).matches);
+}
+
 export default function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
+  /* Desktop, fine-pointer, motion-ok only; false during SSR/hydration. */
+  const enabled = useSyncExternalStore(subscribe, getSnapshot, () => false);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    setEnabled(true);
-  }, []);
 
   useEffect(() => {
     if (!enabled) return;

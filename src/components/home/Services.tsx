@@ -1,134 +1,145 @@
 "use client";
 
-const ICON_PROPS = {
-  width: 24,
-  height: 24,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "#3B35C9",
-  strokeWidth: 1.8,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-} as const;
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import {
+  EASE,
+  GhostNumeral,
+  Reveal,
+  WordReveal,
+} from "@/components/motion/primitives";
 
 const SERVICES = [
   {
     title: "Brand & Visual Identity",
+    tagline: "Logo, type, and colour as one system",
     description:
       "Logo, type, and colour decided as one system — so everything you ship afterwards looks like it came from the same hand.",
-    icon: (
-      <svg {...ICON_PROPS} aria-hidden>
-        <circle cx="9.5" cy="14" r="5.5" />
-        <rect x="11.5" y="4.5" width="9" height="9" rx="1" />
-      </svg>
-    ),
   },
   {
     title: "Websites & CMS",
+    tagline: "Sites built to be maintained",
     description:
       "Marketing sites and content platforms on WordPress, Shopify, or Next.js — fast, editable, and built to be maintained, not just launched.",
-    icon: (
-      <svg {...ICON_PROPS} aria-hidden>
-        <rect x="3" y="4.5" width="18" height="15" rx="1" />
-        <path d="M3 9h18" />
-        <path d="M6 6.75h.01M9 6.75h.01" />
-      </svg>
-    ),
   },
   {
     title: "Custom Development",
+    tagline: "Front ends, APIs, and databases",
     description:
       "Hand-built front ends, APIs, and the databases behind them — for the projects that grow past what themes and templates can carry.",
-    icon: (
-      <svg {...ICON_PROPS} aria-hidden>
-        <path d="m8 8-4.5 4L8 16" />
-        <path d="m16 8 4.5 4L16 16" />
-        <path d="m13.5 5.5-3 13" />
-      </svg>
-    ),
   },
   {
     title: "SaaS Products",
+    tagline: "Software people pay for",
     description:
       "Design and engineering for software people pay for — auth, billing, dashboards, and the quiet details that keep users around.",
-    icon: (
-      <svg {...ICON_PROPS} aria-hidden>
-        <path d="m12 3.5 8.5 4.75L12 13 3.5 8.25 12 3.5Z" />
-        <path d="m3.5 12.75 8.5 4.75 8.5-4.75" />
-        <path d="m3.5 16.75 8.5 4.75 8.5-4.75" />
-      </svg>
-    ),
   },
   {
     title: "IT & Agency Services",
+    tagline: "White-label capacity for agencies",
     description:
       "White-label design and development for agencies and IT teams — reliable capacity that ships under your name, to your standard.",
-    icon: (
-      <svg {...ICON_PROPS} aria-hidden>
-        <rect x="3.5" y="4" width="17" height="7" rx="1" />
-        <rect x="3.5" y="13" width="17" height="7" rx="1" />
-        <path d="M7 7.5h.01M7 16.5h.01" />
-      </svg>
-    ),
   },
   {
     title: "Long-Term Partnerships",
+    tagline: "A retained design & engineering seat",
     description:
       "A retained seat for design and engineering: an ongoing roadmap, steady releases, and someone who already knows your stack.",
-    icon: (
-      <svg {...ICON_PROPS} aria-hidden>
-        <path d="M21 12a9 9 0 1 1-2.6-6.4" />
-        <path d="M21 4v3.6h-3.6" />
-        <path d="M12 8v4.5l3 1.5" />
-      </svg>
-    ),
   },
 ];
 
 export default function Services() {
+  const [active, setActive] = useState<number | null>(null);
+
   return (
-    <section id="services" className="tz-pad bg-bg py-[110px] max-[640px]:py-16">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <div className="tz-reveal">
-          <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
-            02 — Services
+    <section
+      id="services"
+      className="tz-pad relative overflow-hidden bg-ink py-32 text-paper max-[640px]:py-20"
+    >
+      <GhostNumeral n="03" className="-top-8 right-[-0.05em] text-paper/[0.04]" />
+
+      <div className="relative mx-auto w-full max-w-[1400px]">
+        <Reveal>
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-greyDeep">
+            03 — Services
           </p>
-          <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em]">
-            Built for <em className="not-italic text-primary">results.</em>
+          <h2 className="mt-6 max-w-[16ch] font-heading text-[clamp(36px,4.2vw,64px)] font-bold leading-[1.05] tracking-[-0.02em]">
+            <WordReveal text="Built for results." />
           </h2>
-          <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.7] text-textSec">
+          <p className="mt-6 max-w-[52ch] text-[15px] leading-[1.7] text-grey">
             Six engagements I take on most often — each one carried from first
             brief to launch.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-14 grid grid-cols-3 gap-6 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1">
-          {SERVICES.map((service, i) => (
-            <div
-              key={service.title}
-              className="tz-reveal"
-              style={{ transitionDelay: `${i * 60}ms` }}
-            >
-              <article className="h-full rounded-[4px] border border-outline bg-surface p-8 transition-[transform,box-shadow] duration-300 ease-[ease] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(26,23,20,0.16)]">
-                <div className="flex items-start justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-[4px] bg-container">
-                    {service.icon}
-                  </div>
-                  <span className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-textSec">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+        <Reveal delay={0.1} className="mt-20 max-[640px]:mt-12">
+          <div
+            className="border-t border-hairline"
+            onMouseLeave={() => setActive(null)}
+          >
+            {SERVICES.map((service, i) => {
+              const isActive = active === i;
+              const isDimmed = active !== null && !isActive;
+              return (
+                <div
+                  key={service.title}
+                  className="border-b border-hairline"
+                  onMouseEnter={() => setActive(i)}
+                >
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isActive}
+                      onClick={() => setActive(isActive ? null : i)}
+                      className="grid w-full grid-cols-12 items-baseline gap-x-4 py-8 text-left max-[640px]:py-6"
+                    >
+                      <span className="col-span-1 font-label text-[11px] font-semibold tracking-[0.18em] text-greyDeep">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`col-span-6 font-heading text-[clamp(24px,3.2vw,44px)] font-bold leading-[1.05] tracking-[-0.02em] transition-colors duration-300 max-[900px]:col-span-9 ${
+                          isDimmed ? "text-greyDeep" : "text-paper"
+                        }`}
+                      >
+                        {service.title}
+                      </span>
+                      <span className="col-span-4 text-[13px] text-grey max-[900px]:hidden">
+                        {service.tagline}
+                      </span>
+                      <span
+                        aria-hidden
+                        className={`col-span-1 justify-self-end font-heading text-2xl font-light text-grey transition-transform duration-300 max-[900px]:col-span-2 ${
+                          isActive ? "rotate-45" : ""
+                        }`}
+                      >
+                        +
+                      </span>
+                    </button>
+                  </h3>
+
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        key="panel"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.45, ease: EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="grid grid-cols-12 gap-x-4 pb-10">
+                          <p className="col-span-7 col-start-2 max-w-[60ch] text-[15px] leading-[1.75] text-grey max-[900px]:col-span-11 max-[640px]:col-span-12 max-[640px]:col-start-1">
+                            {service.description}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-                <h3 className="mt-6 font-heading text-[22px] font-semibold tracking-[-0.01em]">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-[1.7] text-textSec">
-                  {service.description}
-                </p>
-              </article>
-            </div>
-          ))}
-        </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

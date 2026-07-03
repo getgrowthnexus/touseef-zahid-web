@@ -13,23 +13,23 @@ export default function Ticker() {
   return (
     <section
       aria-label="Capabilities"
-      className="flex h-16 items-center overflow-hidden border-y border-outline bg-surface"
+      className="overflow-hidden border-y border-hairline bg-ink py-10 max-[640px]:py-7"
     >
       <div className="tz-marquee-track flex w-max items-center">
         {[0, 1].map((copy) => (
-          <ul
-            key={copy}
-            aria-hidden={copy === 1}
-            className="flex items-center"
-          >
-            {ITEMS.map((item) => (
-              <li key={item} className="flex items-center">
-                <span className="whitespace-nowrap font-label text-[13px] font-semibold uppercase tracking-[0.06em] text-textSec">
+          <ul key={copy} aria-hidden={copy === 1} className="flex items-center">
+            {ITEMS.map((item, i) => (
+              <li key={item} className="flex items-center whitespace-nowrap">
+                <span
+                  className={`font-heading text-[clamp(34px,5vw,72px)] font-bold uppercase leading-none tracking-[-0.02em] ${
+                    i % 2 === 0 ? "text-paper" : "tz-stroke"
+                  }`}
+                >
                   {item}
                 </span>
                 <span
                   aria-hidden
-                  className="mx-8 h-[5px] w-[5px] rotate-45 bg-primary"
+                  className="mx-10 h-2 w-2 rotate-45 border border-hairline max-[640px]:mx-6"
                 />
               </li>
             ))}

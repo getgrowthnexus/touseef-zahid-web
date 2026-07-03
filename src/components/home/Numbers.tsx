@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GhostNumeral, Reveal } from "@/components/motion/primitives";
 
 const STATS = [
   { target: 200, suffix: "+", label: "Projects Delivered" },
@@ -21,6 +22,11 @@ export default function Numbers() {
       (entries) => {
         if (!entries[0].isIntersecting) return;
         observer.disconnect();
+        /* Reduced motion: jump straight to the final numbers. */
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setValues(STATS.map((s) => s.target));
+          return;
+        }
         const start = performance.now();
         const tick = (now: number) => {
           const p = Math.min((now - start) / 1500, 1);
@@ -43,49 +49,39 @@ export default function Numbers() {
     <section
       ref={sectionRef}
       id="numbers"
-      className="tz-pad relative overflow-hidden bg-dark py-24 max-[640px]:py-16"
+      className="tz-pad relative overflow-hidden bg-ink py-32 text-paper max-[640px]:py-20"
     >
-      <div
-        aria-hidden
-        className="absolute -right-40 -top-40 h-[560px] w-[560px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(59,53,201,0.35) 0%, transparent 60%)",
-        }}
-      />
-      <div className="relative mx-auto w-full max-w-[1200px]">
-        <div className="tz-reveal">
-          <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-[rgba(255,255,255,0.65)]">
-            Proof
-          </p>
-          <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em] text-white">
-            The numbers carry it.
-          </h2>
-        </div>
+      <GhostNumeral n="02" className="-top-8 right-[-0.05em] text-paper/[0.04]" />
 
-        <div className="tz-reveal mt-14 grid grid-cols-3 max-[640px]:grid-cols-1 [transition-delay:80ms]">
-          {STATS.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={
-                i > 0
-                  ? "border-l border-[rgba(255,255,255,0.10)] pl-10 max-[640px]:mt-8 max-[640px]:border-l-0 max-[640px]:border-t max-[640px]:pl-0 max-[640px]:pt-8"
-                  : "pr-10"
-              }
-            >
-              <div className="border-l-2 border-primary pl-5">
-                <div className="font-heading text-[clamp(34px,4vw,48px)] font-bold leading-none text-white">
+      <div className="relative mx-auto w-full max-w-[1400px]">
+        <Reveal>
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-greyDeep">
+            02 — Proof
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.1} className="mt-16 max-[640px]:mt-10">
+          <div className="grid grid-cols-3 border-t border-hairline max-[640px]:grid-cols-1">
+            {STATS.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`py-12 max-[640px]:py-8 ${
+                  i > 0
+                    ? "border-l border-hairline pl-12 max-[640px]:border-l-0 max-[640px]:border-t max-[640px]:pl-0"
+                    : ""
+                }`}
+              >
+                <div className="font-heading text-[clamp(72px,9vw,150px)] font-extrabold leading-[0.9] tracking-[-0.03em]">
                   {values[i]}
-                  <span>{stat.suffix}</span>
+                  <span className="tz-stroke">{stat.suffix}</span>
                 </div>
-                <div className="mt-3 font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-[rgba(255,255,255,0.6)]">
+                <div className="mt-5 font-label text-[10px] font-semibold uppercase tracking-[0.22em] text-grey">
                   {stat.label}
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
