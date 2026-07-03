@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import Clock from "./Clock";
 
+/* Root-relative hrefs so every link works from any route, not just "/". */
 const QUICK_LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "Story", href: "#story" },
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Now", href: "#now" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Story", href: "/#story" },
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Now", href: "/#now" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /* The only social profile verifiable from the site metadata (twitter:creator).
@@ -39,12 +42,12 @@ export default function Footer() {
             <ul className="mt-5 flex flex-col">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="tz-link my-[7px] inline-block text-[14px] text-grey transition-colors duration-200 hover:text-paper max-[900px]:my-0 max-[900px]:py-[10px]"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

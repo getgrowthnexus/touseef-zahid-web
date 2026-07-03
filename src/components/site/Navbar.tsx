@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { lenisStore } from "./lenis";
 
+/* Root-relative hrefs so every link works from any route, not just "/". */
 const NAV_LINKS = [
-  { label: "Story", href: "#story" },
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Now", href: "#now" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Story", href: "/#story" },
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Now", href: "/#now" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -56,18 +59,18 @@ export default function Navbar() {
             scrolled ? "h-[64px]" : "h-[84px]"
           }`}
         >
-          <a
-            href="#top"
+          <Link
+            href="/"
             className="relative z-50 -my-2.5 py-2.5 font-heading text-[18px] font-bold tracking-[-0.01em] text-paper"
           >
             Touseef Zahid<span className="text-grey">.</span>
-          </a>
+          </Link>
 
           <div className="flex items-center gap-12 max-[1024px]:gap-8">
             <ul className="flex items-center gap-9 max-[900px]:hidden">
               {NAV_LINKS.map((link, i) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="tz-link py-1 font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-grey transition-colors duration-200 hover:text-paper"
                   >
@@ -75,17 +78,17 @@ export default function Navbar() {
                       0{i + 1}
                     </span>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
 
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="tz-link py-1 font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-paper max-[900px]:hidden"
             >
               Start a project ↗
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -124,7 +127,7 @@ export default function Navbar() {
           <ul className="flex flex-col">
             {NAV_LINKS.map((link, i) => (
               <li key={link.href} className="border-b border-hairline">
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
                   tabIndex={open ? 0 : -1}
@@ -144,18 +147,18 @@ export default function Navbar() {
                   >
                     {link.label}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
             className="tz-link mt-12 self-start py-1 font-label text-xs font-semibold uppercase tracking-[0.2em] text-paper"
           >
             Start a project ↗
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
