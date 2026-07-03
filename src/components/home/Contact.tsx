@@ -7,7 +7,7 @@ const ICON_PROPS = {
   height: 24,
   viewBox: "0 0 24 24",
   fill: "none",
-  stroke: "#3B35C9",
+  stroke: "#111111",
   strokeWidth: 1.8,
   strokeLinecap: "round",
   strokeLinejoin: "round",
@@ -47,7 +47,7 @@ const CONTACT_LINKS = [
 const PROJECT_TYPES = ["Brand", "Website", "Custom Development", "SaaS", "Other"];
 
 const INPUT_CLASS =
-  "w-full rounded-[4px] border border-outline bg-bg px-4 py-3 text-[15px] text-text outline-none transition-[border-color,box-shadow] duration-200 ease-[ease] placeholder:text-textSec/60 focus:border-primary focus:shadow-[0_0_0_3px_rgba(59,53,201,0.08)]";
+  "w-full rounded-none border border-outline bg-bg px-4 py-3 text-[15px] text-text outline-none transition-[border-color,box-shadow] duration-200 ease-[ease] placeholder:text-textSec/60 focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,0,0,0.08)]";
 
 const LABEL_CLASS =
   "mb-2 block font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-textSec";
@@ -142,22 +142,22 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="tz-pad relative overflow-hidden bg-bg py-[110px] max-[640px]:py-16"
+      className="tz-pad relative overflow-hidden bg-bgAlt py-[110px] max-[640px]:py-16"
     >
-      {/* Single soft indigo corner glow (spec §7.3) */}
+      {/* Single soft neutral corner glow (spec §7.3) */}
       <div
         aria-hidden
         className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(59,53,201,0.07) 0%, transparent 65%)",
+            "radial-gradient(circle, rgba(0,0,0,0.04) 0%, transparent 65%)",
         }}
       />
 
       <div className="relative mx-auto grid w-full max-w-[1200px] grid-cols-[5fr_7fr] gap-16 max-[900px]:grid-cols-1 max-[900px]:gap-12">
         <div className="tz-reveal">
           <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
             04 — Contact
           </p>
           <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em]">
@@ -180,7 +180,7 @@ export default function Contact() {
                     : {})}
                   className="group flex items-center gap-4"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] border border-outline bg-surface transition-colors duration-200 group-hover:border-primary">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-outline bg-surface transition-colors duration-200 group-hover:border-primary">
                     {link.icon}
                   </span>
                   <span className="min-w-0">
@@ -213,13 +213,13 @@ export default function Contact() {
         </div>
 
         <div className="tz-reveal" style={{ transitionDelay: "120ms" }}>
-          <div className="rounded-[4px] border border-outline bg-surface p-8 max-[480px]:p-6">
+          <div className="rounded-none border border-outline bg-surface p-8 max-[480px]:p-6">
             {status === "success" ? (
               <div
                 className="flex min-h-[420px] flex-col items-start justify-center"
                 role="status"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-[4px] bg-container">
+                <span className="flex h-12 w-12 items-center justify-center rounded-none bg-container">
                   <svg {...ICON_PROPS} aria-hidden>
                     <path d="m5 12.5 4.5 4.5L19 7.5" />
                   </svg>
@@ -233,7 +233,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-8 font-label text-[12px] font-semibold uppercase tracking-[0.1em] text-primary underline decoration-1 underline-offset-4 transition-colors duration-200 hover:text-primaryDark"
+                  className="mt-8 font-label text-[12px] font-semibold uppercase tracking-[0.1em] text-primary underline decoration-1 underline-offset-[3px] transition-colors duration-200 hover:text-primaryDark"
                 >
                   Send another message
                 </button>
@@ -306,7 +306,7 @@ export default function Contact() {
                     name="projectType"
                     value={fields.projectType}
                     onChange={setField("projectType")}
-                    className={`${INPUT_CLASS} appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236B625C%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_16px_center] bg-no-repeat pr-11`}
+                    className={`${INPUT_CLASS} appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23555555%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_16px_center] bg-no-repeat pr-11`}
                   >
                     {PROJECT_TYPES.map((type) => (
                       <option key={type} value={type}>
@@ -348,7 +348,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="mt-7 w-full rounded-[4px] bg-primary px-6 py-4 font-label text-[12px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-primaryDark disabled:cursor-not-allowed disabled:opacity-70"
+                  className="mt-7 w-full rounded-none bg-primary px-6 py-4 font-label text-[12px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-primaryDark disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {status === "submitting" ? "Sending…" : "Send message"}
                 </button>

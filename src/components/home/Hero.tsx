@@ -48,14 +48,14 @@ export default function Hero() {
             <div className="mb-5 h-0.5 w-4 bg-primary" />
             <div className="flex items-center gap-2.5">
               <span className="tz-dot-pulse h-2 w-2 rounded-full bg-online" />
-              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-textSec">
+              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-textSec">
                 Open for Collaborations
               </span>
             </div>
             <h1 className="mt-6 font-heading text-[clamp(44px,5.5vw,76px)] font-extrabold leading-[1.05] tracking-[-0.02em] max-[640px]:text-[40px] max-[480px]:text-[34px]">
               Touseef Zahid<span className="text-primary">.</span>
             </h1>
-            <p className="mt-4 font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-text">
+            <p className="mt-4 font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-text">
               Freelancer <span className="text-textSec">·</span> Entrepreneur{" "}
               <span className="text-textSec">·</span> Founder of Growth Nexus
             </p>
@@ -70,13 +70,13 @@ export default function Hero() {
             <div className="mt-9 flex items-center gap-4 max-[640px]:flex-col max-[640px]:items-stretch">
               <a
                 href="#contact"
-                className="rounded-[4px] bg-primary px-7 py-[14px] text-center font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-primaryDark"
+                className="rounded-none bg-primary px-7 py-[14px] text-center font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-primaryDark"
               >
                 Book a Consultation
               </a>
               <a
                 href="#work"
-                className="rounded-[4px] border border-text px-7 py-[14px] text-center font-label text-xs font-semibold uppercase tracking-[0.1em] text-text transition-colors duration-200 hover:bg-text hover:text-white"
+                className="rounded-none border border-text px-7 py-[14px] text-center font-label text-xs font-semibold uppercase tracking-[0.1em] text-text transition-colors duration-200 hover:bg-text hover:text-white"
               >
                 View Work
               </a>
@@ -108,31 +108,32 @@ export default function Hero() {
               className="absolute -inset-14"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(59,53,201,0.35) 0%, transparent 60%)",
+                  "radial-gradient(circle, rgba(0,0,0,0.08) 0%, transparent 60%)",
               }}
             />
             <div
               aria-hidden
               className="absolute -right-4 -top-4 h-[120px] w-[120px] border-r border-t border-outline"
             />
-            <div className="tz-float relative overflow-hidden rounded-[4px] bg-container shadow-[0_24px_48px_-16px_rgba(26,23,20,0.18)]">
-              {/* Hero portrait stays in colour at rest — the §6.4 exception. */}
+            <div className="tz-float relative overflow-hidden rounded-none bg-container shadow-[0_24px_48px_-16px_rgba(0,0,0,0.14)]">
+              {/* Strict B&W site — the portrait is grayscale like every other image. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/tz-portrait.jpg"
                 alt="Touseef Zahid — freelancer, entrepreneur, founder of Growth Nexus"
-                className="block aspect-[4/5] w-full object-cover"
+                className="block aspect-[4/5] w-full object-cover grayscale"
               />
-              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-outline bg-[rgba(255,255,255,0.92)] px-3 py-1.5 backdrop-blur-[14px]">
+              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-none border border-outline bg-[rgba(255,255,255,0.92)] px-3 py-1.5 backdrop-blur-[14px]">
                 <span className="tz-dot-pulse h-1.5 w-1.5 rounded-full bg-online" />
                 <span className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-text">
                   Online
                 </span>
               </div>
               <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-                <span className="rounded-[4px] border border-outline bg-[rgba(255,255,255,0.92)] px-3 py-1.5 text-xs font-medium text-text backdrop-blur-[14px]">
+                <span className="rounded-none border border-outline bg-[rgba(255,255,255,0.92)] px-3 py-1.5 text-xs font-medium text-text backdrop-blur-[14px]">
                   Founder · Growth Nexus
                 </span>
-                <span className="rounded-full bg-[rgba(26,23,20,0.85)] px-3 py-1.5 font-label text-[11px] font-semibold tracking-[0.05em] text-white backdrop-blur-[14px]">
+                <span className="rounded-none bg-[rgba(17,17,17,0.85)] px-3 py-1.5 font-label text-[11px] font-semibold tracking-[0.05em] text-white backdrop-blur-[14px]">
                   @onemanprophecy
                 </span>
               </div>

@@ -46,7 +46,7 @@ export default function Work() {
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="tz-reveal">
           <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
             03 — Selected Work
           </p>
           <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em]">
@@ -62,14 +62,14 @@ export default function Work() {
               className="tz-reveal"
               style={{ transitionDelay: `${i * 80}ms` }}
             >
-              <article className="group h-full overflow-hidden rounded-[4px] border border-outline bg-surface">
+              <article className="group h-full overflow-hidden rounded-none border border-outline bg-surface">
                 <div className="aspect-[16/10] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={project.image}
                     alt={project.alt}
                     loading="lazy"
-                    className="h-full w-full object-cover grayscale transition-[filter,transform] duration-[600ms] ease-[ease] group-hover:scale-[1.03] group-hover:grayscale-0"
+                    className="h-full w-full object-cover grayscale transition-transform duration-[600ms] ease-[ease] group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="p-8 max-[640px]:p-6">
@@ -85,7 +85,7 @@ export default function Work() {
                   {/* TODO: point at the real case-study URL for each project. */}
                   <a
                     href="#contact"
-                    className="mt-5 inline-flex items-center gap-2 font-label text-xs font-semibold uppercase tracking-[0.1em] text-text transition-colors duration-200 hover:text-primary"
+                    className="mt-5 inline-flex items-center gap-2 font-label text-xs font-semibold uppercase tracking-[0.1em] text-text underline decoration-1 underline-offset-[3px] transition-colors duration-200 hover:text-primary"
                   >
                     View case
                     <svg

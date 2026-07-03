@@ -41,9 +41,9 @@ export default function Footer() {
         <div className="grid grid-cols-[1.6fr_1fr_1fr] gap-12 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1">
           <div>
             <p className="font-heading text-xl font-semibold tracking-[-0.01em]">
-              Touseef Zahid<span className="text-primary">.</span>
+              Touseef Zahid<span className="text-white">.</span>
             </p>
-            <p className="mt-4 max-w-[320px] text-[15px] leading-[1.7] text-[#6B625C]">
+            <p className="mt-4 max-w-[320px] text-[15px] leading-[1.7] text-muted">
               Designing and building digital products end to end — brand,
               website, and the platform behind it.
             </p>
@@ -53,7 +53,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40">
+            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
               Navigate
             </p>
             <ul className="mt-5 flex flex-col gap-3">
@@ -61,7 +61,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-[15px] text-[#6B625C] transition-colors duration-150 hover:text-[#FBFAF8]"
+                    className="text-[15px] text-muted underline decoration-1 underline-offset-[3px] transition-colors duration-150 hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -71,7 +71,7 @@ export default function Footer() {
           </nav>
 
           <div>
-            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-white/40">
+            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
               Elsewhere
             </p>
             <ul className="mt-5 flex gap-3">
@@ -82,7 +82,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#6B625C] transition-colors duration-150 hover:border-primary hover:bg-primary hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-none border border-white/[0.12] text-muted transition-colors duration-150 hover:border-white hover:bg-white hover:text-footer"
                   >
                     {social.icon}
                   </a>
@@ -92,8 +92,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6">
-          <p className="text-[13px] text-[#6B625C]">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.12] pt-6">
+          <p className="text-[13px] text-muted">
             © {new Date().getFullYear()} Touseef Zahid. All rights reserved.
           </p>
           <p className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-white/30">

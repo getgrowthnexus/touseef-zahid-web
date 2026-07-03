@@ -5,7 +5,7 @@ const ICON_PROPS = {
   height: 24,
   viewBox: "0 0 24 24",
   fill: "none",
-  stroke: "#3B35C9",
+  stroke: "#111111",
   strokeWidth: 1.8,
   strokeLinecap: "round",
   strokeLinejoin: "round",
@@ -87,11 +87,11 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="tz-pad bg-bg py-[110px] max-[640px]:py-16">
+    <section id="services" className="tz-pad bg-bgAlt py-[110px] max-[640px]:py-16">
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="tz-reveal">
           <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
             02 — Services
           </p>
           <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em]">
@@ -110,9 +110,9 @@ export default function Services() {
               className="tz-reveal"
               style={{ transitionDelay: `${i * 60}ms` }}
             >
-              <article className="h-full rounded-[4px] border border-outline bg-surface p-8 transition-[transform,box-shadow] duration-300 ease-[ease] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(26,23,20,0.16)]">
+              <article className="h-full rounded-none border border-outline bg-surface p-8 transition-[transform,box-shadow] duration-300 ease-[ease] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.12)]">
                 <div className="flex items-start justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-[4px] bg-container">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-none bg-container">
                     {service.icon}
                   </div>
                   <span className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-textSec">

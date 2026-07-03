@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #fbfaf8;
+  --color-bg: #ffffff;
+  --color-bgAlt: #fafafa;
   --color-surface: #ffffff;
-  --color-primary: #3b35c9;
-  --color-primaryDark: #2d2899;
-  --color-text: #1a1714;
-  --color-textSec: #6b625c;
-  --color-outline: #e8e4de;
-  --color-container: #eeedfb;
-  --color-dark: #211c3d;
-  --color-footer: #16121e;
+  --color-primary: #111111;
+  --color-primaryDark: #000000;
+  --color-text: #111111;
+  --color-textSec: #555555;
+  --color-muted: #8a8a8a;
+  --color-outline: #e5e5e5;
+  --color-container: #f2f2f2;
+  --color-dark: #111111;
+  --color-footer: #111111;
   --color-online: #2e9e6b;
 
   --font-heading: var(--font-syne), "Syne", sans-serif;
@@ -74,7 +76,7 @@
     }
   }
 
-  /* Nav link — the signature indigo underline, wiping left → right. */
+  /* Nav link — the signature black underline, wiping left → right. */
   .tz-navlink {
     position: relative;
     color: var(--color-text);
@@ -126,7 +128,7 @@
     width: 34px;
     height: 34px;
     margin: -17px 0 0 -17px;
-    border: 1.5px solid rgba(59, 53, 201, 0.5);
+    border: 1.5px solid rgba(17, 17, 17, 0.4);
     transition:
       width 0.25s ease,
       height 0.25s ease,
@@ -138,7 +140,7 @@
     width: 54px;
     height: 54px;
     margin: -27px 0 0 -27px;
-    border-color: rgba(59, 53, 201, 0.85);
+    border-color: rgba(17, 17, 17, 0.85);
   }
 
   @media (pointer: coarse) {

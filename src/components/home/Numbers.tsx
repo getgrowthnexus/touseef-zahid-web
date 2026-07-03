@@ -50,13 +50,13 @@ export default function Numbers() {
         className="absolute -right-40 -top-40 h-[560px] w-[560px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(59,53,201,0.35) 0%, transparent 60%)",
+            "radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%)",
         }}
       />
       <div className="relative mx-auto w-full max-w-[1200px]">
         <div className="tz-reveal">
-          <div className="mb-5 h-0.5 w-4 bg-primary" />
-          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-[rgba(255,255,255,0.65)]">
+          <div className="mb-5 h-0.5 w-4 bg-white" />
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgba(255,255,255,0.65)]">
             Proof
           </p>
           <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em] text-white">
@@ -70,11 +70,11 @@ export default function Numbers() {
               key={stat.label}
               className={
                 i > 0
-                  ? "border-l border-[rgba(255,255,255,0.10)] pl-10 max-[640px]:mt-8 max-[640px]:border-l-0 max-[640px]:border-t max-[640px]:pl-0 max-[640px]:pt-8"
+                  ? "border-l border-[rgba(255,255,255,0.12)] pl-10 max-[640px]:mt-8 max-[640px]:border-l-0 max-[640px]:border-t max-[640px]:pl-0 max-[640px]:pt-8"
                   : "pr-10"
               }
             >
-              <div className="border-l-2 border-primary pl-5">
+              <div className="border-l-2 border-white pl-5">
                 <div className="font-heading text-[clamp(34px,4vw,48px)] font-bold leading-none text-white">
                   {values[i]}
                   <span>{stat.suffix}</span>

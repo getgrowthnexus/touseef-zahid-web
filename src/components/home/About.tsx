@@ -50,7 +50,7 @@ export default function About() {
           <div className="sticky top-[120px] max-[900px]:static">
             <div className="tz-reveal">
               <div className="mb-5 h-0.5 w-4 bg-primary" />
-              <p className="font-label text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
+              <p className="font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
                 01 — About
               </p>
               <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(32px,3.4vw,48px)] font-bold leading-[1.15] tracking-[-0.02em]">
@@ -70,7 +70,7 @@ export default function About() {
               {PILLS.map((pill) => (
                 <span
                   key={pill}
-                  className="rounded-[4px] border border-outline px-3.5 py-2 text-xs font-medium text-text transition-colors duration-200 hover:bg-container hover:text-primary"
+                  className="rounded-none border border-outline px-3.5 py-2 text-xs font-medium text-text transition-colors duration-200 hover:bg-container hover:text-primary"
                 >
                   {pill}
                 </span>

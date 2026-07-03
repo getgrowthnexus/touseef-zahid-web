@@ -23,8 +23,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-outline bg-[rgba(251,250,248,0.97)] backdrop-blur-[12px] ${
-        scrolled ? "shadow-[0_4px_20px_rgba(26,23,20,0.07)]" : ""
+      className={`sticky top-0 z-50 border-b border-outline bg-[rgba(255,255,255,0.97)] backdrop-blur-[12px] ${
+        scrolled ? "shadow-[0_4px_20px_rgba(0,0,0,0.10)]" : ""
       }`}
     >
       <nav
@@ -56,7 +56,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="rounded-[4px] bg-primary px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-primaryDark max-[900px]:hidden"
+            className="rounded-none bg-primary px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-primaryDark max-[900px]:hidden"
           >
             Book a Consultation
           </a>
@@ -87,9 +87,9 @@ export default function Navbar() {
 
       <div
         id="tz-mobile-menu"
-        className={`absolute inset-x-0 top-full hidden overflow-hidden bg-[rgba(251,250,248,0.97)] backdrop-blur-[12px] [transition:grid-template-rows_0.32s_ease] max-[900px]:grid ${
+        className={`absolute inset-x-0 top-full hidden overflow-hidden bg-[rgba(255,255,255,0.97)] backdrop-blur-[12px] [transition:grid-template-rows_0.32s_ease] max-[900px]:grid ${
           open
-            ? "grid-rows-[1fr] border-b border-outline shadow-[0_4px_20px_rgba(26,23,20,0.07)]"
+            ? "grid-rows-[1fr] border-b border-outline shadow-[0_4px_20px_rgba(0,0,0,0.10)]"
             : "grid-rows-[0fr]"
         }`}
       >
@@ -110,7 +110,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="inline-block rounded-[4px] bg-primary px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-primaryDark"
+                className="inline-block rounded-none bg-primary px-5 py-[11px] font-label text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-primaryDark"
               >
                 Book a Consultation
               </a>
