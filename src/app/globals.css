@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dark editorial monochrome with warmth — soft brown is the only accent family. */
-  --color-ink: #0a0a0a;
-  --color-panel: #141414;
-  --color-panel2: #1e1e1e;
-  --color-paper: #fafaf7;
-  --color-grey: #999999;
-  --color-greydeep: #666666;
-  --color-accent: #8a6f5c;
-  --color-accent2: #b9a48f;
-  --color-brown: #2a211b;
-  --color-line: rgba(255, 255, 255, 0.1);
-  --color-linelight: #e5e2dc;
+  --color-bg: #fbfaf8;
+  --color-surface: #ffffff;
+  --color-primary: #3b35c9;
+  --color-primaryDark: #2d2899;
+  --color-text: #1a1714;
+  --color-textSec: #6b625c;
+  --color-outline: #e8e4de;
+  --color-container: #eeedfb;
+  --color-dark: #211c3d;
+  --color-footer: #16121e;
+  --color-online: #2e9e6b;
 
   --font-heading: var(--font-syne), "Syne", sans-serif;
   --font-body: var(--font-inter), Inter, sans-serif;
@@ -27,20 +26,9 @@
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-bg);
+    color: var(--color-text);
     font-family: var(--font-body);
-  }
-
-  ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-paper);
-  }
-
-  /* Warm, visible keyboard focus everywhere. */
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
   }
 }
 
@@ -86,10 +74,10 @@
     }
   }
 
-  /* Nav link — the signature underline, wiping left → right, now in soft brown. */
+  /* Nav link — the signature indigo underline, wiping left → right. */
   .tz-navlink {
     position: relative;
-    color: var(--color-paper);
+    color: var(--color-text);
     transition: color 0.18s ease;
   }
 
@@ -100,7 +88,7 @@
     right: 0;
     bottom: -6px;
     height: 2px;
-    background: var(--color-accent);
+    background: var(--color-primary);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
@@ -108,36 +96,12 @@
 
   .tz-navlink:hover,
   .tz-navlink:focus-visible {
-    color: var(--color-accent2);
+    color: var(--color-primary);
   }
 
   .tz-navlink:hover::after,
   .tz-navlink:focus-visible::after {
     transform: scaleX(1);
-  }
-
-  /* Hairline blueprint grid for dark panels. */
-  .tz-grid-dark {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
-
-  /* Oversized ghost numerals / letters — texture without photography. */
-  .tz-ghost {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
-    user-select: none;
-    pointer-events: none;
-  }
-
-  .tz-ghost-light {
-    -webkit-text-stroke: 1px rgba(10, 10, 10, 0.1);
   }
 
   /* Custom cursor — dot follows instantly, ring lerps behind (desktop only). */
@@ -155,14 +119,14 @@
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;
-    background: var(--color-accent2);
+    background: var(--color-primary);
   }
 
   .tz-cursor-ring {
     width: 34px;
     height: 34px;
     margin: -17px 0 0 -17px;
-    border: 1.5px solid rgba(185, 164, 143, 0.5);
+    border: 1.5px solid rgba(59, 53, 201, 0.5);
     transition:
       width 0.25s ease,
       height 0.25s ease,
@@ -174,7 +138,7 @@
     width: 54px;
     height: 54px;
     margin: -27px 0 0 -27px;
-    border-color: rgba(185, 164, 143, 0.85);
+    border-color: rgba(59, 53, 201, 0.85);
   }
 
   @media (pointer: coarse) {
@@ -184,7 +148,7 @@
     }
   }
 
-  /* Hero identity plate float. */
+  /* Hero portrait float. */
   .tz-float {
     animation: tz-float 6s ease-in-out infinite;
   }
@@ -198,7 +162,7 @@
     animation-play-state: paused;
   }
 
-  /* Availability dot pulse — warm brown, not status-green. */
+  /* Availability / online dot pulse. */
   .tz-dot-pulse {
     animation: tz-dot-pulse 2.2s ease-in-out infinite;
   }
@@ -225,31 +189,12 @@
 
 @keyframes tz-dot-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(185, 164, 143, 0.45);
+    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(185, 164, 143, 0);
+    box-shadow: 0 0 0 6px rgba(46, 158, 107, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(185, 164, 143, 0);
-  }
-}
-
-/* Static fallback: no loops, no reveal travel. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .tz-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .tz-float,
-  .tz-marquee-track,
-  .tz-dot-pulse {
-    animation: none;
+    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0);
   }
 }

@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const HOVER_TARGETS = "a, button, [data-cursor]";
 
-/* Rendered unconditionally; the pointer:coarse media query in globals.css
-   hides both elements on touch devices, and the effect below skips the
-   listeners there too. */
 export default function CustomCursor() {
+  const [enabled, setEnabled] = useState(false);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
+    setEnabled(true);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
     const dot = dotRef.current;
     const ring = ringRef.current;
     if (!dot || !ring) return;
@@ -60,7 +63,9 @@ export default function CustomCursor() {
       cancelAnimationFrame(raf);
       document.body.classList.remove("hov");
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <>
