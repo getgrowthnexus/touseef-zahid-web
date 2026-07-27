@@ -31,8 +31,10 @@ export const motion = {
 
 export const site = {
   name: "Touseef Zahid",
-  role: "Lead Developer",
-  location: "Lahore, PK",
+  // Owner-specified self-description (overrides the brief's copy guideline on
+  // "entrepreneur" — this is his own title, used verbatim in UI, meta and schema).
+  role: "Entrepreneur & Lead Developer",
+  location: "RYK, PK",
   domain: "touseefzahid.com",
   url: "https://touseefzahid.com",
 } as const;

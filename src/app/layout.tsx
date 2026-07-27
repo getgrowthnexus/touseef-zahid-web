@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description:
-    "Personal site of Touseef Zahid, Lead Developer. Fast, hand-built web work.",
+    "Personal site of Touseef Zahid — Entrepreneur & Lead Developer based in RYK, PK. Fast, hand-built web work.",
   applicationName: site.name,
 };
 

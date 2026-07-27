@@ -10,7 +10,7 @@ import { channels } from "@/content/links";
 export const metadata: Metadata = {
   title: "Get in touch",
   description:
-    "One clear way in. Email Touseef Zahid, Lead Developer in Lahore — replies within a day.",
+    "One clear way in. Email Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — replies within a day.",
   alternates: { canonical: "/get-in-touch" },
   openGraph: { url: "/get-in-touch", title: "Get in touch — Touseef Zahid" },
 };
@@ -31,14 +31,8 @@ export default function GetInTouchPage() {
         >
           Email me.
         </h1>
-        <p className="mt-8 flex items-center gap-3 font-mono text-meta uppercase tracking-[0.12em] text-ink-2">
-          {now.available && (
-            <span
-              className="pulse-dot inline-block h-2 w-2 bg-brass"
-              aria-hidden="true"
-            />
-          )}
-          {now.availabilityNote}
+        <p className="mt-8 font-mono text-meta uppercase tracking-[0.12em] text-ink-2">
+          {now.responseNote}
         </p>
       </section>
 
@@ -94,7 +88,7 @@ export default function GetInTouchPage() {
 
         <div className="mt-16 flex flex-col gap-4 font-mono text-meta uppercase tracking-[0.12em] text-ink-3 md:flex-row md:items-center md:justify-between">
           <p>
-            Lahore, PK <span aria-hidden="true">·</span> PKT (UTC+5){" "}
+            RYK, PK <span aria-hidden="true">·</span> PKT (UTC+5){" "}
             <span aria-hidden="true">·</span> Mon–Fri, 10:00–18:00
           </p>
           <p className="text-ink-2">{colophon}</p>

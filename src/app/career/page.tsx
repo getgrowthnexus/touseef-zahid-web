@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SectionIndex from "@/components/SectionIndex";
 import Rule from "@/components/Rule";
 import Reveal from "@/components/Reveal";
+import FullBleedFigure from "@/components/FullBleedFigure";
 import { career, capabilities, caseNotes, cv } from "@/content/career";
 
 export const metadata: Metadata = {
@@ -66,7 +67,12 @@ export default function CareerPage() {
         </ul>
       </section>
 
-      <Rule className="mt-20" />
+      <FullBleedFigure
+        src="/img/career-band.jpg"
+        alt="Editorial band image (placeholder stock)"
+        caption="In the work · TODO(owner): replace with your own"
+        priority={false}
+      />
 
       {/* 02 — CAPABILITIES: a spec-sheet matrix, not skill bars. */}
       <section

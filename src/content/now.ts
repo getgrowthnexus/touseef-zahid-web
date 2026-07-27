@@ -2,12 +2,11 @@
  * The "alive without a CMS" content (§5.2, §8). One edit here changes the
  * homepage Currently lines and the /get-in-touch availability strip.
  *
- * TODO(owner): keep these current. Flip `available` to false and set
- * `availabilityNote` to e.g. "BOOKED UNTIL SEPT" when you're not taking work.
+ * TODO(owner): keep these current. `responseNote` is a neutral turnaround line —
+ * the site deliberately never states an "available / not available" status.
  */
 export const now = {
-  available: true,
-  availabilityNote: "Available for work — responds within 24h",
+  responseNote: "Replies within 24 hours",
   building: "A personal site with no template and no tracking", // NOW:
   reading: "The Pragmatic Programmer", // READING: — TODO(owner)
   since: "2019", // SINCE:

@@ -1,0 +1,21 @@
+# Touseef Zahid
+
+> Touseef Zahid — Entrepreneur & Lead Developer based in RYK, Pakistan. Personal site: fast, hand-built web work, no template, no tracking.
+
+Touseef Zahid is an Entrepreneur & Lead Developer. He designs and ships production web software end to end — architecture, build, and the details that make it fast and durable.
+
+- Name: Touseef Zahid
+- Title: Entrepreneur & Lead Developer
+- Location: RYK, Punjab, Pakistan
+- Site: https://touseefzahid.com
+
+## Pages
+- [Home](https://touseefzahid.com/): masthead, current work, selected work, method, career ledger, contact.
+- [About](https://touseefzahid.com/about): the long version, the instruments (tools), off the clock.
+- [Career](https://touseefzahid.com/career): the ledger of roles, capabilities, selected shipping, CV.
+- [Get in touch](https://touseefzahid.com/get-in-touch): availability and a direct contact form.
+
+## Contact
+- Email: hello@touseefzahid.com
+- GitHub: https://github.com/infogrowthnexus-tech
+- Instagram: https://www.instagram.com/onemanprophecy/

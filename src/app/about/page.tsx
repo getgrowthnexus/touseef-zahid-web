@@ -3,7 +3,7 @@ import Link from "next/link";
 import SectionIndex from "@/components/SectionIndex";
 import Rule from "@/components/Rule";
 import Reveal from "@/components/Reveal";
-import Placeholder from "@/components/Placeholder";
+import Photo from "@/components/Photo";
 import {
   statement,
   portraitCaption,
@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Touseef Zahid, Lead Developer in Lahore — how I work, the tools I keep, and the discipline behind the work.",
+    "Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — how I work, the tools I keep, and the discipline behind the work.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title: "About — Touseef Zahid" },
 };
@@ -37,9 +37,12 @@ export default function AboutPage() {
           <figure className="md:sticky md:top-24 md:self-start">
             <div className="portrait">
               {/* TODO(owner): asset #1 — vertical 3:4 portrait, >=2000px tall.
-                  Replace with <Image priority ... /> when the file exists. */}
-              <Placeholder
-                label="Portrait · 3:4"
+                  Swap /public/img/portrait.jpg (currently monochrome stock). */}
+              <Photo
+                src="/img/portrait.jpg"
+                alt="Touseef Zahid — portrait (placeholder stock)"
+                priority
+                sizes="(max-width: 768px) 90vw, 40vw"
                 className="aspect-[3/4] w-full"
               />
             </div>
@@ -139,19 +142,34 @@ export default function AboutPage() {
 
         <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-12 md:gap-8">
           <figure className="col-span-1 md:col-span-5 md:col-start-1">
-            <Placeholder label="Photo · portrait" className="aspect-[3/4]" />
+            <Photo
+              src="/img/offclock-1.jpg"
+              alt="Off the clock (placeholder stock)"
+              sizes="(max-width: 768px) 45vw, 40vw"
+              className="aspect-[3/4]"
+            />
             <figcaption className="mt-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
               {offTheClock[0].caption}
             </figcaption>
           </figure>
           <figure className="col-span-1 md:col-span-6 md:col-start-7 md:mt-24">
-            <Placeholder label="Photo · landscape" className="aspect-[3/2]" />
+            <Photo
+              src="/img/offclock-2.jpg"
+              alt="Off the clock (placeholder stock)"
+              sizes="(max-width: 768px) 45vw, 48vw"
+              className="aspect-[3/2]"
+            />
             <figcaption className="mt-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
               {offTheClock[1].caption}
             </figcaption>
           </figure>
           <figure className="col-span-2 md:col-span-4 md:col-start-3">
-            <Placeholder label="Photo · square" className="aspect-square" />
+            <Photo
+              src="/img/offclock-3.jpg"
+              alt="Off the clock (placeholder stock)"
+              sizes="(max-width: 768px) 90vw, 33vw"
+              className="aspect-square"
+            />
             <figcaption className="mt-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
               {offTheClock[2].caption}
             </figcaption>

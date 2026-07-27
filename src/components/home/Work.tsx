@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionIndex from "@/components/SectionIndex";
+import Photo from "@/components/Photo";
 import { work } from "@/content/work";
 
 /**
@@ -107,11 +108,14 @@ export default function Work() {
               </div>
 
               {/* Coarse-pointer fallback: the thumbnail inline under the row. */}
-              {!canHover && (
+              {!canHover && p.thumb && (
                 <div className="px-2 pb-8">
-                  <div className="flex aspect-[3/2] w-full max-w-[360px] items-center justify-center border border-rule bg-paper-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
-                    {p.name} · 3:2
-                  </div>
+                  <Photo
+                    src={p.thumb}
+                    alt={p.alt ?? p.name}
+                    sizes="(max-width: 768px) 90vw, 360px"
+                    className="aspect-[3/2] w-full max-w-[360px] border border-rule"
+                  />
                 </div>
               )}
             </li>
@@ -128,9 +132,14 @@ export default function Work() {
               active === null ? "opacity-0" : "opacity-100"
             }`}
           >
-            <div className="flex h-full w-full items-center justify-center font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
-              {active === null ? "" : `${work[active].name} · 3:2`}
-            </div>
+            {active !== null && work[active].thumb && (
+              <Photo
+                src={work[active].thumb!}
+                alt=""
+                sizes="360px"
+                className="h-full w-full"
+              />
+            )}
           </div>
         )}
       </div>

@@ -6,6 +6,7 @@ import Method from "@/components/home/Method";
 import Ledger from "@/components/home/Ledger";
 import Contact from "@/components/home/Contact";
 import Rule from "@/components/Rule";
+import FullBleedFigure from "@/components/FullBleedFigure";
 import JsonLd from "@/components/JsonLd";
 import { personWebsiteGraph } from "@/lib/seo";
 
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    title: "Touseef Zahid — Lead Developer",
+    title: "Touseef Zahid — Entrepreneur & Lead Developer",
     description:
-      "Personal site of Touseef Zahid, Lead Developer in Lahore. Fast, hand-built web work.",
+      "Personal site of Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK. Fast, hand-built web work.",
   },
 };
 
@@ -30,6 +31,11 @@ export default function HomePage() {
       <Masthead />
       <Currently />
       <Work />
+      <FullBleedFigure
+        src="/img/home-band.jpg"
+        alt="Editorial band image (placeholder stock)"
+        caption="The desk · TODO(owner): replace with your own"
+      />
       <Rule />
       <Method />
       <Rule />

@@ -12,7 +12,7 @@ export const statement =
   "I build websites and web applications, and I keep them fast.";
 
 /** §1 print-credit caption hanging in the gutter under the photo. */
-export const portraitCaption = "Lahore, Pakistan · TODO(owner): photo credit";
+export const portraitCaption = "RYK, Pakistan · TODO(owner): swap for your portrait";
 
 /** §2 the long version. One paragraph per entry; the first gets the drop cap. */
 export const longVersion: string[] = [
