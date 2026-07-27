@@ -11,13 +11,19 @@ import type { NextConfig } from "next";
 // node_modules/next/dist/docs — but it is not needed to ship.
 const isDev = process.env.NODE_ENV === "development";
 
+// Cloudflare Turnstile (§8.2) is the only optional third party. It is loaded
+// ONLY when a site key is configured, so a default deploy still makes zero
+// third-party requests; these allowances simply let it work once turned on.
+const turnstile = "https://challenges.cloudflare.com";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${turnstile}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${turnstile}`,
+  `frame-src ${turnstile}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

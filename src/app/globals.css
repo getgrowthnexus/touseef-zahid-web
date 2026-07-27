@@ -59,6 +59,10 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Guard against any horizontal overrun (oversized display type, the cursor
+     preview) without creating a scroll container — so position:sticky still
+     resolves to the viewport. */
+  overflow-x: clip;
 }
 
 body {
@@ -338,6 +342,52 @@ h1, h2, h3, h4 {
 .glyph-row.is-italic .glyph {
   font-family: var(--font-display);
   font-style: italic;
+}
+
+/* Career ledger (§7.1) — the entry's top hairline draws left→right when the
+   entry reveals, before its text settles. Driven by the Reveal wrapper's
+   .is-in. transform only. */
+.draw-rule {
+  height: 1px;
+  background-color: var(--color-rule);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.reveal.is-in .draw-rule {
+  transform: scaleX(1);
+}
+
+/* Portrait — grayscale easing to full colour on hover (§6.1). filter only. */
+.portrait img {
+  filter: grayscale(1);
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+.portrait:hover img {
+  filter: grayscale(0);
+}
+
+/* Instruments (§6.3) — a specimen row expands one line on hover/focus to reveal
+   an honest note. grid-template-rows 0fr→1fr so no height/top is animated
+   directly; the inner note fades with opacity. */
+.spec-note {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-out);
+}
+.spec-row:hover .spec-note,
+.spec-row:focus-within .spec-note {
+  grid-template-rows: 1fr;
+}
+.spec-note > span {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.spec-row:hover .spec-note > span,
+.spec-row:focus-within .spec-note > span {
+  opacity: 1;
 }
 
 /* Reveal — the one scroll entrance. useInView adds .is-in on first intersect and
