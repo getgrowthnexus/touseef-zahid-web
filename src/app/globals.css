@@ -112,6 +112,38 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
+   Section 01 — Masthead. The letterpress name reveal.
+   Type pressed into warm paper (a highlight below, a debossing shade above,
+   both derived from the palette — no raw literals), rising once on load.
+   transform/opacity only; no library, no JS. Resting state is the visible
+   end state, so under reduced motion the elements simply appear.
+   ========================================================================== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+.rise-1 { animation-delay: 60ms; }
+.rise-2 { animation-delay: 180ms; }
+.rise-3 { animation-delay: 320ms; }
+.rise-4 { animation-delay: 480ms; }
+
+.letterpress {
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-paper-2) 60%, transparent),
+    0 -1px 0 color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+/* ==========================================================================
    Paper grain. A single static SVG turbulence, fixed, multiply-blended, ~3.5%.
    No binary asset, well under the 4 KB budget. It is static, so it stays on
    under reduced-motion — it is texture, not animation.
@@ -137,6 +169,7 @@ h1, h2, h3, h4 {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
