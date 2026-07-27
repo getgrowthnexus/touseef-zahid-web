@@ -113,11 +113,26 @@ h1, h2, h3, h4 {
 
 /* ==========================================================================
    Section 01 — Masthead. The letterpress name reveal.
-   Type pressed into warm paper (a highlight below, a debossing shade above,
-   both derived from the palette — no raw literals), rising once on load.
-   transform/opacity only; no library, no JS. Resting state is the visible
-   end state, so under reduced motion the elements simply appear.
+
+   The name enters like type pressed onto the page: each line is clipped by
+   overflow:hidden and the glyphs rise from translateY(100%) into place, with a
+   90ms line stagger. transform only — depth on this site is never a shadow
+   (§2, §4.1). The sub-line and scroll cue fade up after.
+
+   Resting state is the visible end state (animation-fill: both), so under
+   reduced motion — where duration and delay are zeroed — everything is simply
+   present, fully legible, no flash.
    ========================================================================== */
+@keyframes press-up {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+.press {
+  display: block;
+  animation: press-up var(--dur-slow) var(--ease-out) both;
+}
+.press-2 { animation-delay: 90ms; }
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -128,19 +143,22 @@ h1, h2, h3, h4 {
     transform: none;
   }
 }
-
 .rise {
-  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation: rise var(--dur-base) var(--ease-out) both;
 }
-.rise-1 { animation-delay: 60ms; }
-.rise-2 { animation-delay: 180ms; }
-.rise-3 { animation-delay: 320ms; }
-.rise-4 { animation-delay: 480ms; }
+.rise-1 { animation-delay: 340ms; }
+.rise-2 { animation-delay: 460ms; }
 
-.letterpress {
-  text-shadow:
-    0 1px 0 color-mix(in srgb, var(--color-paper-2) 60%, transparent),
-    0 -1px 0 color-mix(in srgb, var(--color-ink) 12%, transparent);
+/* Scroll cue: a thin vertical rule that grows from 0 to full height and
+   retracts, on a loop. scaleY only; not a bouncing chevron. */
+@keyframes grow-rule {
+  0% { transform: scaleY(0); }
+  45% { transform: scaleY(1); }
+  90%, 100% { transform: scaleY(0); }
+}
+.scroll-cue {
+  transform-origin: top;
+  animation: grow-rule 2.6s var(--ease-inout) infinite;
 }
 
 /* ==========================================================================
