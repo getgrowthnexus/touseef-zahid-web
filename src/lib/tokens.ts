@@ -1,0 +1,47 @@
+/**
+ * THE single token source for anything that needs tokens in TypeScript
+ * (theme-color meta, OG image generation, JSON-LD, etc).
+ *
+ * The canonical *CSS* tokens live once in `src/app/globals.css` under `@theme`,
+ * where Tailwind reads them. These two files are the ONLY places a colour is
+ * ever declared. If you find yourself pasting a colour literal or a second
+ * `const C = { ... }` object into a component, stop and import from here (or
+ * use a Tailwind class / `var(--color-*)`) instead. This is the single biggest
+ * thing Growth Nexus got wrong and it must not be repeated.
+ */
+
+export const color = {
+  ink: "#0A0A0A",
+  ink2: "#2E2E2C",
+  ink3: "#6B6B66",
+  rule: "#D8D4CA",
+  paper: "#F7F5F0",
+  paper2: "#FFFFFF",
+  brass: "#B4924C",
+  brassDim: "#8C7139",
+} as const;
+
+export const motion = {
+  easeOut: "cubic-bezier(0.16, 1, 0.3, 1)",
+  easeInOut: "cubic-bezier(0.65, 0, 0.35, 1)",
+  durFast: 180,
+  durBase: 420,
+  durSlow: 900,
+} as const;
+
+export const site = {
+  name: "Touseef Zahid",
+  role: "Lead Developer",
+  location: "Lahore, PK",
+  domain: "touseefzahid.com",
+  url: "https://touseefzahid.com",
+} as const;
+
+/** Primary navigation. Kept here so nav and footer never drift apart. */
+export const nav = [
+  { label: "About", href: "/about" },
+  { label: "Career", href: "/career" },
+  { label: "Get in touch", href: "/get-in-touch" },
+] as const;
+
+export const colophon = "Built by hand. Next.js, no template. © 2026";

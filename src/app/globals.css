@@ -1,202 +1,144 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   THE token layer. Tailwind v4 reads these; every colour, family, type step,
+   and motion curve on the site is declared here exactly once. Components use
+   the generated utilities (text-ink, bg-paper, border-rule, font-display,
+   text-display-xl, ease-out …) or var(--*) — never a raw literal.
+   TS-side mirror of the colours lives in src/lib/tokens.ts.
+   ========================================================================== */
 @theme {
-  --color-bg: #ffffff;
-  --color-bgAlt: #fafafa;
-  --color-surface: #ffffff;
-  --color-primary: #111111;
-  --color-primaryDark: #000000;
-  --color-text: #111111;
-  --color-textSec: #555555;
-  --color-muted: #8a8a8a;
-  --color-outline: #e5e5e5;
-  --color-container: #f2f2f2;
-  --color-dark: #111111;
-  --color-footer: #111111;
-  --color-online: #2e9e6b;
+  /* Ink, paper, brass — the whole palette. Nothing warm-rounded here. */
+  --color-ink: #0a0a0a;
+  --color-ink-2: #2e2e2c;
+  --color-ink-3: #6b6b66;
+  --color-rule: #d8d4ca;
+  --color-paper: #f7f5f0;
+  --color-paper-2: #ffffff;
+  --color-brass: #b4924c;
+  --color-brass-dim: #8c7139;
 
-  --font-heading: var(--font-syne), "Syne", sans-serif;
-  --font-body: var(--font-inter), Inter, sans-serif;
-  --font-label: var(--font-montserrat), Montserrat, sans-serif;
+  /* Families are wired to the next/font CSS variables set in layout.tsx. */
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Fluid type scale — big, clamp() throughout. */
+  --text-display-xl: clamp(4rem, 13vw, 12.5rem);
+  --text-display-xl--line-height: 0.86;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-l: clamp(2.75rem, 7vw, 6rem);
+  --text-display-l--line-height: 0.95;
+  --text-display-l--letter-spacing: -0.02em;
+  --text-display-m: clamp(2rem, 4.5vw, 3.5rem);
+  --text-display-m--line-height: 1;
+  --text-display-m--letter-spacing: -0.015em;
+  --text-body-l: clamp(1.125rem, 1.6vw, 1.5rem);
+  --text-body-l--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.12em;
+
+  /* Motion — slow, weighted, mechanical. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 88px; /* anchored sections clear the sticky navbar */
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: var(--font-body);
-  }
+/* ==========================================================================
+   Base
+   ========================================================================== */
+:root {
+  color-scheme: light;
 }
 
-@layer components {
-  /* Scroll-reveal: IntersectionObserver adds .tz-revealed (threshold 0.12, one-shot). */
-  .tz-reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
-  }
-
-  .tz-reveal.tz-revealed {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (scripting: none) {
-    .tz-reveal {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* Section horizontal padding: 80px desktop → 40px tablet → 24px mobile. */
-  .tz-pad {
-    padding-left: 80px;
-    padding-right: 80px;
-  }
-
-  @media (max-width: 1024px) {
-    .tz-pad {
-      padding-left: 40px;
-      padding-right: 40px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .tz-pad {
-      padding-left: 24px;
-      padding-right: 24px;
-    }
-  }
-
-  /* Nav link — the signature black underline, wiping left → right. */
-  .tz-navlink {
-    position: relative;
-    color: var(--color-text);
-    transition: color 0.18s ease;
-  }
-
-  .tz-navlink::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -6px;
-    height: 2px;
-    background: var(--color-primary);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .tz-navlink:hover,
-  .tz-navlink:focus-visible {
-    color: var(--color-primary);
-  }
-
-  .tz-navlink:hover::after,
-  .tz-navlink:focus-visible::after {
-    transform: scaleX(1);
-  }
-
-  /* Custom cursor — dot follows instantly, ring lerps behind (desktop only). */
-  .tz-cursor-dot,
-  .tz-cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 9999;
-    pointer-events: none;
-    border-radius: 999px;
-  }
-
-  .tz-cursor-dot {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-    background: var(--color-primary);
-  }
-
-  .tz-cursor-ring {
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
-    border: 1.5px solid rgba(17, 17, 17, 0.4);
-    transition:
-      width 0.25s ease,
-      height 0.25s ease,
-      margin 0.25s ease,
-      border-color 0.25s ease;
-  }
-
-  body.hov .tz-cursor-ring {
-    width: 54px;
-    height: 54px;
-    margin: -27px 0 0 -27px;
-    border-color: rgba(17, 17, 17, 0.85);
-  }
-
-  @media (pointer: coarse) {
-    .tz-cursor-dot,
-    .tz-cursor-ring {
-      display: none;
-    }
-  }
-
-  /* Hero portrait float. */
-  .tz-float {
-    animation: tz-float 6s ease-in-out infinite;
-  }
-
-  /* Capabilities marquee — two identical track halves, so -50% loops seamlessly. */
-  .tz-marquee-track {
-    animation: tz-marquee 32s linear infinite;
-  }
-
-  .tz-marquee-track:hover {
-    animation-play-state: paused;
-  }
-
-  /* Availability / online dot pulse. */
-  .tz-dot-pulse {
-    animation: tz-dot-pulse 2.2s ease-in-out infinite;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
-@keyframes tz-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* room for the grain overlay stacking context */
+  position: relative;
+  min-height: 100vh;
 }
 
-@keyframes tz-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
-@keyframes tz-dot-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(46, 158, 107, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(46, 158, 107, 0);
+/* One brass accent, one focus treatment, everywhere. Never removed. */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--color-brass);
+  color: var(--color-paper);
+}
+
+/* The skip link — visible only when focused. */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateY(-120%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Paper grain. A single static SVG turbulence, fixed, multiply-blended, ~3.5%.
+   No binary asset, well under the 4 KB budget. It is static, so it stays on
+   under reduced-motion — it is texture, not animation.
+   ========================================================================== */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* ==========================================================================
+   Reduced motion. Implemented from the first commit, not retrofitted. Kills
+   transforms/marquees/scroll-linked motion; short opacity fades stay legible
+   because they are re-permitted per-section, not here.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
