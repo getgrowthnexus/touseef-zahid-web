@@ -1,0 +1,139 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import SectionIndex from "@/components/SectionIndex";
+import { work } from "@/content/work";
+
+/**
+ * 03 — SELECTED WORK (§5.3). An index, not a card grid: full-width ruled rows
+ * (n / name / role / year). On a fine pointer the row inverts (CSS) and a
+ * thumbnail follows the cursor with lerped easing and a slight velocity-based
+ * rotation — it lags, it doesn't stick. On coarse pointers (or reduced motion)
+ * the thumbnail sits inline under each row and nothing tracks the cursor.
+ *
+ * This is a client component because the cursor follow needs pointer + rAF;
+ * everything else on the homepage stays a server component.
+ */
+export default function Work() {
+  const [active, setActive] = useState<number | null>(null);
+  const [canHover, setCanHover] = useState(false);
+
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const target = useRef({ x: 0, y: 0 });
+  const pos = useRef({ x: 0, y: 0 });
+  const raf = useRef(0);
+
+  useEffect(() => {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setCanHover(fine.matches && !reduce.matches);
+    update();
+    fine.addEventListener("change", update);
+    reduce.addEventListener("change", update);
+    return () => {
+      fine.removeEventListener("change", update);
+      reduce.removeEventListener("change", update);
+    };
+  }, []);
+
+  const animate = useCallback(() => {
+    const p = pos.current;
+    const t = target.current;
+    const vx = (t.x - p.x) * 0.12;
+    const vy = (t.y - p.y) * 0.12;
+    p.x += vx;
+    p.y += vy;
+    const rot = Math.max(-9, Math.min(9, vx * 0.6));
+    const el = previewRef.current;
+    if (el) {
+      el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotate(${rot}deg)`;
+    }
+    raf.current = requestAnimationFrame(animate);
+  }, []);
+
+  useEffect(() => {
+    if (active === null || !canHover) return;
+    raf.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(raf.current);
+  }, [active, canHover, animate]);
+
+  const onMove = useCallback(
+    (e: React.PointerEvent) => {
+      if (!canHover || !wrapRef.current) return;
+      const rect = wrapRef.current.getBoundingClientRect();
+      // Offset so the ~360×240 preview trails up-and-right of the cursor.
+      target.current = {
+        x: e.clientX - rect.left + 28,
+        y: e.clientY - rect.top - 130,
+      };
+    },
+    [canHover],
+  );
+
+  return (
+    <section
+      aria-labelledby="work-heading"
+      className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+    >
+      <SectionIndex n="03" label="Selected work" />
+      <h2
+        id="work-heading"
+        className="mt-6 max-w-[18ch] font-display text-display-l"
+      >
+        Selected <em>work</em>.
+      </h2>
+
+      <div ref={wrapRef} className="relative mt-16" onPointerMove={onMove}>
+        <ul>
+          {work.map((p, i) => (
+            <li key={p.n} className="border-t border-rule last:border-b">
+              <div
+                className="work-row flex flex-col gap-2 px-2 py-7 md:grid md:grid-cols-[4rem_1fr_auto] md:items-baseline md:gap-8"
+                onMouseEnter={() => setActive(i)}
+                onMouseLeave={() =>
+                  setActive((a) => (a === i ? null : a))
+                }
+              >
+                <span className="font-mono text-meta uppercase tracking-[0.12em] opacity-60">
+                  {p.n}
+                </span>
+                <span className="font-display text-display-m leading-none">
+                  {p.name}
+                </span>
+                <span className="font-mono text-meta uppercase tracking-[0.12em] opacity-60">
+                  {p.role} <span aria-hidden="true">·</span> {p.year}
+                </span>
+              </div>
+
+              {/* Coarse-pointer fallback: the thumbnail inline under the row. */}
+              {!canHover && (
+                <div className="px-2 pb-8">
+                  <div className="flex aspect-[3/2] w-full max-w-[360px] items-center justify-center border border-rule bg-paper-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
+                    {p.name} · 3:2
+                  </div>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        {/* The cursor-following preview (fine pointers only). Position is driven
+            imperatively in rAF; opacity fades with the active row. */}
+        {canHover && (
+          <div
+            ref={previewRef}
+            aria-hidden="true"
+            className={`pointer-events-none absolute left-0 top-0 z-20 aspect-[3/2] w-[360px] border border-rule bg-paper-2 transition-opacity duration-300 ${
+              active === null ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <div className="flex h-full w-full items-center justify-center font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
+              {active === null ? "" : `${work[active].name} · 3:2`}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

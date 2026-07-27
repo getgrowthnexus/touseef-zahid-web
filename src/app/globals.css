@@ -162,6 +162,199 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
+   Shared interaction mechanics. Every keyframe on the site lives in this file
+   (§4, §11: the one keyframe set). Components reference these classes or
+   Tailwind utilities — never a raw colour, never an inline token object.
+   All motion is transform/opacity; reduced-motion neutralises it below.
+   ========================================================================== */
+
+/* Inline link — brass underline draws left→right, retracts to the right (§4.5). */
+.link {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1px;
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Nav split-flap — a two-deep column slides up so a duplicate rises in (§4.5). */
+.flap {
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1;
+  vertical-align: bottom;
+}
+.flap__col {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.flap__col > * {
+  height: 1em;
+  line-height: 1;
+}
+.flap-trigger:hover .flap__col,
+.flap-trigger:focus-visible .flap__col {
+  transform: translateY(-50%);
+}
+
+/* Ink button — a paper panel wipes up from the bottom, the label crosses to ink. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-paper);
+  transform: translateY(100%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--color-ink);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+
+/* Image — a slow scale inside an overflow:hidden frame. Never a shadow lift. */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.img-zoom:hover img {
+  transform: scale(1.03);
+}
+
+/* Drop cap — one large brass italic initial opening a statement (§5.4, §6). */
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3.6em;
+  line-height: 0.72;
+  float: left;
+  margin-right: 0.06em;
+  color: var(--color-brass);
+}
+
+/* 02 — Currently. Marquee: a duplicated track translated -50% on loop; pure CSS,
+   pauses on hover, no scroll listeners (§5.2). */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+}
+.marquee__track {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+/* 03 — Selected work. Row inverts to ink/paper on hover; the cursor thumbnail is
+   positioned by the client component (§5.3). */
+.work-row {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .work-row:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/* Availability dot — a slow opacity pulse (§8). */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.pulse-dot {
+  animation: pulse-dot 2s var(--ease-inout) infinite;
+}
+
+/* Form fields — underline only, no box, no radius; underline darkens on focus,
+   the label lifts to brass via focus-within (§8). */
+.field {
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-ink);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.field::placeholder {
+  color: var(--color-ink-3);
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--color-ink);
+}
+.field-row:focus-within .field-label {
+  color: var(--color-brass);
+}
+
+/* Email glyph cascade (§5.6). Each glyph swaps to its italic serif form; the
+   client toggles .is-italic on the row and each glyph carries its stagger index
+   in --i. Discrete swap, delayed per glyph — no property is being tweened. */
+.glyph {
+  transition-delay: calc(var(--i, 0) * 25ms);
+}
+.glyph-row.is-italic .glyph {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* Reveal — the one scroll entrance. useInView adds .is-in on first intersect and
+   unobserves; nothing re-animates on scroll-up (§4.4). */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
    Paper grain. A single static SVG turbulence, fixed, multiply-blended, ~3.5%.
    No binary asset, well under the 4 KB budget. It is static, so it stays on
    under reduced-motion — it is texture, not animation.
@@ -191,5 +384,16 @@ h1, h2, h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  /* The site must be fully legible and complete with motion off (§4.4): reveals
+     rest visible even before/without JS, and the looping cue stops. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee__track,
+  .scroll-cue,
+  .pulse-dot {
+    animation: none !important;
   }
 }

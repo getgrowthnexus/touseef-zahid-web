@@ -1,11 +1,40 @@
+import type { Metadata } from "next";
 import Masthead from "@/components/home/Masthead";
+import Currently from "@/components/home/Currently";
+import Work from "@/components/home/Work";
+import Method from "@/components/home/Method";
+import Ledger from "@/components/home/Ledger";
+import Contact from "@/components/home/Contact";
+import Rule from "@/components/Rule";
+import JsonLd from "@/components/JsonLd";
+import { personWebsiteGraph } from "@/lib/seo";
 
-// The homepage. Built one section at a time, in brief order.
-// 01 — Masthead (letterpress name reveal). More sections append below as built.
+// Server component: owns metadata + JSON-LD (§10). The six sections compose the
+// masthead page, each its own mechanic, separated by full-bleed rules or by the
+// colour break of an inverted slab.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "Touseef Zahid — Lead Developer",
+    description:
+      "Personal site of Touseef Zahid, Lead Developer in Lahore. Fast, hand-built web work.",
+  },
+};
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={personWebsiteGraph()} />
       <Masthead />
+      <Currently />
+      <Work />
+      <Rule />
+      <Method />
+      <Rule />
+      <Ledger />
+      <Contact />
     </>
   );
 }

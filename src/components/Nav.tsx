@@ -2,9 +2,10 @@ import Link from "next/link";
 import { nav, site } from "@/lib/tokens";
 
 /**
- * Server component, zero JS. The split-flap label mechanic (section 4.5) is a
- * later enhancement layered on top of this markup; the nav is fully usable
- * without it.
+ * Server component, zero JS. Each nav label is a split-flap (§4.5): a two-deep
+ * column inside an overflow-hidden slot; hovering the link slides the column up
+ * so an identical label rises in from below. Pure CSS — the duplicate is
+ * aria-hidden so it isn't read twice.
  */
 export default function Nav() {
   return (
@@ -24,9 +25,14 @@ export default function Nav() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="transition-colors duration-[180ms] ease-out hover:text-ink"
+                className="flap-trigger transition-colors duration-[180ms] ease-out hover:text-ink"
               >
-                {item.label}
+                <span className="flap">
+                  <span className="flap__col">
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">{item.label}</span>
+                  </span>
+                </span>
               </Link>
             </li>
           ))}
