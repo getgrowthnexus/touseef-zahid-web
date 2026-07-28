@@ -75,7 +75,7 @@ export default function Work() {
   return (
     <section
       aria-labelledby="work-heading"
-      className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+      className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
     >
       <SectionIndex n="03" label="Selected work" />
       <h2
@@ -85,7 +85,7 @@ export default function Work() {
         Selected <em>work</em>.
       </h2>
 
-      <div ref={wrapRef} className="relative mt-16" onPointerMove={onMove}>
+      <div ref={wrapRef} className="relative mt-10 md:mt-16" onPointerMove={onMove}>
         <ul>
           {work.map((p, i) => (
             <li key={p.n} className="border-t border-rule last:border-b">

@@ -15,7 +15,7 @@ export default function Ledger() {
   return (
     <section
       aria-labelledby="ledger-heading"
-      className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+      className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
     >
       <SectionIndex n="05" label="The Ledger" />
       <h2
@@ -25,7 +25,7 @@ export default function Ledger() {
         The <em>ledger</em>.
       </h2>
 
-      <ul className="mt-16">
+      <ul className="mt-10 md:mt-16">
         {entries.map((e, i) => (
           <Reveal
             as="li"

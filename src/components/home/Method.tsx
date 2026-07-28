@@ -70,11 +70,11 @@ export default function Method() {
     <section
       ref={sectionRef}
       aria-labelledby="method-heading"
-      className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+      className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
     >
       <SectionIndex n="04" label="How I work" />
 
-      <div className="mt-10 grid gap-16 md:grid-cols-[1.15fr_0.85fr] md:gap-24">
+      <div className="mt-8 grid gap-12 md:mt-10 md:grid-cols-[1.15fr_0.85fr] md:gap-24">
         {/* Left — statement */}
         <div>
           <h2

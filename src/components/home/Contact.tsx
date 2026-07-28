@@ -32,7 +32,7 @@ export default function Contact() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="bg-ink py-[clamp(6rem,14vh,11rem)] text-paper"
+      className="bg-ink py-16 md:py-[clamp(6rem,14vh,11rem)] text-paper"
     >
       <div className="mx-auto max-w-[90rem] px-6 md:px-10">
         <SectionIndex n="06" label="Get in touch" tone="light" />
@@ -45,7 +45,7 @@ export default function Contact() {
           onClick={copy}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
-          className="mt-8 block max-w-full break-words text-left font-display text-display-l leading-[0.95] tracking-[-0.02em] text-paper"
+          className="mt-8 block max-w-full break-words text-left font-display text-[clamp(1.9rem,8.5vw,6rem)] leading-[0.95] tracking-[-0.02em] text-paper"
         >
           <span className={`glyph-row ${hover ? "is-italic" : ""}`}>
             {glyphs.map((g, i) => (

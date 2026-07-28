@@ -64,7 +64,7 @@ export default function AboutPage() {
       {/* 02 — THE LONG VERSION: a single measure of prose. */}
       <section
         aria-label="The long version"
-        className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+        className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
       >
         <SectionIndex n="02" label="The long version" />
         <div className="mt-10 max-w-[68ch]">
@@ -89,7 +89,7 @@ export default function AboutPage() {
       {/* 03 — INSTRUMENTS: the honest specimen table. */}
       <section
         aria-labelledby="instruments-heading"
-        className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+        className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
       >
         <SectionIndex n="03" label="Instruments" />
         <h2
@@ -132,14 +132,14 @@ export default function AboutPage() {
       {/* 04 — OFF THE CLOCK: asymmetric collage. */}
       <section
         aria-labelledby="offclock-heading"
-        className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+        className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
       >
         <SectionIndex n="04" label="Off the clock" />
         <h2 id="offclock-heading" className="sr-only">
           Off the clock
         </h2>
 
-        <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-12 md:gap-8">
+        <div className="mt-8 grid grid-cols-2 gap-4 md:mt-10 md:grid-cols-12 md:gap-8">
           <figure className="col-span-1 md:col-span-5 md:col-start-1">
             <Photo
               src="/img/offclock-1.jpg"
@@ -156,13 +156,14 @@ export default function AboutPage() {
               src="/img/offclock-2.jpg"
               alt={offTheClock[1].alt}
               sizes="(max-width: 768px) 45vw, 48vw"
-              className="aspect-[3/2]"
+              className="aspect-[3/4] md:aspect-[3/2]"
             />
             <figcaption className="mt-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
               {offTheClock[1].caption}
             </figcaption>
           </figure>
-          {/* The studio I run — the one colour mark in the collage, linked out. */}
+          {/* The studio I run — the one colour mark in the collage, linked out.
+              A wide band on phones (a full-width square wastes height there). */}
           <figure className="col-span-2 md:col-span-4 md:col-start-3">
             <a
               href="https://www.getgrowthnexus.com/"
@@ -171,13 +172,13 @@ export default function AboutPage() {
               className="img-zoom group block border border-rule bg-paper-2"
               aria-label="Growth Nexus — opens in a new tab"
             >
-              <div className="relative aspect-square">
+              <div className="relative aspect-[16/9] md:aspect-square">
                 <Image
                   src="/img/growth-nexus.png"
                   alt={offTheClock[2].alt}
                   fill
                   sizes="(max-width: 768px) 90vw, 33vw"
-                  className="object-contain p-8 grayscale transition duration-500 group-hover:grayscale-0"
+                  className="object-contain p-6 grayscale transition duration-500 group-hover:grayscale-0 md:p-8"
                 />
               </div>
             </a>
@@ -188,7 +189,7 @@ export default function AboutPage() {
           </figure>
         </div>
 
-        <div className="mt-20 border-t border-rule pt-8">
+        <div className="mt-14 border-t border-rule pt-8 md:mt-20">
           <Link
             href="/get-in-touch"
             className="link font-mono text-meta uppercase tracking-[0.12em]"

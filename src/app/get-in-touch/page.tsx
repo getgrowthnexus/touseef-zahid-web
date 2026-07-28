@@ -41,7 +41,7 @@ export default function GetInTouchPage() {
       {/* 02 — THE FORM */}
       <section
         aria-labelledby="form-heading"
-        className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+        className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
       >
         <SectionIndex n="02" label="The form" />
         <h2
@@ -58,7 +58,7 @@ export default function GetInTouchPage() {
       {/* 03 — DIRECT */}
       <section
         aria-labelledby="direct-heading"
-        className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+        className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
       >
         <SectionIndex n="03" label="Direct" />
         <h2 id="direct-heading" className="sr-only">

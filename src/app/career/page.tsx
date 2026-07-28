@@ -30,7 +30,7 @@ export default function CareerPage() {
           The <em>ledger</em>.
         </h1>
 
-        <ul className="mt-16">
+        <ul className="mt-10 md:mt-16">
           {career.map((e, i) => (
             <Reveal
               as="li"
@@ -77,7 +77,7 @@ export default function CareerPage() {
       {/* 02 — CAPABILITIES: a spec-sheet matrix, not skill bars. */}
       <section
         aria-labelledby="capabilities-heading"
-        className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+        className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
       >
         <SectionIndex n="02" label="Capabilities" />
         <h2
@@ -96,7 +96,7 @@ export default function CareerPage() {
               {(["Build", "Lead", "Advise"] as const).map((c) => (
                 <th
                   key={c}
-                  className="w-[6rem] py-4 text-right font-mono text-meta font-normal uppercase tracking-[0.12em] text-ink-3 md:w-[9rem]"
+                  className="w-14 py-4 text-right font-mono text-meta font-normal uppercase tracking-[0.12em] text-ink-3 md:w-[9rem]"
                 >
                   {c}
                 </th>
@@ -132,7 +132,7 @@ export default function CareerPage() {
       {/* 03 — SELECTED SHIPPING: case notes. Real numbers only. */}
       <section
         aria-labelledby="shipping-heading"
-        className="mx-auto max-w-[90rem] px-6 py-[clamp(6rem,12vh,10rem)] md:px-10"
+        className="mx-auto max-w-[90rem] px-6 py-16 md:py-[clamp(6rem,12vh,10rem)] md:px-10"
       >
         <SectionIndex n="03" label="Selected shipping" />
         <h2
@@ -168,7 +168,7 @@ export default function CareerPage() {
       {/* 04 — DOWNLOAD: inverted slab, one line. */}
       <section
         aria-labelledby="download-heading"
-        className="bg-ink py-[clamp(5rem,10vh,8rem)] text-paper"
+        className="bg-ink py-14 text-paper md:py-[clamp(5rem,10vh,8rem)]"
       >
         <div className="mx-auto max-w-[90rem] px-6 md:px-10">
           <SectionIndex n="04" label="Download" tone="light" />

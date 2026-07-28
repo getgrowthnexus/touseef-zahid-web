@@ -17,7 +17,7 @@ export default function Masthead() {
   return (
     <section
       aria-labelledby="masthead-name"
-      className="flex min-h-[calc(100svh-4.5rem)] flex-col"
+      className="flex min-h-[calc(100svh-4rem)] flex-col md:min-h-[calc(100svh-4.5rem)]"
     >
       <div className="px-6 pt-8 md:px-10">
         <SectionIndex n="01" label="Masthead" />
@@ -26,13 +26,13 @@ export default function Masthead() {
       <div className="flex flex-1 flex-col justify-center px-6 md:px-10">
         <h1
           id="masthead-name"
-          className="font-display uppercase leading-[0.9] tracking-[-0.04em]"
+          className="font-display uppercase leading-[0.86] tracking-[-0.04em]"
         >
           <span className="block overflow-hidden">
-            <span className="press text-[clamp(3rem,22vw,26rem)]">Touseef</span>
+            <span className="press text-[clamp(4.25rem,25vw,26rem)]">Touseef</span>
           </span>
           <span className="block overflow-hidden">
-            <span className="press press-2 text-[clamp(3.75rem,31vw,36rem)]">
+            <span className="press press-2 text-[clamp(5.75rem,36vw,36rem)]">
               Zahid
             </span>
           </span>
@@ -41,13 +41,13 @@ export default function Masthead() {
 
       <Rule />
 
-      <p className="rise rise-1 px-6 py-6 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 md:px-10">
+      <p className="rise rise-1 px-6 py-5 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 md:px-10 md:py-6">
         {site.role} <span aria-hidden="true" className="text-ink-3">·</span>{" "}
         {site.location}
       </p>
 
-      <div className="rise rise-2 flex justify-center pb-10">
-        <span className="scroll-cue block h-16 w-px bg-rule" aria-hidden="true" />
+      <div className="rise rise-2 flex justify-center pb-8 md:pb-10">
+        <span className="scroll-cue block h-12 w-px bg-rule md:h-16" aria-hidden="true" />
       </div>
     </section>
   );

@@ -12,15 +12,23 @@ export default function Nav() {
     <header className="border-b border-rule">
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-[90rem] items-baseline justify-between px-6 py-5 md:px-10"
+        className="mx-auto flex max-w-[90rem] items-baseline justify-between gap-4 px-6 py-4 md:px-10 md:py-5"
       >
         <Link
           href="/"
-          className="font-display text-2xl leading-none tracking-tight"
+          aria-label={site.name}
+          className="shrink-0 font-display leading-none tracking-tight"
         >
-          {site.name}
+          {/* Monogram on phones (matches the T favicon) so the full name never
+              fights the nav labels for room; full name from md up. */}
+          <span className="text-2xl md:hidden" aria-hidden="true">
+            TZ
+          </span>
+          <span className="hidden text-2xl md:inline" aria-hidden="true">
+            {site.name}
+          </span>
         </Link>
-        <ul className="flex items-center gap-6 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 md:gap-10">
+        <ul className="flex items-center gap-x-5 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 md:gap-10">
           {nav.map((item) => (
             <li key={item.href}>
               <Link
