@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description:
-    "Personal site of Touseef Zahid — Entrepreneur & Lead Developer based in RYK, PK. Fast, hand-built web work.",
+    "Personal site of Touseef Zahid — developer, entrepreneur and founder of Growth Nexus in RYK, PK. Fast, hand-built web software, shipped end to end.",
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,

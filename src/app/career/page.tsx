@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   ogTitle: "Career — Touseef Zahid",
   path: "/career",
   description:
-    "The ledger — roles, capabilities and case notes for Touseef Zahid, Lead Developer.",
+    "The ledger — the roles, capabilities and shipped work behind Touseef Zahid: developer, entrepreneur and founder of Growth Nexus.",
 });
 
 // /career — four sections (§7). Server component apart from Reveal wrappers.

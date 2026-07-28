@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMeta({
   ogTitle: "About — Touseef Zahid",
   path: "/about",
   description:
-    "Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — how I work, the tools I keep, and the discipline behind the work.",
+    "Touseef Zahid — developer, entrepreneur and founder of Growth Nexus. How I got here, the tools I trust, and the standard I build to.",
 });
 
 // /about — four sections (§6), each a distinct mechanic. Server component apart

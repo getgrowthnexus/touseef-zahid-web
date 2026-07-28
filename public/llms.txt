@@ -1,13 +1,14 @@
 # Touseef Zahid
 
-> Touseef Zahid — Entrepreneur & Lead Developer based in RYK, Pakistan. Personal site: fast, hand-built web work, no template, no tracking.
+> Touseef Zahid — developer and entrepreneur, founder of Growth Nexus, based in RYK, Pakistan. Personal site: fast, hand-built web work, no template, no tracking.
 
-Touseef Zahid is an Entrepreneur & Lead Developer. He designs and ships production web software end to end — architecture, build, and the details that make it fast and durable.
+Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus — a studio he built and now leads. He started out freelance, building other people's ideas, then started building his own; today he ships production web software end to end — architecture, build, and the details that make it fast and durable. Shipped products include VoxEdge (a voice AI assistant), Atwir Brain Engine (a WooCommerce commerce-intelligence plugin) and ShipEast (a Flutter courier app).
 
 - Name: Touseef Zahid
-- Title: Entrepreneur & Lead Developer
+- Title: Entrepreneur & Lead Developer (founder, Growth Nexus)
 - Location: RYK, Punjab, Pakistan
 - Site: https://touseefzahid.com
+- Studio: https://www.getgrowthnexus.com/
 
 ## Pages
 - [Home](https://touseefzahid.com/): masthead, current work, selected work, method, career ledger, contact.

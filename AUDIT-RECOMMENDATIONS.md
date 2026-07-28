@@ -8,6 +8,31 @@ Legend: 🔴 **P0 = do not share the link until fixed** · 🟠 **P1 = fix befor
 
 ---
 
+## ✅ Implementation status (2026-07-28)
+
+All code/config recommendations below have been **implemented and verified** (`next build` passes clean, 12 static routes, TypeScript green). What was done:
+
+**Security & backend**
+- Contact env aligned: `.env.local` now uses `CONTACT_TO` / `CONTACT_FROM` (was the ignored `CONTACT_NOTIFY_EMAIL`). Unused Supabase keys removed.
+- Contact form hardened: **honeypot** field, **IP rate limit** (`src/lib/ratelimit.ts`, 5/min), name CR/LF rejected in Zod, subject header sanitised. Turnstile stays env-gated (`.env.local` has commented placeholders to enable it).
+
+**Content**
+- `career.ts` rewritten as an honest Growth Nexus ledger (real projects — VoxEdge, Atwir Brain Engine, ShipEast — no invented employers or metrics). All `TODO(owner)` render-strings gone.
+- CV download slab removed (no 404). `now.reading` / `now.building` set to real values. All 6 portfolio deep-links verified `200`.
+
+**SEO / schema**
+- `Person` schema enriched: `image`, `description`, `knowsAbout`, `worksFor` (Growth Nexus). `ProfilePage` added on `/about`. `theme-color` viewport export added (light/dark).
+- (Twitter cards, OG siteName/locale, authors/creator, robots, GSC verification, breadcrumbs — already present.)
+
+**Photos / a11y / mobile / PWA**
+- Real portrait wired in (`assets/real-about-portrait.png` → optimised `portrait.jpg`). False/duplicate band alt text replaced with neutral descriptions.
+- `paper/40` text on ink slabs bumped to `paper/70` (WCAG AA). Copy-email button `aria-label` added. `Currently` → `svh`. Nav tightened for 320px.
+- `apple-icon.png` (180²), manifest (`manifest.ts`) + 192/512 icons added. `llms.txt` stale lines fixed.
+
+**Left for the owner** (needs real-world input, cannot be fabricated): supply a real CV PDF + re-enable the Download slab; confirm the career dates/titles draft; verify the Resend sending domain; set Turnstile keys before opening the form to traffic; set up Google Search Console + submit the sitemap; swap remaining stock band photos when real ones exist.
+
+---
+
 ## 0. Ship-blockers (the "I opened your link and…" list)
 
 | # | Severity | Issue | Where |

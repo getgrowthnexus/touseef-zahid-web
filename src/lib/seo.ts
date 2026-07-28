@@ -98,7 +98,7 @@ export function personWebsiteGraph() {
     name: site.name,
     jobTitle: site.role,
     description:
-      "Entrepreneur & Lead Developer building fast, hand-built production web software end to end.",
+      "Developer and entrepreneur, founder of Growth Nexus — building fast, hand-built production web software end to end.",
     url: site.url,
     image: `${site.url}/img/portrait.jpg`,
     address: {

@@ -1,30 +1,28 @@
 /**
- * /about content (§6). The prose is a DRAFT written in the brief's voice —
- * understated, first person, concrete — as a starting point.
- *
- * TODO(owner): this is where your 10 bio answers go. Replace the draft with the
- * real thing; edit freely. Nothing here states a fact about your history that I
- * could not know — it's about method, which is safe to draft and easy to correct.
+ * /about content (§6). First person, direct, founder-forward — Touseef's own
+ * voice, not an employee bio: a developer who became an entrepreneur and now
+ * builds and leads Growth Nexus. The story is his real arc (freelance →
+ * founding the studio → the products he's shipped); no invented metrics.
  */
 
-/** §1 portrait statement (display-l). */
+/** §1 portrait statement (display-l) — a line that stands on its own. */
 export const statement =
-  "I build websites and web applications, and I keep them fast.";
+  "I stopped building other people's ideas and started building my own.";
 
 /** §1 print-credit caption hanging in the gutter under the photo. */
-export const portraitCaption = "RYK, Pakistan";
+export const portraitCaption = "Touseef Zahid · RYK, Pakistan";
 
 /** §2 the long version. One paragraph per entry; the first gets the drop cap. */
 export const longVersion: string[] = [
-  "I am a developer. I write the front end and the back end, and I care most about the part a person actually feels: how quickly the page arrives, how little it asks of their device, and whether the thing does what it says.",
-  "I work with a small set of tools I trust rather than a long list I can name. Most of my work is built with Next.js, TypeScript and Postgres, styled by hand. I would rather know a few tools deeply than reach for a new one every quarter.",
-  "The discipline I hold to is weight. A page that ships less code renders sooner, drains less battery, and breaks in fewer ways. I measure the bytes, I keep them down, and I treat a regression in load time as a bug, not a detail.",
-  "I write plainly, in code and in prose. I prefer a short function with an obvious name to a clever one. When I lead, I try to leave the codebase easier to work in than I found it, and to let the people around me ship without waiting on me.",
+  "I'm Touseef — a developer and an entrepreneur. I write software, and I run Growth Nexus, the studio I built and now lead. The title on the door changed over the years; the habit of building never did. I still write the front end and the back end myself, and I still care most about the part a person actually feels — how fast the page arrives and whether the thing does what it says.",
+  "I didn't get here in a straight line. I started freelance, taking on whatever came, learning on deadline and in public. I said yes to hard briefs, missed a few, shipped more, and slowly worked out what I was actually good at. At some point building other people's ideas taught me how to build my own — and Growth Nexus is what came out of that.",
+  "Since then I've shipped real products end to end: a voice AI assistant, a commerce-intelligence plugin for WooCommerce, a Flutter courier app, travel and learning platforms. Most of it is Next.js, TypeScript and Postgres, styled by hand. I'd still rather know a few tools deeply than collect a long list I can name.",
+  "The standard I hold to is weight. A page that ships less code arrives sooner, asks less of someone's device, and breaks in fewer ways — so I measure the bytes and I keep them down. That's how I build, and it's how I run the studio: leave the work, and the people, better than I found them.",
 ];
 
 /** §2 pull quote, breaks the margin, display-m italic. */
 export const pullQuote =
-  "I would rather know a few tools deeply than name a long list.";
+  "Building other people's ideas taught me how to build my own.";
 
 /** §3 instruments — the honest specimen table. On hover a row reveals one line. */
 export type Instrument = { tool: string; years: string; use: string; note: string };

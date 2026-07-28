@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMeta({
   path: "",
   ogTitle: "Touseef Zahid — Entrepreneur & Lead Developer",
   description:
-    "Personal site of Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK. Fast, hand-built web work.",
+    "Personal site of Touseef Zahid — developer, entrepreneur and founder of Growth Nexus in RYK, PK. Fast, hand-built web software, shipped end to end.",
 });
 
 export default function HomePage() {
