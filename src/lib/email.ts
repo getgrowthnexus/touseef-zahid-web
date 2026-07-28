@@ -15,7 +15,7 @@ export async function sendContactEmail(
   if (!key) return { sent: false, reason: "not-configured" };
 
   const to = process.env.CONTACT_TO ?? "hello@touseefzahid.com";
-  const from = process.env.CONTACT_FROM ?? "Touseef Zahid <site@touseefzahid.com>";
+  const from = process.env.CONTACT_FROM ?? "Touseef Zahid <hello@touseefzahid.com>";
 
   const resend = new Resend(key);
   const { error } = await resend.emails.send({
