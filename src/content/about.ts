@@ -12,7 +12,7 @@ export const statement =
   "I build websites and web applications, and I keep them fast.";
 
 /** §1 print-credit caption hanging in the gutter under the photo. */
-export const portraitCaption = "RYK, Pakistan · TODO(owner): swap for your portrait";
+export const portraitCaption = "RYK, Pakistan";
 
 /** §2 the long version. One paragraph per entry; the first gets the drop cap. */
 export const longVersion: string[] = [
@@ -61,9 +61,9 @@ export const instruments: Instrument[] = [
   },
 ];
 
-/** §4 off-the-clock captions (photos are placeholders until asset #4 arrives). */
+/** §4 off-the-clock. Two quiet frames and one card for the studio I run. */
 export const offTheClock: { alt: string; caption: string }[] = [
-  { alt: "TODO(owner): photo 1", caption: "TODO(owner): a caption" },
-  { alt: "TODO(owner): photo 2", caption: "TODO(owner): a caption" },
-  { alt: "TODO(owner): photo 3", caption: "TODO(owner): a caption" },
+  { alt: "An open book on a table", caption: "Off the clock — reading" },
+  { alt: "A quiet cup, away from the screen", caption: "Off the clock — slow mornings" },
+  { alt: "Growth Nexus", caption: "Growth Nexus — the studio I run" },
 ];

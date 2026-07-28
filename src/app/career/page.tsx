@@ -69,8 +69,8 @@ export default function CareerPage() {
 
       <FullBleedFigure
         src="/img/career-band.jpg"
-        alt="Editorial band image (placeholder stock)"
-        caption="In the work · TODO(owner): replace with your own"
+        alt="Touseef Zahid at work"
+        caption="The work, up close"
         priority={false}
       />
 

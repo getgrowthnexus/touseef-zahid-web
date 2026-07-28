@@ -33,8 +33,8 @@ export default function HomePage() {
       <Work />
       <FullBleedFigure
         src="/img/home-band.jpg"
-        alt="Editorial band image (placeholder stock)"
-        caption="The desk · TODO(owner): replace with your own"
+        alt="Touseef Zahid at work"
+        caption="Fast, hand-built web work"
       />
       <Rule />
       <Method />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import SectionIndex from "@/components/SectionIndex";
 import Rule from "@/components/Rule";
@@ -36,11 +37,9 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
           <figure className="md:sticky md:top-24 md:self-start">
             <div className="portrait">
-              {/* TODO(owner): asset #1 — vertical 3:4 portrait, >=2000px tall.
-                  Swap /public/img/portrait.jpg (currently monochrome stock). */}
               <Photo
                 src="/img/portrait.jpg"
-                alt="Touseef Zahid — portrait (placeholder stock)"
+                alt="Touseef Zahid"
                 priority
                 sizes="(max-width: 768px) 90vw, 40vw"
                 className="aspect-[3/4] w-full"
@@ -144,7 +143,7 @@ export default function AboutPage() {
           <figure className="col-span-1 md:col-span-5 md:col-start-1">
             <Photo
               src="/img/offclock-1.jpg"
-              alt="Off the clock (placeholder stock)"
+              alt={offTheClock[0].alt}
               sizes="(max-width: 768px) 45vw, 40vw"
               className="aspect-[3/4]"
             />
@@ -155,7 +154,7 @@ export default function AboutPage() {
           <figure className="col-span-1 md:col-span-6 md:col-start-7 md:mt-24">
             <Photo
               src="/img/offclock-2.jpg"
-              alt="Off the clock (placeholder stock)"
+              alt={offTheClock[1].alt}
               sizes="(max-width: 768px) 45vw, 48vw"
               className="aspect-[3/2]"
             />
@@ -163,15 +162,28 @@ export default function AboutPage() {
               {offTheClock[1].caption}
             </figcaption>
           </figure>
+          {/* The studio I run — the one colour mark in the collage, linked out. */}
           <figure className="col-span-2 md:col-span-4 md:col-start-3">
-            <Photo
-              src="/img/offclock-3.jpg"
-              alt="Off the clock (placeholder stock)"
-              sizes="(max-width: 768px) 90vw, 33vw"
-              className="aspect-square"
-            />
+            <a
+              href="https://www.getgrowthnexus.com/"
+              target="_blank"
+              rel="me noopener"
+              className="img-zoom group block border border-rule bg-paper-2"
+              aria-label="Growth Nexus — opens in a new tab"
+            >
+              <div className="relative aspect-square">
+                <Image
+                  src="/img/growth-nexus.png"
+                  alt={offTheClock[2].alt}
+                  fill
+                  sizes="(max-width: 768px) 90vw, 33vw"
+                  className="object-contain p-8 grayscale transition duration-500 group-hover:grayscale-0"
+                />
+              </div>
+            </a>
             <figcaption className="mt-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-3">
-              {offTheClock[2].caption}
+              <span className="link">{offTheClock[2].caption}</span>{" "}
+              <span aria-hidden="true">↗</span>
             </figcaption>
           </figure>
         </div>

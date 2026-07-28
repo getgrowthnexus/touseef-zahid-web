@@ -89,7 +89,10 @@ export default function Work() {
         <ul>
           {work.map((p, i) => (
             <li key={p.n} className="border-t border-rule last:border-b">
-              <div
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener"
                 className="work-row flex flex-col gap-2 px-2 py-7 md:grid md:grid-cols-[4rem_1fr_auto] md:items-baseline md:gap-8"
                 onMouseEnter={() => setActive(i)}
                 onMouseLeave={() =>
@@ -100,23 +103,32 @@ export default function Work() {
                   {p.n}
                 </span>
                 <span className="font-display text-display-m leading-none">
-                  {p.name}
+                  {p.name}{" "}
+                  <span aria-hidden="true" className="align-super text-[0.3em] opacity-40">
+                    ↗
+                  </span>
                 </span>
                 <span className="font-mono text-meta uppercase tracking-[0.12em] opacity-60">
-                  {p.role} <span aria-hidden="true">·</span> {p.year}
+                  {p.role} <span aria-hidden="true">·</span> {p.tag}
                 </span>
-              </div>
+              </a>
 
-              {/* Coarse-pointer fallback: the thumbnail inline under the row. */}
-              {!canHover && p.thumb && (
-                <div className="px-2 pb-8">
+              {/* Coarse-pointer fallback: the thumbnail inline under the row.
+                  Grayscale at rest, colour on tap/hover — mirrors the studio. */}
+              {!canHover && (
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="group block px-2 pb-8"
+                >
                   <Photo
                     src={p.thumb}
-                    alt={p.alt ?? p.name}
+                    alt={p.alt}
                     sizes="(max-width: 768px) 90vw, 360px"
-                    className="aspect-[3/2] w-full max-w-[360px] border border-rule"
+                    className="aspect-[3/2] w-full max-w-[360px] border border-rule grayscale transition duration-500 group-hover:grayscale-0 group-active:grayscale-0"
                   />
-                </div>
+                </a>
               )}
             </li>
           ))}

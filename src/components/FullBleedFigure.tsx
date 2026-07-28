@@ -3,11 +3,8 @@ import Photo from "@/components/Photo";
 /**
  * A single full-bleed editorial image band with a mono caption tucked to one
  * side — the site's one place where a photograph carries a section on its own.
- * Cinematic ratio, grayscale source, hairline caption. Server component.
- *
- * TODO(owner): the image is stock standing in for a real photograph (a
- * workspace, a detail from a project, or a portrait). Swap the file in
- * /public/img to replace it — no code change needed.
+ * Cinematic ratio, hairline caption. Server component. Swap the file in
+ * /public/img to change the image — no code change needed.
  */
 export default function FullBleedFigure({
   src,
