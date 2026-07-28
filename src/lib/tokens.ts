@@ -36,15 +36,19 @@ export const site = {
   role: "Entrepreneur & Lead Developer",
   location: "RYK, PK",
   domain: "touseefzahid.com",
-  url: "https://touseefzahid.com",
+  // Canonical host is www — it matches the primary domain configured in Vercel,
+  // so the apex 308s to www at the edge and there is exactly one indexable host.
+  // (The apex→www redirect is also enforced in next.config.ts as a safety net.)
+  url: "https://www.touseefzahid.com",
   locale: "en_US",
 } as const;
 
 /**
  * Search-engine ownership proofs. These are public strings by design — they
  * only prove control of the property to the console that issued them.
- * Google Search Console, URL-prefix property https://touseefzahid.com/.
- * Removing this meta tag un-verifies the property, so leave it in place.
+ * Google Search Console. The canonical host is www (the apex 308s to it), so
+ * verify a Domain property (covers apex + www) or a URL-prefix property for
+ * https://www.touseefzahid.com/. Removing this meta tag un-verifies it.
  */
 export const verification = {
   google: "a4sZ3tLHWs7abiEnMKMlD-qdi432tpX5UZ6zaq4K3ck",

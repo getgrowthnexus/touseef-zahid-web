@@ -52,16 +52,19 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 
-  // One canonical hostname. Without this, www.touseefzahid.com and
-  // touseefzahid.com serve identical HTML and Google has to guess which to
-  // index — the classic duplicate-content report in Search Console. A
-  // permanent 308 to the apex settles it before the canonical tag is even
-  // read. Harmless if the host already redirects at the edge.
+  // One canonical hostname: www. Without this, the apex and www serve identical
+  // HTML and Google has to guess which to index — the classic duplicate-content
+  // report in Search Console. A permanent 308 from the apex to www settles it.
+  //
+  // This MUST point the same direction as the primary domain in Vercel (www).
+  // The previous version redirected www→apex while Vercel redirected apex→www,
+  // which produced an infinite apex↔www redirect loop ("can't reach the page").
+  // Matching directions is what breaks the loop.
   async redirects() {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: `www.${site.domain}` }],
+        has: [{ type: "host", value: site.domain }],
         destination: `${site.url}/:path*`,
         permanent: true,
       },

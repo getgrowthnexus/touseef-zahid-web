@@ -7,14 +7,14 @@ Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus â
 - Name: Touseef Zahid
 - Title: Entrepreneur & Lead Developer (founder, Growth Nexus)
 - Location: RYK, Punjab, Pakistan
-- Site: https://touseefzahid.com
+- Site: https://www.touseefzahid.com
 - Studio: https://www.getgrowthnexus.com/
 
 ## Pages
-- [Home](https://touseefzahid.com/): masthead, current work, selected work, method, career ledger, contact.
-- [About](https://touseefzahid.com/about): the long version, the instruments (tools), off the clock.
-- [Career](https://touseefzahid.com/career): the ledger of roles, capabilities and selected shipping.
-- [Get in touch](https://touseefzahid.com/get-in-touch): direct contact form, email and channels. Replies within 24 hours.
+- [Home](https://www.touseefzahid.com/): masthead, current work, selected work, method, career ledger, contact.
+- [About](https://www.touseefzahid.com/about): the long version, the instruments (tools), off the clock.
+- [Career](https://www.touseefzahid.com/career): the ledger of roles, capabilities and selected shipping.
+- [Get in touch](https://www.touseefzahid.com/get-in-touch): direct contact form, email and channels. Replies within 24 hours.
 
 ## Contact
 - Email: hello@touseefzahid.com
