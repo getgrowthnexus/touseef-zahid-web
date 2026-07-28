@@ -5,6 +5,8 @@ import SectionIndex from "@/components/SectionIndex";
 import Rule from "@/components/Rule";
 import Reveal from "@/components/Reveal";
 import Photo from "@/components/Photo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbGraph, pageMeta, profilePageGraph } from "@/lib/seo";
 import {
   statement,
   portraitCaption,
@@ -14,13 +16,13 @@ import {
   offTheClock,
 } from "@/content/about";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
+  ogTitle: "About — Touseef Zahid",
+  path: "/about",
   description:
     "Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — how I work, the tools I keep, and the discipline behind the work.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: "About — Touseef Zahid" },
-};
+});
 
 // /about — four sections (§6), each a distinct mechanic. Server component apart
 // from the thin Reveal wrappers; the portrait grayscale→colour and the
@@ -28,6 +30,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbGraph("About", "/about")} />
+      <JsonLd data={profilePageGraph("/about")} />
       {/* 01 — PORTRAIT: split plate. */}
       <section
         aria-labelledby="about-statement"

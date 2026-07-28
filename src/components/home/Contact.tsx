@@ -45,6 +45,7 @@ export default function Contact() {
           onClick={copy}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
+          aria-label={`Copy email address ${links.email} to clipboard`}
           className="mt-8 block max-w-full break-words text-left font-display text-[clamp(1.9rem,8.5vw,6rem)] leading-[0.95] tracking-[-0.02em] text-paper"
         >
           <span className={`glyph-row ${hover ? "is-italic" : ""}`}>
@@ -85,7 +86,7 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          <p className="font-mono text-meta uppercase tracking-[0.12em] text-paper/40">
+          <p className="font-mono text-meta uppercase tracking-[0.12em] text-paper/70">
             {colophon}
           </p>
         </div>

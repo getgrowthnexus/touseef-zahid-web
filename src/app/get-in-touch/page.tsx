@@ -3,22 +3,25 @@ import Link from "next/link";
 import SectionIndex from "@/components/SectionIndex";
 import Rule from "@/components/Rule";
 import ContactForm from "@/components/contact/ContactForm";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbGraph, pageMeta } from "@/lib/seo";
 import { colophon } from "@/lib/tokens";
 import { now } from "@/content/now";
 import { channels } from "@/content/links";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Get in touch",
+  ogTitle: "Get in touch — Touseef Zahid",
+  path: "/get-in-touch",
   description:
     "One clear way in. Email Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — replies within a day.",
-  alternates: { canonical: "/get-in-touch" },
-  openGraph: { url: "/get-in-touch", title: "Get in touch — Touseef Zahid" },
-};
+});
 
 // /get-in-touch — three sections (§8). The form is the one client component.
 export default function GetInTouchPage() {
   return (
     <>
+      <JsonLd data={breadcrumbGraph("Get in touch", "/get-in-touch")} />
       {/* 01 — THE DESK */}
       <section
         aria-labelledby="desk-heading"

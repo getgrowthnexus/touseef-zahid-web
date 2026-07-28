@@ -14,7 +14,7 @@ export default function Currently() {
   return (
     <section
       aria-labelledby="currently-heading"
-      className="flex min-h-[40vh] flex-col justify-between bg-ink py-10 text-paper"
+      className="flex min-h-[40svh] flex-col justify-between bg-ink py-10 text-paper"
     >
       <div className="mx-auto w-full max-w-[90rem] px-6 md:px-10">
         <SectionIndex n="02" label="Currently" tone="light" />
@@ -37,13 +37,13 @@ export default function Currently() {
 
       <div className="mx-auto grid w-full max-w-[90rem] gap-4 px-6 font-mono text-meta uppercase tracking-[0.12em] text-paper/70 md:grid-cols-3 md:px-10">
         <p>
-          <span className="text-paper/40">Now</span> — {now.building}
+          <span className="text-paper/70">Now</span> — {now.building}
         </p>
         <p>
-          <span className="text-paper/40">Reading</span> — {now.reading}
+          <span className="text-paper/70">Reading</span> — {now.reading}
         </p>
         <p>
-          <span className="text-paper/40">Since</span> — {now.since}
+          <span className="text-paper/70">Since</span> — {now.since}
         </p>
       </div>
     </section>

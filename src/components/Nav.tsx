@@ -28,7 +28,7 @@ export default function Nav() {
             {site.name}
           </span>
         </Link>
-        <ul className="flex items-center gap-x-5 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 md:gap-10">
+        <ul className="flex items-center gap-x-3.5 font-mono text-meta uppercase tracking-[0.06em] text-ink-2 sm:gap-x-5 sm:tracking-[0.12em] md:gap-10">
           {nav.map((item) => (
             <li key={item.href}>
               <Link

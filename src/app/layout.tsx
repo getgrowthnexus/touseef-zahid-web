@@ -1,9 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/tokens";
+import { color, site, verification } from "@/lib/tokens";
+
+// Colours the mobile browser chrome to match the design in each scheme: paper
+// while the light masthead is at the top, ink for the dark UI. In Next 16 this
+// belongs in a `viewport` export, not `metadata`.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: color.paper },
+    { media: "(prefers-color-scheme: dark)", color: color.ink },
+  ],
+};
 
 // Self-hosted, subset latin, size-adjusted fallback (default) for near-zero CLS.
 // Instrument Serif ships one weight (400) with a true italic — the signature.
@@ -36,6 +46,31 @@ export const metadata: Metadata = {
   description:
     "Personal site of Touseef Zahid — Entrepreneur & Lead Developer based in RYK, PK. Fast, hand-built web work.",
   applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  // Google Search Console ownership proof for the URL-prefix property. Emitted
+  // on every page (the home page is the one it checks). See `verification` in
+  // src/lib/tokens.ts — deleting it un-verifies the property.
+  verification: { google: verification.google },
+  // Explicit and permissive: index everything, and let Google use full-size
+  // image previews and unlimited snippet length in the SERP. Without the
+  // googleBot block, Google applies its conservative preview defaults.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  // Suppresses the auto-linking of bare phone numbers/addresses on iOS Safari,
+  // which would otherwise inject markup Google sees but the design never asked
+  // for.
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export default function RootLayout({

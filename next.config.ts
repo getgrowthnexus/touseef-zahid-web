@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { site } from "./src/lib/tokens";
 
 // This site ships zero third parties, so the CSP can be genuinely tight.
 // It is set as a static response header (not via a nonce/proxy) on purpose:
@@ -49,6 +50,22 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+
+  // One canonical hostname. Without this, www.touseefzahid.com and
+  // touseefzahid.com serve identical HTML and Google has to guess which to
+  // index — the classic duplicate-content report in Search Console. A
+  // permanent 308 to the apex settles it before the canonical tag is even
+  // read. Harmless if the host already redirects at the edge.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: `www.${site.domain}` }],
+        destination: `${site.url}/:path*`,
+        permanent: true,
+      },
+    ];
   },
 };
 

@@ -3,20 +3,23 @@ import SectionIndex from "@/components/SectionIndex";
 import Rule from "@/components/Rule";
 import Reveal from "@/components/Reveal";
 import FullBleedFigure from "@/components/FullBleedFigure";
-import { career, capabilities, caseNotes, cv } from "@/content/career";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbGraph, pageMeta } from "@/lib/seo";
+import { career, capabilities, caseNotes } from "@/content/career";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Career",
+  ogTitle: "Career — Touseef Zahid",
+  path: "/career",
   description:
     "The ledger — roles, capabilities and case notes for Touseef Zahid, Lead Developer.",
-  alternates: { canonical: "/career" },
-  openGraph: { url: "/career", title: "Career — Touseef Zahid" },
-};
+});
 
 // /career — four sections (§7). Server component apart from Reveal wrappers.
 export default function CareerPage() {
   return (
     <>
+      <JsonLd data={breadcrumbGraph("Career", "/career")} />
       {/* 01 — THE LEDGER: full ruled timeline, sticky year rail. */}
       <section
         aria-labelledby="career-heading"
@@ -69,7 +72,7 @@ export default function CareerPage() {
 
       <FullBleedFigure
         src="/img/career-band.jpg"
-        alt="Touseef Zahid at work"
+        alt="Close monochrome detail of a working setup"
         caption="The work, up close"
         priority={false}
       />
@@ -165,30 +168,6 @@ export default function CareerPage() {
         </div>
       </section>
 
-      {/* 04 — DOWNLOAD: inverted slab, one line. */}
-      <section
-        aria-labelledby="download-heading"
-        className="bg-ink py-14 text-paper md:py-[clamp(5rem,10vh,8rem)]"
-      >
-        <div className="mx-auto max-w-[90rem] px-6 md:px-10">
-          <SectionIndex n="04" label="Download" tone="light" />
-          <h2 id="download-heading" className="sr-only">
-            Download
-          </h2>
-          <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
-            <a
-              href={cv.href}
-              className="link font-display text-display-m text-paper"
-              download
-            >
-              Curriculum vitae <span aria-hidden="true">↓</span>
-            </a>
-            <span className="font-mono text-meta uppercase tracking-[0.12em] text-paper/50">
-              {cv.meta}
-            </span>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

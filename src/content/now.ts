@@ -7,8 +7,8 @@
  */
 export const now = {
   responseNote: "Replies within 24 hours",
-  building: "A personal site with no template and no tracking", // NOW:
-  reading: "The Pragmatic Programmer", // READING: — TODO(owner)
+  building: "Web software at Growth Nexus", // NOW: — keep current
+  reading: "Designing Data-Intensive Applications", // READING: — TODO(owner): swap to what you're actually reading
   since: "2019", // SINCE:
 } as const;
 

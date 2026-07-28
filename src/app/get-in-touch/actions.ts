@@ -1,8 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { contactSchema } from "@/lib/validation";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { sendContactEmail } from "@/lib/email";
+import { rateLimit, clientIp } from "@/lib/ratelimit";
 
 export type ContactState = {
   ok: boolean;
@@ -19,6 +21,21 @@ export async function submitContact(
   _prev: ContactState,
   formData: FormData,
 ): Promise<ContactState> {
+  // Honeypot: a hidden field no human fills. If it has a value it's a bot —
+  // report success so the bot learns nothing, and send nothing.
+  if ((formData.get("company") as string)?.trim()) {
+    return { ok: true, message: "Got it. I'll reply within a day." };
+  }
+
+  // Rate limit by IP before doing any work (validation, Turnstile, Resend).
+  const ip = clientIp(await headers());
+  if (!rateLimit(ip).ok) {
+    return {
+      ok: false,
+      message: "That's a few messages in a row — give it a minute and retry.",
+    };
+  }
+
   const parsed = contactSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),

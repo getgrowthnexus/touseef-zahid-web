@@ -1,7 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Not found" };
+// The 404 status alone is enough for Google, but the explicit noindex stops
+// this page being indexed if it is ever reached with a 200 (a soft 404 from a
+// misconfigured host, for instance).
+export const metadata: Metadata = {
+  title: "Not found",
+  robots: { index: false, follow: true },
+};
 
 // Editorial 404 — paper, one big serif line, one way back. Server component.
 export default function NotFound() {

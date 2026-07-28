@@ -12,8 +12,8 @@ Touseef Zahid is an Entrepreneur & Lead Developer. He designs and ships producti
 ## Pages
 - [Home](https://touseefzahid.com/): masthead, current work, selected work, method, career ledger, contact.
 - [About](https://touseefzahid.com/about): the long version, the instruments (tools), off the clock.
-- [Career](https://touseefzahid.com/career): the ledger of roles, capabilities, selected shipping, CV.
-- [Get in touch](https://touseefzahid.com/get-in-touch): availability and a direct contact form.
+- [Career](https://touseefzahid.com/career): the ledger of roles, capabilities and selected shipping.
+- [Get in touch](https://touseefzahid.com/get-in-touch): direct contact form, email and channels. Replies within 24 hours.
 
 ## Contact
 - Email: hello@touseefzahid.com

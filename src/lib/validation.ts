@@ -6,7 +6,13 @@ import { z } from "zod";
  * zod v4 — top-level z.email().
  */
 export const contactSchema = z.object({
-  name: z.string().trim().min(1, "Tell me your name.").max(120),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Tell me your name.")
+    .max(120)
+    // No CR/LF — `name` flows into the email subject header.
+    .regex(/^[^\r\n]+$/, "That name doesn't look right."),
   email: z.email("That email doesn't look right.").max(200),
   building: z
     .string()

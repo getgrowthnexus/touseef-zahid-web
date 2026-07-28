@@ -37,6 +37,17 @@ export const site = {
   location: "RYK, PK",
   domain: "touseefzahid.com",
   url: "https://touseefzahid.com",
+  locale: "en_US",
+} as const;
+
+/**
+ * Search-engine ownership proofs. These are public strings by design — they
+ * only prove control of the property to the console that issued them.
+ * Google Search Console, URL-prefix property https://touseefzahid.com/.
+ * Removing this meta tag un-verifies the property, so leave it in place.
+ */
+export const verification = {
+  google: "a4sZ3tLHWs7abiEnMKMlD-qdi432tpX5UZ6zaq4K3ck",
 } as const;
 
 /** Primary navigation. Kept here so nav and footer never drift apart. */

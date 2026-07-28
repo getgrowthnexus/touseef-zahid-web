@@ -8,21 +8,20 @@ import Contact from "@/components/home/Contact";
 import Rule from "@/components/Rule";
 import FullBleedFigure from "@/components/FullBleedFigure";
 import JsonLd from "@/components/JsonLd";
-import { personWebsiteGraph } from "@/lib/seo";
+import { pageMeta, personWebsiteGraph } from "@/lib/seo";
 
 // Server component: owns metadata + JSON-LD (§10). The six sections compose the
 // masthead page, each its own mechanic, separated by full-bleed rules or by the
 // colour break of an inverted slab.
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: "Touseef Zahid — Entrepreneur & Lead Developer",
-    description:
-      "Personal site of Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK. Fast, hand-built web work.",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  // No `title`: the home page keeps the layout's default title, which is the
+  // full "Touseef Zahid — Entrepreneur & Lead Developer" rather than the
+  // "%s — Touseef Zahid" template.
+  path: "",
+  ogTitle: "Touseef Zahid — Entrepreneur & Lead Developer",
+  description:
+    "Personal site of Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK. Fast, hand-built web work.",
+});
 
 export default function HomePage() {
   return (
@@ -33,7 +32,7 @@ export default function HomePage() {
       <Work />
       <FullBleedFigure
         src="/img/home-band.jpg"
-        alt="Touseef Zahid at work"
+        alt="A focused, monochrome workspace — desk, screen and keyboard"
         caption="Fast, hand-built web work"
       />
       <Rule />

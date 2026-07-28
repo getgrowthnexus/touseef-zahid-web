@@ -44,6 +44,21 @@ export default function ContactForm() {
 
   return (
     <form action={action} className="max-w-[42rem] space-y-10">
+      {/* Honeypot: hidden from humans (off-screen, not tab-reachable, autofill
+          off). Bots fill every field; a filled value silently short-circuits
+          the send. Not display:none so naive bots that skip hidden inputs
+          still see it. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="company">Company</label>
+        <input
+          id="company"
+          name="company"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="field-row">
         <label
           htmlFor="name"

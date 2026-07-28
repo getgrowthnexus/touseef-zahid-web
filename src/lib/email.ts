@@ -17,12 +17,16 @@ export async function sendContactEmail(
   const to = process.env.CONTACT_TO ?? "hello@touseefzahid.com";
   const from = process.env.CONTACT_FROM ?? "Touseef Zahid <hello@touseefzahid.com>";
 
+  // Defence in depth: the subject is a header, so strip any CR/LF and cap the
+  // length even though the Zod schema already rejects newlines in `name`.
+  const safeName = input.name.replace(/[\r\n]+/g, " ").slice(0, 120);
+
   const resend = new Resend(key);
   const { error } = await resend.emails.send({
     from,
     to,
     replyTo: input.email,
-    subject: `New message from ${input.name}`,
+    subject: `New message from ${safeName}`,
     text: [
       `Name: ${input.name}`,
       `Email: ${input.email}`,
