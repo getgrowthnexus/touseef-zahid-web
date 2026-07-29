@@ -53,6 +53,24 @@ export const metadata: Metadata = {
   // on every page (the home page is the one it checks). See `verification` in
   // src/lib/tokens.ts — deleting it un-verifies the property.
   verification: { google: verification.google },
+  // Declared by hand against files in /public rather than using Next's
+  // app/icon.* convention. That convention fingerprints the URL
+  // (/icon.svg?8594eba136ea4c97) and the hash changes on every build, but
+  // Google requires a favicon URL that is *stable* across crawls — a moving
+  // URL is why the SERP fell back to a generic icon. /public is served
+  // verbatim, so these URLs never change.
+  //
+  // /favicon.ico is the load-bearing one: it is a real 16/32/48 multi-size ICO
+  // at the root path that Google's favicon fetcher and every legacy consumer
+  // request directly, with or without a <link>. The SVG is listed second so
+  // modern browsers still prefer the vector in the tab.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+  },
   // Explicit and permissive: index everything, and let Google use full-size
   // image previews and unlimited snippet length in the SERP. Without the
   // googleBot block, Google applies its conservative preview defaults.

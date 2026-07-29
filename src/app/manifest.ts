@@ -19,14 +19,15 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: color.ink,
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
-      { src: "/img/icon-192.png", type: "image/png", sizes: "192x192" },
+      { src: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { src: "/icon-192.png", type: "image/png", sizes: "192x192" },
       // `purpose: "any"`, not "maskable": the mark is drawn edge-to-edge, and
       // the brass rule runs from 18% to 82% width — a maskable safe zone is the
       // centre 80% circle, which would clip both ends of the rule on Android.
       // Claiming maskable without the padding to back it up is how logos end up
       // cropped on home screens.
       {
-        src: "/img/icon-512.png",
+        src: "/icon-512.png",
         type: "image/png",
         sizes: "512x512",
         purpose: "any",
