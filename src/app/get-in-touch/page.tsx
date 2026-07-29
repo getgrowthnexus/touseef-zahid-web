@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
   ogTitle: "Get in touch — Touseef Zahid",
   path: "/get-in-touch",
   description:
-    "One clear way in. Email Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — replies within a day.",
+    "One clear way in. Contact Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — by email or through the form.",
 });
 
 // /get-in-touch — three sections (§8). The form is the one client component.
@@ -32,7 +32,7 @@ export default function GetInTouchPage() {
           id="desk-heading"
           className="mt-6 max-w-[16ch] font-display text-display-xl leading-[0.9]"
         >
-          Email me.
+          Send Email.
         </h1>
         <p className="mt-8 font-mono text-meta uppercase tracking-[0.12em] text-ink-2">
           {now.responseNote}

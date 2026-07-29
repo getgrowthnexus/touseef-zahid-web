@@ -24,7 +24,10 @@ export async function submitContact(
   // Honeypot: a hidden field no human fills. If it has a value it's a bot —
   // report success so the bot learns nothing, and send nothing.
   if ((formData.get("company") as string)?.trim()) {
-    return { ok: true, message: "Got it. I'll reply within a day." };
+    return {
+      ok: true,
+      message: "Got it — a reply will follow as soon as possible.",
+    };
   }
 
   // Rate limit by IP before doing any work (validation, Turnstile, Resend).
@@ -59,10 +62,13 @@ export async function submitContact(
       ok: false,
       message:
         res.reason === "not-configured"
-          ? "Email delivery isn't wired up here yet — reach me directly for now."
-          : "Something went wrong sending that. Reach me directly for now.",
+          ? "Email delivery isn't wired up here yet — use the email address below for now."
+          : "Something went wrong sending that. Use the email address below for now.",
     };
   }
 
-  return { ok: true, message: "Got it. I'll reply within a day." };
+  return {
+    ok: true,
+    message: "Got it — a reply will follow as soon as possible.",
+  };
 }

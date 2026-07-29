@@ -14,7 +14,7 @@ Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus â
 - [Home](https://www.touseefzahid.com/): masthead, current work, selected work, method, career ledger, contact.
 - [About](https://www.touseefzahid.com/about): the long version, the instruments (tools), off the clock.
 - [Career](https://www.touseefzahid.com/career): the ledger of roles, capabilities and selected shipping.
-- [Get in touch](https://www.touseefzahid.com/get-in-touch): direct contact form, email and channels. Replies within 24 hours.
+- [Get in touch](https://www.touseefzahid.com/get-in-touch): direct contact form, email and channels.
 
 ## Contact
 - Email: hello@touseefzahid.com

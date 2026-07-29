@@ -97,7 +97,7 @@ export default function Method() {
             </p>
             <p>
               I would rather ship something quiet that holds up than something
-              loud that needs a rewrite in a year. Most of what I am proud of is
+              loud that needs a rewrite in a year. Most of the best work is
               invisible: the request that never fires, the script that was never
               shipped.
             </p>

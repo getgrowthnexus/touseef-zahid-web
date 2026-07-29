@@ -87,12 +87,12 @@ export function breadcrumbGraph(name: string, path: string) {
 }
 
 /**
- * The Person + WebSite JSON-LD graph (§10). jobTitle carries the owner's own
- * title, "Entrepreneur & Lead Developer". Kept here so every page (and every LLM
- * that reads the graph) sees the same source of truth.
+ * The one Person node, built once and reused. jobTitle carries the owner's own
+ * title, "Entrepreneur & Lead Developer". Every page (and every LLM that reads
+ * the graph) sees the same source of truth, under the same `#person` @id.
  */
-export function personWebsiteGraph() {
-  const person = {
+function personNode() {
+  return {
     "@type": "Person",
     "@id": `${site.url}/#person`,
     name: site.name,
@@ -126,8 +126,11 @@ export function personWebsiteGraph() {
     },
     sameAs: [links.github, links.instagram],
   };
+}
 
-  const website = {
+/** The one WebSite node, under the same `#website` @id on every page. */
+function websiteNode() {
+  return {
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
     url: site.url,
@@ -135,17 +138,30 @@ export function personWebsiteGraph() {
     inLanguage: "en",
     publisher: { "@id": `${site.url}/#person` },
   };
+}
 
+/**
+ * The Person + WebSite JSON-LD graph (§10), emitted on the home page.
+ */
+export function personWebsiteGraph() {
   return {
     "@context": "https://schema.org",
-    "@graph": [person, website],
+    "@graph": [personNode(), websiteNode()],
   };
 }
 
 /**
- * A ProfilePage whose mainEntity points back at the one Person node (defined on
- * the home page). Emitted on /about so Google and AI engines read the page as
- * the canonical profile of the person, not just another article.
+ * A ProfilePage for /about, so Google and AI engines read the page as the
+ * canonical profile of the person rather than just another article.
+ *
+ * `mainEntity` carries the FULL Person node inline, not a `{ "@id": … }`
+ * reference. Google's Rich Results parser does not follow a cross-document
+ * reference: a lone `@id` on this page resolved to an untyped node and it
+ * reported «Invalid object type for field "mainEntity"» (it saw Thing where
+ * ProfilePage requires Person or Organization). Repeating the node under the
+ * same `#person` @id is the fix — consumers that do resolve @ids merge the two
+ * copies into one entity, so nothing is duplicated semantically. `isPartOf`
+ * carries the WebSite node inline for the same reason.
  */
 export function profilePageGraph(path: string) {
   return {
@@ -154,6 +170,7 @@ export function profilePageGraph(path: string) {
     "@id": `${canonicalUrl(path)}#profilepage`,
     url: canonicalUrl(path),
     name: `About — ${site.name}`,
-    mainEntity: { "@id": `${site.url}/#person` },
+    isPartOf: websiteNode(),
+    mainEntity: personNode(),
   };
 }

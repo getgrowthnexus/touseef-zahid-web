@@ -3,6 +3,10 @@
  * voice, not an employee bio: a developer who became an entrepreneur and now
  * builds and leads Growth Nexus. The story is his real arc (freelance →
  * founding the studio → the products he's shipped); no invented metrics.
+ *
+ * Owner rule: never open a line by announcing the self ("I'm Touseef", "I am a
+ * …"). Presence comes from the work described, not from a label — indirect,
+ * plain, and still unmistakably his.
  */
 
 /** §1 portrait statement (display-l) — a line that stands on its own. */
@@ -14,7 +18,7 @@ export const portraitCaption = "Touseef Zahid · RYK, Pakistan";
 
 /** §2 the long version. One paragraph per entry; the first gets the drop cap. */
 export const longVersion: string[] = [
-  "I'm Touseef — a developer and an entrepreneur. I write software, and I run Growth Nexus, the studio I built and now lead. The title on the door changed over the years; the habit of building never did. I still write the front end and the back end myself, and I still care most about the part a person actually feels — how fast the page arrives and whether the thing does what it says.",
+  "Growth Nexus is the studio behind the work — built from nothing, still run day to day, still with the code written by hand. The title on the door changed over the years; the habit of building never did. I write the front end and the back end myself, and I care most about the part a person actually feels — how fast the page arrives and whether the thing does what it says.",
   "I didn't get here in a straight line. I started freelance, taking on whatever came, learning on deadline and in public. I said yes to hard briefs, missed a few, shipped more, and slowly worked out what I was actually good at. At some point building other people's ideas taught me how to build my own — and Growth Nexus is what came out of that.",
   "Since then I've shipped real products end to end: a voice AI assistant, a commerce-intelligence plugin for WooCommerce, a Flutter courier app, travel and learning platforms. Most of it is Next.js, TypeScript and Postgres, styled by hand. I'd still rather know a few tools deeply than collect a long list I can name.",
   "The standard I hold to is weight. A page that ships less code arrives sooner, asks less of someone's device, and breaks in fewer ways — so I measure the bytes and I keep them down. That's how I build, and it's how I run the studio: leave the work, and the people, better than I found them.",

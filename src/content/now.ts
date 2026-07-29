@@ -2,11 +2,12 @@
  * The "alive without a CMS" content (§5.2, §8). One edit here changes the
  * homepage Currently lines and the /get-in-touch availability strip.
  *
- * TODO(owner): keep these current. `responseNote` is a neutral turnaround line —
- * the site deliberately never states an "available / not available" status.
+ * TODO(owner): keep these current. `responseNote` is deliberately open-ended —
+ * the site promises no turnaround time and never states an
+ * "available / not available" status.
  */
 export const now = {
-  responseNote: "Replies within 24 hours",
+  responseNote: "Will get back as soon as possible",
   building: "Web software at Growth Nexus", // NOW: — keep current
   reading: "Designing Data-Intensive Applications", // READING: — TODO(owner): swap to what you're actually reading
   since: "2019", // SINCE:
