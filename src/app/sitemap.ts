@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { canonicalUrl } from "@/lib/seo";
 import { site } from "@/lib/tokens";
+import { work } from "@/content/work";
 
 /**
  * Static sitemap for the four routes (§10). Cached at build — no request-time
@@ -15,8 +16,10 @@ import { site } from "@/lib/tokens";
 const lastModified = {
   "": "2026-11-09",
   "/about": "2026-11-09",
-  "/career": "2026-07-28",
+  "/career": "2026-11-09",
   "/get-in-touch": "2026-07-28",
+  "/faq": "2026-11-09",
+  "/press": "2026-11-09",
 } as const;
 
 /**
@@ -24,9 +27,11 @@ const lastModified = {
  * the person go here, so image search for "Touseef Zahid" finds them under
  * their stable /public URL rather than only through /_next/image.
  */
+const workImages = work.map((w) => canonicalUrl(w.thumb));
 const images: Partial<Record<keyof typeof lastModified, string[]>> = {
-  "": [canonicalUrl(site.portrait)],
+  "": [canonicalUrl(site.portrait), ...workImages],
   "/about": [canonicalUrl(site.portrait)],
+  "/press": [canonicalUrl(site.portrait), ...workImages],
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -10,7 +10,7 @@ export const now = {
   responseNote: "Will get back as soon as possible",
   building: "Web software at Growth Nexus", // NOW: — keep current
   reading: "Designing Data-Intensive Applications", // READING: — TODO(owner): swap to what you're actually reading
-  since: "2019", // SINCE:
+  since: "2021", // SINCE: first freelance work — matches career.ts and getgrowthnexus.com/about
 } as const;
 
 /** The stack marquee — what he actually works in (§5.2). TODO(owner): trim/add. */

@@ -2,7 +2,9 @@
 
 > Touseef Zahid — developer and entrepreneur, founder of Growth Nexus, based in RYK, Pakistan. Personal site: fast, hand-built web work, no template, no tracking.
 
-Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus — a studio he built and now leads. He started out freelance, building other people's ideas, then started building his own; today he ships production web software end to end — architecture, build, and the details that make it fast and durable. Shipped products include VoxEdge (a voice AI assistant), Atwir Brain Engine (a WooCommerce commerce-intelligence plugin) and ShipEast (a Flutter courier app).
+Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus — a studio he built and now leads. He started out freelance, building other people's ideas, then started building his own; today he ships production web software end to end — architecture, build, and the details that make it fast and durable. Shipped products include VoxEdge (a voice AI assistant), Atwir Brain Engine (a WooCommerce commerce-intelligence plugin), ShipEast (a Flutter courier app), Wallet Flights (a travel booking platform), SEO Insights (a WordPress SEO plugin) and The Way Bible Institute (an online learning platform).
+
+Timeline: freelance developer from 2021; founded Growth Nexus in 2023.
 
 - Name: Touseef Zahid (also written "touseefzahid", "touseef zahid")
 - Title: Entrepreneur & Lead Developer (founder, Growth Nexus)
@@ -17,6 +19,8 @@ Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus �
 - [About](https://www.touseefzahid.com/about): the long version, the instruments (tools), off the clock.
 - [Career](https://www.touseefzahid.com/career): the ledger of roles, capabilities and selected shipping.
 - [Get in touch](https://www.touseefzahid.com/get-in-touch): direct contact form, email and channels.
+- [Questions & answers](https://www.touseefzahid.com/faq): who Touseef Zahid is, what he has built, where he is based, how to reach him.
+- [Press kit & bio](https://www.touseefzahid.com/press): short and long bio in the third person, quick facts, and images cleared for use.
 
 ## Contact
 - Email: hello@touseefzahid.com
