@@ -39,7 +39,7 @@ export const instruments: Instrument[] = [
   },
   {
     tool: "TypeScript",
-    years: "6y",
+    years: "5y",
     use: "Every line, front and back",
     note: "Because the compiler catches the mistakes I would otherwise ship at 2am.",
   },
@@ -51,7 +51,7 @@ export const instruments: Instrument[] = [
   },
   {
     tool: "Postgres",
-    years: "6y",
+    years: "5y",
     use: "The data, when there is data",
     note: "Because it is boring, and boring is what you want holding your records.",
   },
