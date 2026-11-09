@@ -96,11 +96,26 @@ function personNode() {
     "@type": "Person",
     "@id": `${site.url}/#person`,
     name: site.name,
+    // The other spellings people (and answer engines) type for the same name.
+    // "touseefzahid" is the handle/domain form; declaring it here is what lets
+    // a search for the one-word spelling resolve to this entity.
+    alternateName: site.alternateNames,
+    givenName: "Touseef",
+    familyName: "Zahid",
     jobTitle: site.role,
     description:
       "Developer and entrepreneur, founder of Growth Nexus — building fast, hand-built production web software end to end.",
     url: site.url,
-    image: `${site.url}/img/portrait.jpg`,
+    image: {
+      "@type": "ImageObject",
+      "@id": `${site.url}/#portrait`,
+      url: `${site.url}${site.portrait}`,
+      contentUrl: `${site.url}${site.portrait}`,
+      caption: "Touseef Zahid",
+      width: 1200,
+      height: 1600,
+    },
+    nationality: { "@type": "Country", name: "Pakistan" },
     address: {
       "@type": "PostalAddress",
       addressLocality: "RYK",
@@ -119,12 +134,19 @@ function personNode() {
       "Performance",
       "PostgreSQL",
     ],
+    // The @id and url match the Organization node getgrowthnexus.com itself
+    // emits (its canonical origin is the apex, no www), so the two sites'
+    // graphs join on one company entity instead of describing two.
     worksFor: {
       "@type": "Organization",
+      "@id": "https://getgrowthnexus.com/#organization",
       name: "Growth Nexus",
-      url: "https://www.getgrowthnexus.com/",
+      url: "https://getgrowthnexus.com",
     },
-    sameAs: [links.github, links.instagram],
+    // Every page that is about this same person. Together with the matching
+    // sameAs on getgrowthnexus.com and onemanprophecy.com, this is what tells
+    // Google and answer engines that all three describe one entity.
+    sameAs: [...links.profiles],
   };
 }
 
