@@ -42,8 +42,8 @@ export default function AboutPage() {
           <figure className="md:sticky md:top-24 md:self-start">
             <div className="portrait">
               <Photo
-                src="/img/portrait.jpg"
-                alt="Touseef Zahid"
+                src="/img/touseef-zahid-portrait.jpg"
+                alt="Touseef Zahid, entrepreneur and lead developer, founder of Growth Nexus"
                 priority
                 sizes="(max-width: 768px) 90vw, 40vw"
                 className="aspect-[3/4] w-full"

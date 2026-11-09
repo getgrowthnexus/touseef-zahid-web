@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { canonicalUrl } from "@/lib/seo";
+import { site } from "@/lib/tokens";
 
 /**
  * Static sitemap for the four routes (§10). Cached at build — no request-time
@@ -12,15 +13,26 @@ import { canonicalUrl } from "@/lib/seo";
  * page's *content* actually changes (src/content/*.ts or the page's copy).
  */
 const lastModified = {
-  "": "2026-07-28",
-  "/about": "2026-07-28",
+  "": "2026-11-09",
+  "/about": "2026-11-09",
   "/career": "2026-07-28",
   "/get-in-touch": "2026-07-28",
 } as const;
 
+/**
+ * Image sitemap entries (Google image extension). Only images that are about
+ * the person go here, so image search for "Touseef Zahid" finds them under
+ * their stable /public URL rather than only through /_next/image.
+ */
+const images: Partial<Record<keyof typeof lastModified, string[]>> = {
+  "": [canonicalUrl(site.portrait)],
+  "/about": [canonicalUrl(site.portrait)],
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return (Object.keys(lastModified) as (keyof typeof lastModified)[]).map(
     (path) => ({
+      ...(images[path] ? { images: images[path] } : {}),
       // Must be the exact string the page declares as its canonical, or Search
       // Console reports the sitemap URL as "Alternate page with proper
       // canonical tag" instead of indexing it.

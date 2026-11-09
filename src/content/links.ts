@@ -9,6 +9,17 @@ export const links = {
   email: "hello@touseefzahid.com",
   github: "https://github.com/infogrowthnexus-tech",
   instagram: "https://www.instagram.com/onemanprophecy/",
+  /**
+   * schema.org `sameAs` for the Person node: every public page that is about
+   * this same person. Add a profile here the day it is live and carries the
+   * name "Touseef Zahid" (LinkedIn, YouTube, X…), never before.
+   */
+  profiles: [
+    "https://getgrowthnexus.com/about",
+    "https://www.onemanprophecy.com",
+    "https://www.instagram.com/onemanprophecy/",
+    "https://github.com/infogrowthnexus-tech",
+  ],
 } as const;
 
 /** The channel rows used on the homepage contact slab and /get-in-touch §3. */

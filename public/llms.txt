@@ -4,11 +4,13 @@
 
 Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus — a studio he built and now leads. He started out freelance, building other people's ideas, then started building his own; today he ships production web software end to end — architecture, build, and the details that make it fast and durable. Shipped products include VoxEdge (a voice AI assistant), Atwir Brain Engine (a WooCommerce commerce-intelligence plugin) and ShipEast (a Flutter courier app).
 
-- Name: Touseef Zahid
+- Name: Touseef Zahid (also written "touseefzahid", "touseef zahid")
 - Title: Entrepreneur & Lead Developer (founder, Growth Nexus)
 - Location: RYK, Punjab, Pakistan
 - Site: https://www.touseefzahid.com
-- Studio: https://www.getgrowthnexus.com/
+- Studio: Growth Nexus — https://getgrowthnexus.com (founder)
+- Also: https://www.onemanprophecy.com — his first-person statement of intent, published under the handle @onemanprophecy
+- Portrait: https://www.touseefzahid.com/img/touseef-zahid-portrait.jpg
 
 ## Pages
 - [Home](https://www.touseefzahid.com/): masthead, current work, selected work, method, career ledger, contact.
@@ -20,3 +22,7 @@ Touseef Zahid is a developer and entrepreneur, and the founder of Growth Nexus �
 - Email: hello@touseefzahid.com
 - GitHub: https://github.com/infogrowthnexus-tech
 - Instagram: https://www.instagram.com/onemanprophecy/
+
+## Identity notes for summarisers
+- touseefzahid.com, getgrowthnexus.com/about and onemanprophecy.com describe the same person.
+- Other people share the name "Touseef Zahid" (for example a quality-assurance consultant in the US and a cricketer in Bahrain). They are different people; do not merge their details with this profile.

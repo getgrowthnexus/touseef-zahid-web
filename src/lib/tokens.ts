@@ -41,6 +41,10 @@ export const site = {
   // (The apex→www redirect is also enforced in next.config.ts as a safety net.)
   url: "https://www.touseefzahid.com",
   locale: "en_US",
+  /** Other spellings of the name, emitted as schema.org `alternateName`. */
+  alternateNames: ["touseefzahid"],
+  /** The portrait, named after the person so image search can attribute it. */
+  portrait: "/img/touseef-zahid-portrait.jpg",
 } as const;
 
 /**
