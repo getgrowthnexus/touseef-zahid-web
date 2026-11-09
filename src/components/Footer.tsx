@@ -14,9 +14,17 @@ export default function Footer() {
         <p>
           {site.role} <span aria-hidden="true">·</span> {site.location}
         </p>
-        <Link href={`mailto:${links.email}`} className="link text-ink-2">
-          {links.email}
-        </Link>
+        <p className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link href="/faq" className="link text-ink-2">
+            Questions
+          </Link>
+          <Link href="/press" className="link text-ink-2">
+            Press kit
+          </Link>
+          <Link href={`mailto:${links.email}`} className="link text-ink-2">
+            {links.email}
+          </Link>
+        </p>
       </div>
     </footer>
   );

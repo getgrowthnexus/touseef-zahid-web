@@ -2,7 +2,7 @@
  * Selected work — the homepage index (§5.3). These are Growth Nexus builds
  * (the studio Touseef runs), presented in this site's own restrained voice.
  * Each row links to the full case study on getgrowthnexus.com and shows a
- * thumbnail that mirrors the studio's own (grayscale at rest, colour on hover).
+ * branded cover (named touseef-zahid-<project> for image search) that mirrors the studio's own (grayscale at rest, colour on hover).
  *
  * `thumb` points at an image in /public/img (3:2). `href` opens the case study.
  * `tag` is the medium/stack shown after the role.
@@ -17,7 +17,8 @@ export type Project = {
   href: string;
 };
 
-const base = "https://www.getgrowthnexus.com/portfolio";
+// Apex, no www: the agency's canonical origin, so links never pass a redirect.
+const base = "https://getgrowthnexus.com/portfolio";
 
 export const work: Project[] = [
   {
@@ -25,8 +26,8 @@ export const work: Project[] = [
     name: "Courier delivery app",
     role: "Lead Developer",
     tag: "Flutter · Mobile",
-    thumb: "/img/work-01.jpg",
-    alt: "Courier delivery app",
+    thumb: "/img/touseef-zahid-shipeast-courier-app.webp",
+    alt: "ShipEast courier delivery app (Flutter, iOS and Android) — built by Touseef Zahid",
     href: `${base}/shipeast-couriers`,
   },
   {
@@ -34,8 +35,8 @@ export const work: Project[] = [
     name: "Commerce intelligence plugin",
     role: "Lead Developer",
     tag: "WooCommerce · AI",
-    thumb: "/img/work-02.jpg",
-    alt: "Commerce intelligence plugin",
+    thumb: "/img/touseef-zahid-atwir-brain-engine.webp",
+    alt: "Atwir Brain Engine, a WooCommerce AI commerce-intelligence plugin — built by Touseef Zahid",
     href: `${base}/atwir-brain-engine`,
   },
   {
@@ -43,8 +44,8 @@ export const work: Project[] = [
     name: "Travel booking platform",
     role: "Lead Developer",
     tag: "WordPress · Travel",
-    thumb: "/img/work-03.jpg",
-    alt: "Travel booking platform",
+    thumb: "/img/touseef-zahid-wallet-flights.webp",
+    alt: "Wallet Flights travel booking platform — built by Touseef Zahid",
     href: `${base}/wallet-flights`,
   },
   {
@@ -52,8 +53,8 @@ export const work: Project[] = [
     name: "SEO analysis plugin",
     role: "Lead Developer",
     tag: "Plugin · SEO",
-    thumb: "/img/work-04.jpg",
-    alt: "SEO analysis plugin",
+    thumb: "/img/touseef-zahid-seo-insights-plugin.webp",
+    alt: "SEO Insights, a WordPress SEO analysis plugin — built by Touseef Zahid",
     href: `${base}/seo-insights-plugin`,
   },
   {
@@ -61,8 +62,8 @@ export const work: Project[] = [
     name: "Voice AI assistant",
     role: "Lead Developer",
     tag: "AI · SaaS",
-    thumb: "/img/work-05.jpg",
-    alt: "Voice AI assistant",
+    thumb: "/img/touseef-zahid-voxedge-voice-ai.webp",
+    alt: "VoxEdge voice AI assistant — built by Touseef Zahid",
     href: `${base}/voxedge`,
   },
   {
@@ -70,8 +71,8 @@ export const work: Project[] = [
     name: "Online learning platform",
     role: "Lead Developer",
     tag: "WordPress · Education",
-    thumb: "/img/work-06.jpg",
-    alt: "Online learning platform",
+    thumb: "/img/touseef-zahid-the-way-bible-institute.webp",
+    alt: "The Way Bible Institute online learning platform — built by Touseef Zahid",
     href: `${base}/the-way-bible-institute`,
   },
 ];

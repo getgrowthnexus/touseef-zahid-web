@@ -196,3 +196,58 @@ export function profilePageGraph(path: string) {
     mainEntity: personNode(),
   };
 }
+
+/**
+ * FAQPage for /faq. Built from the same array the page renders, so the visible
+ * answers and the structured ones are byte-identical (Google requires the
+ * marked-up Q&A to be visible on the page). `about` points at the Person so
+ * answer engines tie every answer to the one entity.
+ */
+export function faqPageGraph(path: string, items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl(path)}#faq`,
+    url: canonicalUrl(path),
+    name: `Questions about ${site.name}`,
+    isPartOf: websiteNode(),
+    about: personNode(),
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: it.a },
+    })),
+  };
+}
+
+/**
+ * /press: a WebPage about the Person, carrying the bio as `description` and the
+ * cleared images as `ImageObject`s with the person credited, so image search
+ * and answer engines can attribute every picture to the right name.
+ */
+export function pressPageGraph(
+  path: string,
+  description: string,
+  images: { src: string; alt: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${canonicalUrl(path)}#webpage`,
+    url: canonicalUrl(path),
+    name: `${site.name} — Press kit and bio`,
+    description,
+    isPartOf: websiteNode(),
+    about: personNode(),
+    primaryImageOfPage: { "@id": `${site.url}/#portrait` },
+    image: images.map((img) => ({
+      "@type": "ImageObject",
+      contentUrl: canonicalUrl(img.src),
+      url: canonicalUrl(img.src),
+      caption: img.alt,
+      creator: { "@id": `${site.url}/#person` },
+      copyrightHolder: { "@id": `${site.url}/#person` },
+      creditText: site.name,
+    })),
+  };
+}

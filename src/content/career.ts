@@ -7,8 +7,10 @@
  * getgrowthnexus.com. No invented third-party employers and no invented
  * numbers — case-note results stay qualitative until real metrics exist.
  *
- * TODO(owner): tune the dates/role titles to match your real timeline — the
- * structure and the shipped work are true; only the year boundaries are a draft.
+ * The years match getgrowthnexus.com/about (first freelance work 2021, studio
+ * formed 2023) and its Organization `foundingDate`. Change both sites together:
+ * two different founding years is exactly the inconsistency that costs entity
+ * trust with Google and answer engines.
  */
 export type Role = {
   year: string;
@@ -20,10 +22,10 @@ export type Role = {
 
 export const career: Role[] = [
   {
-    year: "2022",
+    year: "2023",
     role: "Founder & Lead Developer",
     org: "Growth Nexus",
-    dates: "2022 — present",
+    dates: "2023 — present",
     shipped: [
       "Founded and lead the studio — design, architecture and delivery on every build",
       "Shipped VoxEdge (voice AI assistant) and Atwir Brain Engine (WooCommerce commerce-intelligence plugin) end to end",
@@ -31,23 +33,14 @@ export const career: Role[] = [
     ],
   },
   {
-    year: "2020",
-    role: "Lead Developer",
+    year: "2021",
+    role: "Freelance Developer",
     org: "Freelance & contract",
-    dates: "2020 — 2022",
+    dates: "2021 — 2023",
     shipped: [
-      "Built and shipped production WordPress, WooCommerce and custom web software for clients",
+      "First freelance WordPress and Flutter projects, taken on from Rahim Yar Khan, Pakistan",
       "Owned projects end to end — scope, build, launch and handover",
-    ],
-  },
-  {
-    year: "2019",
-    role: "Web Developer",
-    org: "Freelance",
-    dates: "2019 — 2020",
-    shipped: [
-      "Started building for the web — WordPress and WooCommerce foundations",
-      "The groundwork that became Growth Nexus",
+      "Repeat work and referrals outgrew one pair of hands — the groundwork that became Growth Nexus",
     ],
   },
 ];
