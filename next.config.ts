@@ -48,6 +48,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Hostinger shared hosting caps how many processes an account can run, so
+  // the build compiles in the main process with a single static-gen worker.
+  experimental: {
+    webpackBuildWorker: false,
+    cpus: 1,
+  },
+
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
@@ -56,10 +63,8 @@ const nextConfig: NextConfig = {
   // HTML and Google has to guess which to index — the classic duplicate-content
   // report in Search Console. A permanent 308 from the apex to www settles it.
   //
-  // This MUST point the same direction as the primary domain in Vercel (www).
-  // The previous version redirected www→apex while Vercel redirected apex→www,
-  // which produced an infinite apex↔www redirect loop ("can't reach the page").
-  // Matching directions is what breaks the loop.
+  // If the host (now Hostinger) also redirects between apex and www, it must
+  // point the same direction (to www), or the two redirects loop forever.
   async redirects() {
     return [
       {
