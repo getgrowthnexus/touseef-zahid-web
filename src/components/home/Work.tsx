@@ -38,26 +38,26 @@ export default function Work() {
     };
   }, []);
 
-  const animate = useCallback(() => {
-    const p = pos.current;
-    const t = target.current;
-    const vx = (t.x - p.x) * 0.12;
-    const vy = (t.y - p.y) * 0.12;
-    p.x += vx;
-    p.y += vy;
-    const rot = Math.max(-9, Math.min(9, vx * 0.6));
-    const el = previewRef.current;
-    if (el) {
-      el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotate(${rot}deg)`;
-    }
-    raf.current = requestAnimationFrame(animate);
-  }, []);
-
+  // Spring the preview toward the cursor while a row is hovered.
   useEffect(() => {
     if (active === null || !canHover) return;
-    raf.current = requestAnimationFrame(animate);
+    const step = () => {
+      const p = pos.current;
+      const t = target.current;
+      const vx = (t.x - p.x) * 0.12;
+      const vy = (t.y - p.y) * 0.12;
+      p.x += vx;
+      p.y += vy;
+      const rot = Math.max(-9, Math.min(9, vx * 0.6));
+      const el = previewRef.current;
+      if (el) {
+        el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotate(${rot}deg)`;
+      }
+      raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf.current);
-  }, [active, canHover, animate]);
+  }, [active, canHover]);
 
   const onMove = useCallback(
     (e: React.PointerEvent) => {
