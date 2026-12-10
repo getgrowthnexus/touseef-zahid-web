@@ -1,53 +1,67 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   THE token layer. Tailwind v4 reads these; every colour, family, type step,
-   and motion curve on the site is declared here exactly once. Components use
-   the generated utilities (text-ink, bg-paper, border-rule, font-display,
-   text-display-xl, ease-out …) or var(--*) — never a raw literal.
-   TS-side mirror of the colours lives in src/lib/tokens.ts.
+   THE token layer ("Quiet studio", docs/design-spec.md). Tailwind v4 reads
+   these; every colour, family, type step, radius and motion value on the site
+   is declared here exactly once. Components use the generated utilities
+   (bg-canvas, text-ink-2, text-d2, rounded-media, …), the component classes
+   below, or var(--*) — never a raw literal. `npm run check` enforces it.
+   TS-side mirror of the colours (theme-color, OG image, manifest, icons):
+   src/lib/tokens.ts.
    ========================================================================== */
 @theme {
-  /* Ink, paper, brass — the whole palette. Nothing warm-rounded here. */
-  --color-ink: #0a0a0a;
-  --color-ink-2: #2e2e2c;
-  --color-ink-3: #6b6b66;
-  --color-rule: #d8d4ca;
-  --color-paper: #f7f5f0;
-  --color-paper-2: #ffffff;
-  --color-brass: #b4924c;
-  --color-brass-dim: #8c7139;
+  /* Colour — pale sage light, deep green ink, one green accent. */
+  --color-canvas: #f3f5f1;
+  --color-surface: #ffffff;
+  --color-ink: #18201b;
+  --color-ink-2: #3b4640;
+  --color-muted: #5b665f;
+  --color-rule: #dde2dc;
+  --color-accent: #2f5d46;
+  --color-accent-hover: #244a38;
+  --color-accent-soft: #e3ece5;
 
   /* Families are wired to the next/font CSS variables set in layout.tsx. */
-  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
-  --font-text: var(--font-inter-tight), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* Fluid type scale — big, clamp() throughout. */
-  --text-display-xl: clamp(4rem, 13vw, 12.5rem);
-  --text-display-xl--line-height: 0.86;
-  --text-display-xl--letter-spacing: -0.03em;
-  --text-display-l: clamp(2.75rem, 7vw, 6rem);
-  --text-display-l--line-height: 0.95;
-  --text-display-l--letter-spacing: -0.02em;
-  --text-display-m: clamp(2rem, 4.5vw, 3.5rem);
-  --text-display-m--line-height: 1;
-  --text-display-m--letter-spacing: -0.015em;
-  --text-body-l: clamp(1.125rem, 1.6vw, 1.5rem);
-  --text-body-l--line-height: 1.5;
+  /* Type scale. */
+  --text-d1: clamp(2.75rem, 6vw, 5.25rem);
+  --text-d1--line-height: 1;
+  --text-d1--letter-spacing: -0.03em;
+  --text-d2: clamp(1.875rem, 3.4vw, 2.75rem);
+  --text-d2--line-height: 1.08;
+  --text-d2--letter-spacing: -0.025em;
+  --text-d3: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-d3--line-height: 1.2;
+  --text-d3--letter-spacing: -0.02em;
+  --text-title: 1.1875rem;
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.65;
-  --text-meta: 0.75rem;
-  --text-meta--line-height: 1.4;
-  --text-meta--letter-spacing: 0.12em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
 
-  /* Motion — slow, weighted, mechanical. */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Space. Tailwind's default 4px step (--spacing) is the scale: p-2 = 8px,
+     p-4 = 16px, p-6 = 24px, p-8 = 32px, p-12 = 48px, p-16 = 64px … Only the
+     two layout widths and the section rhythm are named here. */
+  --spacing-page: 75rem; /* 1200px content width */
+  --spacing-measure: 45rem; /* 720px reading measure */
+  --spacing-gutter: clamp(1.25rem, 5vw, 4rem);
+  --spacing-section: clamp(4rem, 9vw, 8rem);
 
-  --dur-fast: 180ms;
-  --dur-base: 420ms;
-  --dur-slow: 900ms;
+  /* Shape. */
+  --radius-field: 10px;
+  --radius-media: 14px;
+  --radius-card: 20px;
+
+  /* Motion. */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 400ms;
 }
 
 /* ==========================================================================
@@ -59,345 +73,322 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Guard against any horizontal overrun (oversized display type, the cursor
-     preview) without creating a scroll container — so position:sticky still
-     resolves to the viewport. */
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--color-paper);
+  background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-text);
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: var(--text-body--line-height);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* room for the grain overlay stacking context */
-  position: relative;
-  min-height: 100vh;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  text-wrap: balance;
 }
 
-/* One brass accent, one focus treatment, everywhere. Never removed. */
+p {
+  text-wrap: pretty;
+}
+
+/* One focus treatment, everywhere. Never removed. */
 :focus-visible {
-  outline: 2px solid var(--color-brass);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background-color: var(--color-brass);
-  color: var(--color-paper);
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
 }
 
-/* The skip link — visible only when focused. */
 .skip-link {
   position: fixed;
-  top: 0;
-  left: 0;
+  top: 0.5rem;
+  left: 0.5rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background-color: var(--color-ink);
-  color: var(--color-paper);
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transform: translateY(-120%);
-  transition: transform var(--dur-fast) var(--ease-out);
+  border-radius: var(--radius-field);
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  font-size: var(--text-small);
+  font-weight: 500;
+  transform: translateY(-150%);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 .skip-link:focus {
   transform: translateY(0);
 }
 
 /* ==========================================================================
-   Section 01 — Masthead. The letterpress name reveal.
-
-   The name enters like type pressed onto the page: each line is clipped by
-   overflow:hidden and the glyphs rise from translateY(100%) into place, with a
-   90ms line stagger. transform only — depth on this site is never a shadow
-   (§2, §4.1). The sub-line and scroll cue fade up after.
-
-   Resting state is the visible end state (animation-fill: both), so under
-   reduced motion — where duration and delay are zeroed — everything is simply
-   present, fully legible, no flash.
+   Layout primitives
    ========================================================================== */
-@keyframes press-up {
-  from { transform: translateY(110%); }
-  to { transform: translateY(0); }
+/* The page container: 1200px of content inside the gutter. */
+.page {
+  width: 100%;
+  max-width: calc(var(--spacing-page) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
 }
-.press {
-  display: block;
-  animation: press-up var(--dur-slow) var(--ease-out) both;
-}
-.press-2 { animation-delay: 90ms; }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.6em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Section rhythm: one --section of space between sections, never doubled. */
+.section {
+  padding-block: var(--spacing-section);
 }
-.rise {
-  animation: rise var(--dur-base) var(--ease-out) both;
+.section + .section {
+  padding-top: 0;
 }
-.rise-1 { animation-delay: 340ms; }
-.rise-2 { animation-delay: 460ms; }
-
-/* Scroll cue: a thin vertical rule that grows from 0 to full height and
-   retracts, on a loop. scaleY only; not a bouncing chevron. */
-@keyframes grow-rule {
-  0% { transform: scaleY(0); }
-  45% { transform: scaleY(1); }
-  90%, 100% { transform: scaleY(0); }
+/* The white band is its own surface, so it always keeps both paddings, and
+   the section after it does too. */
+.section.band,
+.band + .section {
+  padding-top: var(--spacing-section);
 }
-.scroll-cue {
-  transform-origin: top;
-  animation: grow-rule 2.6s var(--ease-inout) infinite;
+.band {
+  background-color: var(--color-surface);
 }
 
 /* ==========================================================================
-   Shared interaction mechanics. Every keyframe on the site lives in this file
-   (§4, §11: the one keyframe set). Components reference these classes or
-   Tailwind utilities — never a raw colour, never an inline token object.
-   All motion is transform/opacity; reduced-motion neutralises it below.
+   Components
    ========================================================================== */
-
-/* Inline link — brass underline draws left→right, retracts to the right (§4.5). */
-.link {
-  position: relative;
-  color: inherit;
-  text-decoration: none;
+.kicker {
+  margin-bottom: 0.75rem;
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  font-weight: 500;
+  color: var(--color-accent);
 }
-.link::after {
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+.pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Text link — accent, underlined, a 44px tap row. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.link:hover {
+  color: var(--color-accent-hover);
+}
+/* An inline link inside running text: no tap-row height. */
+.link-inline {
+  min-height: 0;
+  display: inline;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 48px;
+  padding-inline: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.btn:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.btn-ghost {
+  background-color: var(--color-surface);
+  border-color: var(--color-rule);
+  color: var(--color-ink);
+}
+.btn-ghost:hover {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* Ruled rows: a hairline between items and at both ends. Inside a card the
+   outer lines drop away — the card edge does that job. */
+.rows > * {
+  border-top: 1px solid var(--color-rule);
+  padding-block: 1.5rem;
+}
+.rows > *:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+.card .rows > *:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.card .rows > *:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.prose > p {
+  color: var(--color-ink-2);
+}
+.prose > p + p {
+  margin-top: 1.5rem;
+}
+
+.quote {
+  margin-block: 3rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-d3);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+  text-wrap: balance;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-ink-2);
+  font-size: var(--text-small);
+}
+
+/* A short accent dash in front of list items (career "what shipped"). */
+.dash-list > li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.dash-list > li + li {
+  margin-top: 0.5rem;
+}
+.dash-list > li::before {
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: -0.15em;
+  top: 0.8em;
+  width: 10px;
   height: 1px;
-  background-color: var(--color-brass);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-.link:hover::after,
-.link:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  background-color: var(--color-accent);
 }
 
-/* Nav split-flap — a two-deep column slides up so a duplicate rises in (§4.5). */
-.flap {
-  display: inline-block;
-  overflow: hidden;
-  height: 1em;
-  line-height: 1;
-  vertical-align: bottom;
-}
-.flap__col {
-  display: flex;
-  flex-direction: column;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-.flap__col > * {
-  height: 1em;
-  line-height: 1;
-}
-.flap-trigger:hover .flap__col,
-.flap-trigger:focus-visible .flap__col {
-  transform: translateY(-50%);
-}
-
-/* Ink button — a paper panel wipes up from the bottom, the label crosses to ink. */
-.btn {
+/* Media frame — rounded, covers its box. Hover zoom only inside .zoom. */
+.media {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  background-color: var(--color-ink);
-  color: var(--color-paper);
-  transition: color var(--dur-base) var(--ease-out);
+  border-radius: var(--radius-media);
+  background-color: var(--color-surface);
 }
-.btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--color-paper);
-  transform: translateY(100%);
-  transition: transform var(--dur-base) var(--ease-out);
+.media-lg {
+  border-radius: var(--radius-card);
 }
-.btn:hover,
-.btn:focus-visible {
-  color: var(--color-ink);
+.zoom .media img {
+  transition: transform var(--duration-base) var(--ease-out);
 }
-.btn:hover::before,
-.btn:focus-visible::before {
-  transform: translateY(0);
+.zoom:hover .media img {
+  transform: scale(1.02);
 }
 
-/* Image — a slow scale inside an overflow:hidden frame. Never a shadow lift. */
-.img-zoom {
-  overflow: hidden;
-}
-.img-zoom img {
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-.img-zoom:hover img {
-  transform: scale(1.03);
-}
-
-/* Drop cap — one large brass italic initial opening a statement (§5.4, §6). */
-.dropcap::first-letter {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 3.6em;
-  line-height: 0.72;
-  float: left;
-  margin-right: 0.06em;
-  color: var(--color-brass);
-}
-
-/* 02 — Currently. Marquee: a duplicated track translated -50% on loop; pure CSS,
-   pauses on hover, no scroll listeners (§5.2). */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee {
-  overflow: hidden;
-}
-.marquee__track {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-  will-change: transform;
-  animation: marquee 32s linear infinite;
-}
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-/* 03 — Selected work. Row inverts to ink/paper on hover; the cursor thumbnail is
-   positioned by the client component (§5.3). */
-.work-row {
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-@media (hover: hover) {
-  .work-row:hover {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
-  }
-}
-
-/* Availability dot — a slow opacity pulse (§8). */
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-.pulse-dot {
-  animation: pulse-dot 2s var(--ease-inout) infinite;
-}
-
-/* Form fields — underline only, no box, no radius; underline darkens on focus,
-   the label lifts to brass via focus-within (§8). */
+/* Form fields — labelled, bordered, 48px tall. */
 .field {
-  border: 0;
-  border-bottom: 1px solid var(--color-rule);
-  border-radius: 0;
-  background-color: transparent;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-field);
+  background-color: var(--color-canvas);
   color: var(--color-ink);
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-.field::placeholder {
-  color: var(--color-ink-3);
+  font: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 .field:focus {
   outline: none;
-  border-bottom-color: var(--color-ink);
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
-.field-row:focus-within .field-label {
-  color: var(--color-brass);
-}
-
-/* Email glyph cascade (§5.6). Each glyph swaps to its italic serif form; the
-   client toggles .is-italic on the row and each glyph carries its stagger index
-   in --i. Discrete swap, delayed per glyph — no property is being tweened. */
-.glyph {
-  transition-delay: calc(var(--i, 0) * 25ms);
-}
-.glyph-row.is-italic .glyph {
-  font-family: var(--font-display);
-  font-style: italic;
+.field[aria-invalid="true"] {
+  border-color: var(--color-accent);
 }
 
-/* Career ledger (§7.1) — the entry's top hairline draws left→right when the
-   entry reveals, before its text settles. Driven by the Reveal wrapper's
-   .is-in. transform only. */
-.draw-rule {
-  height: 1px;
-  background-color: var(--color-rule);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-slow) var(--ease-out);
+.chip {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-ink-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
-.reveal.is-in .draw-rule {
-  transform: scaleX(1);
+.chip:hover {
+  border-color: var(--color-accent);
 }
-
-/* Portrait — grayscale easing to full colour on hover (§6.1). filter only. */
-.portrait img {
-  filter: grayscale(1);
-  transition: filter var(--dur-slow) var(--ease-out);
-}
-.portrait:hover img {
-  filter: grayscale(0);
-}
-
-/* Instruments (§6.3) — a specimen row expands one line on hover/focus to reveal
-   an honest note. grid-template-rows 0fr→1fr so no height/top is animated
-   directly; the inner note fades with opacity. */
-.spec-note {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--dur-base) var(--ease-out);
-}
-.spec-row:hover .spec-note,
-.spec-row:focus-within .spec-note {
-  grid-template-rows: 1fr;
-}
-.spec-note > span {
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
-}
-.spec-row:hover .spec-note > span,
-.spec-row:focus-within .spec-note > span {
-  opacity: 1;
+.chip[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-surface);
 }
 
-/* Reveal — the one scroll entrance. useInView adds .is-in on first intersect and
-   unobserves; nothing re-animates on scroll-up (§4.4). */
+/* Reveal — sections fade up 8px once, on first view (useInView). */
 .reveal {
   opacity: 0;
-  transform: translateY(1.25rem);
+  transform: translateY(0.5rem);
   transition:
-    opacity var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 .reveal.is-in {
   opacity: 1;
@@ -405,45 +396,22 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   Paper grain. A single static SVG turbulence, fixed, multiply-blended, ~3.5%.
-   No binary asset, well under the 4 KB budget. It is static, so it stays on
-   under reduced-motion — it is texture, not animation.
-   ========================================================================== */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 120px 120px;
-}
-
-/* ==========================================================================
-   Reduced motion. Implemented from the first commit, not retrofitted. Kills
-   transforms/marquees/scroll-linked motion; short opacity fades stay legible
-   because they are re-permitted per-section, not here.
+   Reduced motion: no transitions, no transforms; content rests visible.
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
-    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  /* The site must be fully legible and complete with motion off (§4.4): reveals
-     rest visible even before/without JS, and the looping cue stops. */
   .reveal {
     opacity: 1 !important;
     transform: none !important;
   }
-  .marquee__track,
-  .scroll-cue,
-  .pulse-dot {
-    animation: none !important;
+  .zoom:hover .media img {
+    transform: none;
   }
 }

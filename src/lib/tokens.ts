@@ -6,27 +6,26 @@
  * where Tailwind reads them. These two files are the ONLY places a colour is
  * ever declared. If you find yourself pasting a colour literal or a second
  * `const C = { ... }` object into a component, stop and import from here (or
- * use a Tailwind class / `var(--color-*)`) instead. This is the single biggest
- * thing Growth Nexus got wrong and it must not be repeated.
+ * use a Tailwind class / `var(--color-*)`) instead. `npm run check` fails on a colour
+ * literal anywhere else in src/.
  */
 
 export const color = {
-  ink: "#0A0A0A",
-  ink2: "#2E2E2C",
-  ink3: "#6B6B66",
-  rule: "#D8D4CA",
-  paper: "#F7F5F0",
-  paper2: "#FFFFFF",
-  brass: "#B4924C",
-  brassDim: "#8C7139",
+  canvas: "#F3F5F1",
+  surface: "#FFFFFF",
+  ink: "#18201B",
+  ink2: "#3B4640",
+  muted: "#5B665F",
+  rule: "#DDE2DC",
+  accent: "#2F5D46",
+  accentHover: "#244A38",
+  accentSoft: "#E3ECE5",
 } as const;
 
 export const motion = {
-  easeOut: "cubic-bezier(0.16, 1, 0.3, 1)",
-  easeInOut: "cubic-bezier(0.65, 0, 0.35, 1)",
-  durFast: 180,
-  durBase: 420,
-  durSlow: 900,
+  easeOut: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+  durFast: 150,
+  durBase: 400,
 } as const;
 
 export const site = {
@@ -45,6 +44,8 @@ export const site = {
   alternateNames: ["touseefzahid"],
   /** The portrait, named after the person so image search can attribute it. */
   portrait: "/img/touseef-zahid-portrait.jpg",
+  /** The same portrait cropped above the label printed into the original. */
+  portraitCrop: "/img/touseef-zahid-portrait-crop.jpg",
 } as const;
 
 /**

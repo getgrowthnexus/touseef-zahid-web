@@ -1,40 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { color, site, verification } from "@/lib/tokens";
 
-// Colours the mobile browser chrome to match the design in each scheme: paper
-// while the light masthead is at the top, ink for the dark UI. In Next 16 this
-// belongs in a `viewport` export, not `metadata`.
+// Colours the mobile browser chrome to match the page canvas. In Next 16 this
+// belongs in a `viewport` export, not `metadata`. The site is light-only.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: color.paper },
-    { media: "(prefers-color-scheme: dark)", color: color.ink },
-  ],
+  themeColor: color.canvas,
 };
 
-// Self-hosted, subset latin, size-adjusted fallback (default) for near-zero CLS.
-// Instrument Serif ships one weight (400) with a true italic — the signature.
-const display = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+// Self-hosted at build, latin subset, size-adjusted fallback (default) for
+// near-zero CLS. Both are variable fonts: one file each covers every weight.
+// Bricolage keeps its optical-size axis so large headings tighten on their own.
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-instrument-serif",
+  variable: "--font-bricolage",
 });
 
-const text = Inter_Tight({
+const text = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter-tight",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -97,13 +87,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${text.variable} ${mono.variable}`}
+      className={`${display.variable} ${text.variable}`}
     >
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div className="grain" aria-hidden="true" />
         <Nav />
         <main id="main" className="flex-1">
           {children}
