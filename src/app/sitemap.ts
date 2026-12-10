@@ -37,18 +37,29 @@ const images: Partial<Record<keyof typeof lastModified, string[]>> = {
   "/press": [canonicalUrl(site.portrait), ...graphicImages, ...workImages],
 };
 
+/**
+ * Next 16 writes the video fields into sitemap.xml without XML-escaping them
+ * (the image and URL fields it does escape), so a bare "&" in the title broke
+ * the whole file: Google rejects a sitemap that is not well-formed XML. Escape
+ * the free-text fields here. `npm run check` fails on any bare "&" in the
+ * built sitemap, so if Next starts escaping them itself, the double escape
+ * ("&amp;amp;") shows up in review instead of silently on Google.
+ */
+const xml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 /** Video sitemap entry for the watch page of the intro video. */
 const videos: Partial<Record<keyof typeof lastModified, MetadataRoute.Sitemap[number]["videos"]>> = {
   "/about": [
     {
-      title: introVideo.title,
-      description: introVideo.description,
+      title: xml(introVideo.title),
+      description: xml(introVideo.description),
       thumbnail_loc: canonicalUrl(introVideo.poster),
       content_loc: canonicalUrl(introVideo.src),
       duration: 31,
       publication_date: `${introVideo.uploadDate}T00:00:00+05:00`,
       family_friendly: "yes",
-      uploader: { info: site.url, content: site.name },
+      uploader: { info: site.url, content: xml(site.name) },
     },
   ],
 };

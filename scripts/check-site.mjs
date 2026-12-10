@@ -123,6 +123,17 @@ for (const [route, html] of Object.entries(pages)) {
   }
 }
 
+/* ------------------------------------------------------------ sitemap */
+// Google rejects the whole sitemap if it is not well-formed XML. Next does not
+// escape every field it writes (video fields went out with a bare "&"), so
+// check the built file: no unescaped "&", and no double-escaped "&amp;amp;".
+{
+  const sm = readFileSync(join(built, "sitemap.xml.body"), "utf8");
+  const bare = sm.match(/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/gi);
+  if (bare) fail("sitemap", `sitemap.xml has ${bare.length} unescaped "&" (invalid XML)`);
+  if (/&amp;(amp|lt|gt|quot|apos);/.test(sm)) fail("sitemap", "sitemap.xml has double-escaped entities");
+}
+
 /* --------------------------------------------- 4 + 5. tokens, retired */
 const tokenFiles = ["src/app/globals.css", "src/lib/tokens.ts"];
 const colourLiteral = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b(?![0-9a-f])|\brgba?\(|\bhsla?\(/gi;
@@ -174,4 +185,4 @@ if (failures.length) {
   console.error(`\n${failures.length} problem(s).`);
   process.exit(1);
 }
-console.log("✓ copy, h1, links, tokens, retired — all checks passed");
+console.log("✓ copy, h1, links, sitemap, tokens, retired — all checks passed");
