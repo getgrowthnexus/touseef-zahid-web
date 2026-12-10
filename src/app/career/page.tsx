@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import PhotoBand from "@/components/PhotoBand";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbGraph, pageMeta } from "@/lib/seo";
+import { breadcrumbGraph, typedPageGraph, pageMeta } from "@/lib/seo";
 import { career, capabilities, caseNotes } from "@/content/career";
 
+const careerDescription =
+  "The ledger — the roles, capabilities and shipped work behind Touseef Zahid: developer, entrepreneur and founder of Growth Nexus.";
+
 export const metadata: Metadata = pageMeta({
-  title: "Career",
-  ogTitle: "Career — Touseef Zahid",
+  title: "Touseef Zahid — Career, Roles & Shipped Work",
+  ogTitle: "Touseef Zahid — Career",
   path: "/career",
   description:
-    "The ledger — the roles, capabilities and shipped work behind Touseef Zahid: developer, entrepreneur and founder of Growth Nexus.",
+    careerDescription,
 });
 
 const cols = ["Build", "Lead", "Advise"] as const;
@@ -20,6 +23,9 @@ export default function CareerPage() {
   return (
     <>
       <JsonLd data={breadcrumbGraph("Career", "/career")} />
+      <JsonLd
+        data={typedPageGraph("AboutPage", "/career", "Touseef Zahid — Career", careerDescription)}
+      />
 
       <section aria-labelledby="career-heading" className="page section pt-[clamp(2.5rem,6vw,5rem)]">
         <div className="max-w-measure">

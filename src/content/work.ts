@@ -10,6 +10,8 @@
 export type Project = {
   n: string;
   name: string;
+  /** The product's own name, for structured data and the video. */
+  product: string;
   role: string;
   tag: string;
   thumb: string;
@@ -24,6 +26,7 @@ export const work: Project[] = [
   {
     n: "01",
     name: "Courier delivery app",
+    product: "ShipEast",
     role: "Lead Developer",
     tag: "Flutter · Mobile",
     thumb: "/img/touseef-zahid-shipeast-courier-app.webp",
@@ -33,6 +36,7 @@ export const work: Project[] = [
   {
     n: "02",
     name: "Commerce intelligence plugin",
+    product: "Atwir Brain Engine",
     role: "Lead Developer",
     tag: "WooCommerce · AI",
     thumb: "/img/touseef-zahid-atwir-brain-engine.webp",
@@ -42,6 +46,7 @@ export const work: Project[] = [
   {
     n: "03",
     name: "Travel booking platform",
+    product: "Wallet Flights",
     role: "Lead Developer",
     tag: "WordPress · Travel",
     thumb: "/img/touseef-zahid-wallet-flights.webp",
@@ -51,6 +56,7 @@ export const work: Project[] = [
   {
     n: "04",
     name: "SEO analysis plugin",
+    product: "SEO Insights",
     role: "Lead Developer",
     tag: "Plugin · SEO",
     thumb: "/img/touseef-zahid-seo-insights-plugin.webp",
@@ -60,6 +66,7 @@ export const work: Project[] = [
   {
     n: "05",
     name: "Voice AI assistant",
+    product: "VoxEdge",
     role: "Lead Developer",
     tag: "AI · SaaS",
     thumb: "/img/touseef-zahid-voxedge-voice-ai.webp",
@@ -69,6 +76,7 @@ export const work: Project[] = [
   {
     n: "06",
     name: "Online learning platform",
+    product: "The Way Bible Institute",
     role: "Lead Developer",
     tag: "WordPress · Education",
     thumb: "/img/touseef-zahid-the-way-bible-institute.webp",

@@ -38,6 +38,50 @@ fixes that (step 1 below).
   getgrowthnexus.com/about, open robots for all crawlers including AI ones,
   llms.txt, files named after the person.
 
+## Full on-site pass (second commit)
+
+### Focus keyword per page
+
+| Page | Focus keyword | `<title>` |
+| --- | --- | --- |
+| / | Touseef Zahid | Touseef Zahid — Entrepreneur & Lead Developer |
+| /about | about Touseef Zahid, Touseef Zahid video | About Touseef Zahid — Developer & Founder of Growth Nexus |
+| /career | Touseef Zahid career | Touseef Zahid — Career, Roles & Shipped Work |
+| /faq | who is Touseef Zahid (+ spellings) | Who is Touseef Zahid? — Questions & Answers |
+| /press | Touseef Zahid bio, photos | Touseef Zahid — Press Kit, Bio & Photos |
+| /get-in-touch | contact Touseef Zahid | Contact Touseef Zahid — Get in touch |
+
+Every title leads with the name. Descriptions are 125–160 characters and
+say "Rahim Yar Khan, Pakistan" in full, not "RYK, PK".
+
+### Video
+- 30-second intro (`public/video/touseef-zahid-intro.mp4`, 1.9 MB) on
+  /about, with a visible transcript, `VideoObject` schema, `og:video`, and a
+  video-sitemap entry. Made with Remotion from facts on the site; source in
+  `tools/video`.
+- Vertical cut (`touseef-zahid-intro-vertical.mp4`) ready to upload to
+  YouTube Shorts, Instagram Reels and LinkedIn.
+
+### Images
+- Four graphics named for search (name card, founder of Growth Nexus, career
+  timeline, tech stack) in the press kit, with descriptive alt text and
+  image-sitemap entries.
+- A share card for each page, labelled with that page's name.
+- No empty alt text left: the home portrait reads "Portrait of Touseef
+  Zahid", and the Growth Nexus logo names the studio and its founder.
+
+### Structured data
+- Home: Person + WebSite, plus an ItemList of the six products, each a
+  CreativeWork credited to the Person.
+- /about: ProfilePage + VideoObject. The Person's `subjectOf` points at the
+  video.
+- /career: AboutPage. /get-in-touch: ContactPage. Both previously had only a
+  breadcrumb.
+
+### llms.txt
+Adds the shipped products with links, the video and press-image links, and
+quotable answers for the main questions.
+
 ## What only you can do, in order
 
 These need your accounts or your face. Each one adds a source that agrees
@@ -52,13 +96,16 @@ with the site, and that agreement is what moves a name up.
    the site ("Entrepreneur & Lead Developer · Founder, Growth Nexus"),
    website field = touseefzahid.com, the same portrait. LinkedIn usually
    ranks top three for a name.
-4. **YouTube** (for the Videos tab): a channel named "Touseef Zahid" and one
-   60–90 second video, titled "Touseef Zahid — who I am and what I build",
-   with touseefzahid.com in the first line of the description. Send me the
-   link and I'll embed it on /about with VideoObject markup.
+4. **YouTube** (for the Videos tab): a channel named "Touseef Zahid".
+   Upload `public/video/touseef-zahid-intro.mp4` titled "Touseef Zahid —
+   Entrepreneur & Lead Developer, founder of Growth Nexus", with
+   touseefzahid.com in the first line of the description. Upload the vertical
+   cut as a Short, and to Instagram Reels and LinkedIn. Send me the YouTube
+   link and I'll add it to `sameAs`. A talking-to-camera video of you, made
+   later, would do even better.
 5. **More real photos** (for the Images tab): 3–5 genuine photos of you
-   (working, speaking, portrait). Only one exists on the site today, and stock
-   photos can't stand in for you. Send them and I'll add them with
+   (working, speaking, portrait). The new graphics help, but Google Images
+   ranks real photos of a person first, and only you can supply those. Send them and I'll add them with
    name-based filenames, alt text and image-sitemap entries.
 6. **X / Twitter, Medium or dev.to, Crunchbase** (person + Growth Nexus
    organisation): same name, same bio, link back to the site.

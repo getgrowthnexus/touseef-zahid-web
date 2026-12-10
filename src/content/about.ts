@@ -67,5 +67,5 @@ export const instruments: Instrument[] = [
 export const offTheClock: { alt: string; caption: string }[] = [
   { alt: "An open book on a table", caption: "Off the clock — reading" },
   { alt: "A quiet cup, away from the screen", caption: "Off the clock — slow mornings" },
-  { alt: "Growth Nexus", caption: "Growth Nexus — the studio I run" },
+  { alt: "Growth Nexus logo — the digital product studio founded by Touseef Zahid", caption: "Growth Nexus — the studio I run" },
 ];

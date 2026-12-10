@@ -27,8 +27,20 @@ export const facts: { label: string; value: string }[] = [
   { label: "Studio", value: "getgrowthnexus.com" },
 ];
 
-/** Images cleared for use with coverage: the portrait plus the project covers. */
+/**
+ * Graphics made for the site (stills from the intro video): typeset facts, not
+ * photos, so every word in them is one already stated on this site.
+ */
+export const graphics = [
+  { src: "/img/touseef-zahid-entrepreneur-lead-developer.webp", alt: "Touseef Zahid — Entrepreneur & Lead Developer, name card with portrait", label: "Name card (1500 × 1000)" },
+  { src: "/img/touseef-zahid-founder-growth-nexus.webp", alt: "Touseef Zahid, founder of Growth Nexus, a digital product studio in Rahim Yar Khan, Pakistan", label: "Founder of Growth Nexus (1500 × 1000)" },
+  { src: "/img/touseef-zahid-career-timeline.webp", alt: "Touseef Zahid career timeline: freelance developer in 2021, founded Growth Nexus in 2023", label: "Career timeline (1500 × 1000)" },
+  { src: "/img/touseef-zahid-tech-stack.webp", alt: "Touseef Zahid tech stack: Next.js, React, TypeScript, Postgres, WordPress, Flutter and AI", label: "Tech stack (1500 × 1000)" },
+];
+
+/** Images cleared for use with coverage: the portrait, the graphics, then the project covers. */
 export const pressImages = [
   { src: site.portrait, alt: "Touseef Zahid, entrepreneur and lead developer, founder of Growth Nexus", label: "Portrait (1200 × 1600)" },
+  ...graphics,
   ...work.map((w) => ({ src: w.thumb, alt: w.alt, label: `${w.name} cover (1400 × 933)` })),
 ];

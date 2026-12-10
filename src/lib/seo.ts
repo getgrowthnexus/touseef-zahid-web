@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/tokens";
 import { links } from "@/content/links";
+import { introVideo } from "@/content/video";
+import { work } from "@/content/work";
 
 /**
  * The absolute URL of a route, in the exact spelling Next emits into
@@ -33,35 +35,27 @@ export function pageMeta({
   description,
   path,
   ogTitle,
+  video,
 }: {
+  /**
+   * The full <title>, used as-is (not run through the layout's
+   * "%s — Touseef Zahid" template). Every title leads with the name, the one
+   * phrase each page should rank for, then says what the page is.
+   */
   title?: string;
   description: string;
   path: string;
   ogTitle: string;
+  /** An og:video for the page's own video, if it has one. */
+  video?: { url: string; width: number; height: number };
 }): Metadata {
   // Next runs with the default `trailingSlash: false`, so "/about" is the one
   // true form and "/about/" 308s to it. Canonical and og:url must be that same
   // string; only the home page carries the bare trailing slash.
   const canonical = path === "" ? "/" : path;
   const url = canonicalUrl(path);
-  // The share card lives in app/opengraph-image.tsx. Next attaches it to the
-  // home page only: an inner route that sets its own `openGraph` object loses
-  // the inherited image, so /about, /faq and the rest shipped with no
-  // og:image or twitter:image. Point them at the same card explicitly (the
-  // home page keeps the file convention's own, fingerprinted tag).
-  const images =
-    path === ""
-      ? undefined
-      : [
-          {
-            url: "/opengraph-image",
-            width: 1200,
-            height: 630,
-            alt: `${site.name} — ${site.role}`,
-          },
-        ];
   return {
-    ...(title ? { title } : {}),
+    ...(title ? { title: { absolute: title } } : {}),
     description,
     alternates: { canonical },
     openGraph: {
@@ -71,13 +65,12 @@ export function pageMeta({
       locale: site.locale,
       title: ogTitle,
       description,
-      ...(images ? { images } : {}),
+      ...(video ? { videos: [{ ...video, type: "video/mp4" }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
-      ...(images ? { images } : {}),
     },
   };
 }
@@ -165,6 +158,8 @@ function personNode() {
     // sameAs on getgrowthnexus.com and onemanprophecy.com, this is what tells
     // Google and answer engines that all three describe one entity.
     sameAs: [...links.profiles],
+    // The intro video on /about is about this person.
+    subjectOf: { "@id": `${canonicalUrl("/about")}#video` },
   };
 }
 
@@ -267,5 +262,97 @@ export function pressPageGraph(
       copyrightHolder: { "@id": `${site.url}/#person` },
       creditText: site.name,
     })),
+  };
+}
+
+/**
+ * VideoObject for the intro video on /about (its watch page). Every field
+ * Google lists for video rich results is filled: name, description,
+ * thumbnailUrl, uploadDate, duration, contentUrl. The transcript is the
+ * on-screen text, which is also visible on the page.
+ */
+export function videoGraph(path: string) {
+  const v = introVideo;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${canonicalUrl(path)}#video`,
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: [canonicalUrl(v.poster)],
+    uploadDate: `${v.uploadDate}T00:00:00+05:00`,
+    duration: v.duration,
+    contentUrl: canonicalUrl(v.src),
+    width: v.width,
+    height: v.height,
+    inLanguage: "en",
+    transcript: v.transcript.join(" "),
+    isFamilyFriendly: true,
+    about: personNode(),
+    creator: { "@id": `${site.url}/#person` },
+    publisher: { "@id": `${site.url}/#person` },
+    associatedMedia: {
+      "@type": "MediaObject",
+      contentUrl: canonicalUrl(v.verticalSrc),
+      encodingFormat: "video/mp4",
+      width: 1080,
+      height: 1920,
+      name: `${v.title} (vertical)`,
+    },
+  };
+}
+
+/**
+ * The selected work on the home page as an ItemList of CreativeWorks, each
+ * credited to the Person. Ties every product name to the entity, so a search
+ * for "ShipEast" or "VoxEdge" plus the name lands here.
+ */
+export function workListGraph() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${site.url}/#work`,
+    name: `Selected work by ${site.name}`,
+    itemListElement: work.map((w, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: w.product,
+        description: w.alt,
+        genre: w.tag,
+        url: w.href,
+        image: canonicalUrl(w.thumb),
+        creator: { "@id": `${site.url}/#person` },
+        contributor: {
+          "@type": "Role",
+          roleName: w.role,
+          contributor: { "@id": `${site.url}/#person` },
+        },
+      },
+    })),
+  };
+}
+
+/**
+ * A typed WebPage for the routes that had only a breadcrumb: /career
+ * (AboutPage) and /get-in-touch (ContactPage). `about` carries the full Person
+ * node for the same reason profilePageGraph does.
+ */
+export function typedPageGraph(
+  type: "AboutPage" | "ContactPage",
+  path: string,
+  name: string,
+  description: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${canonicalUrl(path)}#webpage`,
+    url: canonicalUrl(path),
+    name,
+    description,
+    isPartOf: websiteNode(),
+    about: personNode(),
   };
 }

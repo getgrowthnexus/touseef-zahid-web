@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbGraph, pageMeta } from "@/lib/seo";
+import { breadcrumbGraph, typedPageGraph, pageMeta } from "@/lib/seo";
 import { now } from "@/content/now";
 import { channels } from "@/content/links";
 
+const contactDescription =
+  "One clear way in. Contact Touseef Zahid — Entrepreneur & Lead Developer in Rahim Yar Khan, Pakistan — by email or through the form.";
+
 export const metadata: Metadata = pageMeta({
-  title: "Get in touch",
-  ogTitle: "Get in touch — Touseef Zahid",
+  title: "Contact Touseef Zahid — Get in touch",
+  ogTitle: "Contact Touseef Zahid",
   path: "/get-in-touch",
   description:
-    "One clear way in. Contact Touseef Zahid — Entrepreneur & Lead Developer in RYK, PK — by email or through the form.",
+    contactDescription,
 });
 
 // /get-in-touch — the heading and response note, then the form (a card)
@@ -19,6 +22,9 @@ export default function GetInTouchPage() {
   return (
     <>
       <JsonLd data={breadcrumbGraph("Get in touch", "/get-in-touch")} />
+      <JsonLd
+        data={typedPageGraph("ContactPage", "/get-in-touch", "Contact Touseef Zahid", contactDescription)}
+      />
 
       <section aria-labelledby="desk-heading" className="page section pt-[clamp(2.5rem,6vw,5rem)]">
         <div className="max-w-measure">

@@ -15,7 +15,7 @@ export default function Intro() {
         <div className="flex flex-wrap items-center gap-4">
           <Image
             src={site.portraitCrop}
-            alt=""
+            alt="Portrait of Touseef Zahid"
             width={64}
             height={64}
             priority

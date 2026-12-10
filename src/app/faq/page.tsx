@@ -5,7 +5,7 @@ import { breadcrumbGraph, faqPageGraph, pageMeta } from "@/lib/seo";
 import { faqs } from "@/content/faq";
 
 export const metadata: Metadata = pageMeta({
-  title: "Questions & answers",
+  title: "Who is Touseef Zahid? — Questions & Answers",
   ogTitle: "Who is Touseef Zahid? — Questions & answers",
   path: "/faq",
   description:
