@@ -107,4 +107,4 @@ Portrait: `touseef-zahid-portrait.jpg` stays untouched (press kit and schema ref
 
 All copy (verified by `npm run check` against `scripts/copy-inventory.json`), every route, metadata builder, canonical/OG/Twitter tags, JSON-LD graphs, sitemap, robots, manifest route, llms.txt, CSP and security headers, apex→www redirect, contact server action (Zod → Turnstile → rate limit → Resend), Hostinger build config. No analytics existed; none added. No new runtime dependencies.
 
-Deliberately dropped (decorative, not copy): section numbers "01 — …", the labels "Masthead", "The desk", "The form", "Portrait", and the phone-only "TZ" monogram.
+Deliberately dropped (decorative, not copy): section numbers "01 — …", the labels "Masthead", "The desk", "The form", "Portrait", "Instruments" (the heading "The instruments." stays), the duplicate title-case "The Ledger", and the phone-only "TZ" monogram. Each is listed with its reason in scripts/copy-inventory.json → allowedRemovals.

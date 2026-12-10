@@ -5,6 +5,20 @@
 **Repo:** new, standalone. This is **not** a page inside Growth Nexus and must never share its codebase, its tokens, or its look.
 **Written:** 27 July 2026
 
+> **Superseded in part — December 2026 redesign.** The look described in this brief
+> (ink / paper / brass palette, Instrument Serif + Inter Tight + JetBrains Mono,
+> numbered sections with a different mechanic each, grain overlay — §4 Design system,
+> §5–§8 page layouts) was replaced by the "Quiet studio" design. **The current design
+> source of truth is [docs/design-spec.md](docs/design-spec.md)**; tokens live in
+> `src/lib/tokens.ts` and `src/app/globals.css` only. Do not restore the old palette,
+> fonts or section mechanics — `npm run check` fails if retired colours or fonts return.
+>
+> Still in force: the stack, the performance budget (§10), the Growth Nexus divergence
+> rule (§2), and the copy rules (§1) — with one owner decision: the live title is
+> **"Entrepreneur & Lead Developer"**, chosen by the owner, and it overrides the
+> "never write founder/entrepreneur" lines below. Copy changes need the owner's approval;
+> `scripts/copy-inventory.json` guards the existing words.
+
 ---
 
 ## 0. Read this first (for the AI building it)

@@ -1,5 +1,7 @@
 # touseefzahid.com — End-to-End Audit & Recommendations
 
+> **Note (December 2026):** this audit predates the "Quiet studio" redesign. Findings about the old ink/paper/brass visuals (slabs, grain, brass marks) no longer apply; see [docs/design-spec.md](docs/design-spec.md). Engineering findings (CSP, form, SEO) still stand.
+
 **Audited:** 2026-07-28 · **Stack:** Next.js 16.2.9 (webpack), React 19, Tailwind v4, Resend, Zod · **Scope:** every page, component, asset, SEO/schema/LLM surface, security, mobile + desktop.
 
 **Verdict:** the engineering is genuinely good — clean token system, one keyframe layer, zero third parties by default, tight CSP, static generation, real reduced-motion support. It does **not** read as "vibe-coded" at the architecture level. But there are a handful of **ship-blockers that will absolutely embarrass you the moment a client opens the link** — chief among them literal `TODO(owner)` text rendering live on `/career`, a CV download that 404s, and a contact form that is currently an open spam relay. Fix the P0 list and this site punches well above a typical personal site.
