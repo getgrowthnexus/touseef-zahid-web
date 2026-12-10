@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Masthead from "@/components/home/Masthead";
-import Currently from "@/components/home/Currently";
+import Intro from "@/components/home/Intro";
 import Work from "@/components/home/Work";
 import Method from "@/components/home/Method";
 import Ledger from "@/components/home/Ledger";
+import Currently from "@/components/home/Currently";
 import Contact from "@/components/home/Contact";
-import Rule from "@/components/Rule";
-import FullBleedFigure from "@/components/FullBleedFigure";
+import PhotoBand from "@/components/PhotoBand";
 import JsonLd from "@/components/JsonLd";
 import { pageMeta, personWebsiteGraph } from "@/lib/seo";
 
-// Server component: owns metadata + JSON-LD (§10). The six sections compose the
-// masthead page, each its own mechanic, separated by full-bleed rules or by the
-// colour break of an inverted slab.
+// Server component: owns metadata + JSON-LD. Sections run top to bottom on
+// one rhythm (docs/design-spec.md): intro, photo, work, method, ledger,
+// currently, contact.
 export const metadata: Metadata = pageMeta({
   // No `title`: the home page keeps the layout's default title, which is the
   // full "Touseef Zahid — Entrepreneur & Lead Developer" rather than the
@@ -27,18 +26,16 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={personWebsiteGraph()} />
-      <Masthead />
-      <Currently />
-      <Work />
-      <FullBleedFigure
+      <Intro />
+      <PhotoBand
         src="/img/home-band.jpg"
-        alt="A focused, monochrome workspace — desk, screen and keyboard"
+        alt="A calm desk by a window — a lamp, a laptop and a glass of matcha"
         caption="Fast, hand-built web work"
       />
-      <Rule />
+      <Work />
       <Method />
-      <Rule />
       <Ledger />
+      <Currently />
       <Contact />
     </>
   );
