@@ -4,8 +4,10 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Photo from "@/components/Photo";
 import JsonLd from "@/components/JsonLd";
+import IntroVideo from "@/components/IntroVideo";
+import { introVideo } from "@/content/video";
 import { site } from "@/lib/tokens";
-import { breadcrumbGraph, pageMeta, profilePageGraph } from "@/lib/seo";
+import { breadcrumbGraph, pageMeta, profilePageGraph, videoGraph } from "@/lib/seo";
 import {
   statement,
   portraitCaption,
@@ -16,11 +18,12 @@ import {
 } from "@/content/about";
 
 export const metadata: Metadata = pageMeta({
-  title: "About",
-  ogTitle: "About — Touseef Zahid",
+  title: "About Touseef Zahid — Developer & Founder of Growth Nexus",
+  ogTitle: "About Touseef Zahid",
   path: "/about",
   description:
-    "Touseef Zahid — developer, entrepreneur and founder of Growth Nexus. How I got here, the tools I trust, and the standard I build to.",
+    "Touseef Zahid — developer, entrepreneur and founder of Growth Nexus. A 30-second intro video, how I got here, the tools I trust and the standard I build to.",
+  video: { url: introVideo.src, width: introVideo.width, height: introVideo.height },
 });
 
 // /about — portrait + statement, the long version, the instruments (white
@@ -30,6 +33,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={breadcrumbGraph("About", "/about")} />
       <JsonLd data={profilePageGraph("/about")} />
+      <JsonLd data={videoGraph("/about")} />
 
       <section
         aria-labelledby="about-statement"
@@ -59,6 +63,15 @@ export default function AboutPage() {
             </h1>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="video-heading" className="page section">
+        <Reveal className="max-w-[56rem]">
+          <h2 id="video-heading" className="kicker">
+            Touseef Zahid, in 30 seconds
+          </h2>
+          <IntroVideo />
+        </Reveal>
       </section>
 
       <section aria-labelledby="long-heading" className="page section">

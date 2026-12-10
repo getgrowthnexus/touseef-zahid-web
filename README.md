@@ -41,3 +41,9 @@ the same mark by hand. The share image is `src/app/opengraph-image.tsx`.
 
 Band and "off the clock" photos are from Unsplash (credits in the design spec),
 self-hosted under `public/img` because the CSP only allows same-origin images.
+
+## Search
+
+The search plan, and the off-site steps that only the owner can take, are in
+[docs/SEO-PLAN.md](docs/SEO-PLAN.md). After a deploy that changes content, run
+`node scripts/indexnow.mjs` to ask Bing and other IndexNow engines to recrawl.

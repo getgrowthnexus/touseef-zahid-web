@@ -7,7 +7,7 @@ import { facts, longBio, pressImages, shortBio } from "@/content/press";
 import { links } from "@/content/links";
 
 export const metadata: Metadata = pageMeta({
-  title: "Press kit & bio",
+  title: "Touseef Zahid — Press Kit, Bio & Photos",
   ogTitle: "Touseef Zahid — Press kit & bio",
   path: "/press",
   description:

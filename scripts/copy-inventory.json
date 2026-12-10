@@ -7,7 +7,12 @@
   "Portrait": "decorative section label",
   "TZ": "phone-only monogram replaced by the full name",
   "The Ledger": "duplicate title-case section label; heading 'The ledger' stays",
-  "Instruments": "Small label above the heading \"The instruments.\", which stays. Dropped as a duplicate label (see docs/design-spec.md)."
+  "Instruments": "Small label above the heading \"The instruments.\", which stays. Dropped as a duplicate label (see docs/design-spec.md).",
+  "About — Touseef Zahid": "Page <title> rewritten to lead with the name for search (SEO pass, Dec 2026, at the owner's request: 'do the complete SEO'). See docs/SEO-PLAN.md.",
+  "Career — Touseef Zahid": "Page <title> rewritten to lead with the name for search (SEO pass, Dec 2026, at the owner's request: 'do the complete SEO'). See docs/SEO-PLAN.md.",
+  "Get in touch — Touseef Zahid": "Page <title> rewritten to lead with the name for search (SEO pass, Dec 2026, at the owner's request: 'do the complete SEO'). See docs/SEO-PLAN.md.",
+  "Questions & answers — Touseef Zahid": "Page <title> rewritten to lead with the name for search (SEO pass, Dec 2026, at the owner's request: 'do the complete SEO'). See docs/SEO-PLAN.md.",
+  "Press kit & bio — Touseef Zahid": "Page <title> rewritten to lead with the name for search (SEO pass, Dec 2026, at the owner's request: 'do the complete SEO'). See docs/SEO-PLAN.md."
  },
  "pages": {
   "/": [

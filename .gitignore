@@ -30,3 +30,6 @@ next-env.d.ts
 
 # vercel
 .vercel
+tools/video/node_modules
+tools/video/out
+tools/video/public

@@ -7,7 +7,7 @@ import Currently from "@/components/home/Currently";
 import Contact from "@/components/home/Contact";
 import PhotoBand from "@/components/PhotoBand";
 import JsonLd from "@/components/JsonLd";
-import { pageMeta, personWebsiteGraph } from "@/lib/seo";
+import { pageMeta, personWebsiteGraph, workListGraph } from "@/lib/seo";
 
 // Server component: owns metadata + JSON-LD. Sections run top to bottom on
 // one rhythm (docs/design-spec.md): intro, photo, work, method, ledger,
@@ -19,13 +19,14 @@ export const metadata: Metadata = pageMeta({
   path: "",
   ogTitle: "Touseef Zahid — Entrepreneur & Lead Developer",
   description:
-    "Personal site of Touseef Zahid — developer, entrepreneur and founder of Growth Nexus in RYK, PK. Fast, hand-built web software, shipped end to end.",
+    "Touseef Zahid is a developer, entrepreneur and the founder of Growth Nexus in Rahim Yar Khan, Pakistan. Fast, hand-built web software, shipped end to end.",
 });
 
 export default function HomePage() {
   return (
     <>
       <JsonLd data={personWebsiteGraph()} />
+      <JsonLd data={workListGraph()} />
       <Intro />
       <PhotoBand
         src="/img/home-band.jpg"
