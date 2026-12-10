@@ -6,7 +6,8 @@
   "The form": "decorative section label",
   "Portrait": "decorative section label",
   "TZ": "phone-only monogram replaced by the full name",
-  "The Ledger": "duplicate title-case section label; heading 'The ledger' stays"
+  "The Ledger": "duplicate title-case section label; heading 'The ledger' stays",
+  "Instruments": "Small label above the heading \"The instruments.\", which stays. Dropped as a duplicate label (see docs/design-spec.md)."
  },
  "pages": {
   "/": [

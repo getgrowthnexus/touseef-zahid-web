@@ -54,6 +54,9 @@ const decode = (s) =>
 function textOf(html) {
   const body = html
     .replace(/<(script|style|noscript|template)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    // Inline elements join their neighbours; block boundaries become a space.
+    .replace(/<\/?(em|strong|b|i|span|a|wbr|small|abbr|code)\b[^>]*>/gi, "")
     .replace(/<[^>]+>/g, " ");
   return decode(body).replace(/\s+/g, " ").trim();
 }
@@ -74,10 +77,12 @@ const pages = Object.fromEntries(
 
 /* ------------------------------------------------------------ 1. copy */
 const inventory = JSON.parse(readFileSync(join(root, "scripts/copy-inventory.json"), "utf8"));
+const allowed = new Set(Object.keys(inventory.allowedRemovals ?? {}));
 for (const [route, strings] of Object.entries(inventory.pages)) {
   const text = textOf(pages[route]);
   // <title> is in <head>; include it so titles are guarded too.
   for (const s of strings) {
+    if (allowed.has(s)) continue; // removed on purpose, reason recorded
     if (!text.includes(s)) fail("copy", `${route}: missing "${s}"`);
   }
 }
@@ -102,7 +107,11 @@ for (const [route, html] of Object.entries(pages)) {
     const href = decode(raw);
     if (/^(https?:|mailto:|tel:)/.test(href)) continue;
     const [pathPart, hash] = href.split("#");
-    const target = pathPart === "" ? route : pathPart.replace(/\/$/, "") || "/";
+    if (pathPart === "") {
+      if (hash && !ids[route].has(hash)) fail("links", `${route}: anchor "${href}" has no matching id`);
+      continue;
+    }
+    const target = pathPart.replace(/\/$/, "") || "/";
     const isFile = existsSync(join(root, "public", target));
     if (!known.has(target) && !extraRoutes.includes(target) && !isFile) {
       fail("links", `${route}: link to unknown "${href}"`);
