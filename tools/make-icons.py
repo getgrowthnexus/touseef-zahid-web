@@ -4,48 +4,36 @@
 Pure stdlib: exact analytic coverage rasteriser for axis-aligned rects,
 zlib-based PNG writer, BMP-entry ICO writer (widest compatibility).
 """
-import struct, zlib
+import struct, zlib  # noqa: E401
 
-PAPER = (0xF7, 0xF5, 0xF0)
-INK   = (0x0A, 0x0A, 0x0A)
-BRASS = (0xB4, 0x92, 0x4C)
+import os, re
 
-# Source geometry in the 32-unit viewBox of src/app/icon.svg.
+
+def _token(name):
+    """Read a colour from src/lib/tokens.ts, the one token source."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = open(os.path.join(here, "..", "src", "lib", "tokens.ts")).read()
+    m = re.search(name + r':\s*"#([0-9A-Fa-f]{6})"', src)
+    h = m.group(1)
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+GROUND = _token("accent")  # deep green tile
+MARK = _token("canvas")    # the T, in the page colour
+
+# Source geometry in the 32-unit viewBox of public/icon.svg: a plain sans T,
+# centred. The ground fills the whole tile (painted first in render()).
 SVG_RECTS = [
-    (6, 7, 20, 3.1, INK),        # top bar
-    (6, 7, 2.1, 4.8, INK),       # left end serif
-    (23.9, 7, 2.1, 4.8, INK),    # right end serif
-    (14.35, 10, 3.3, 13.4, INK), # stem
-    (11, 22.3, 10, 2.5, INK),    # base serif
-    (6, 27.3, 20, 1.4, BRASS),   # brass rule
+    (8, 8, 16, 3.5, MARK),       # bar
+    (14.25, 11.5, 3.5, 12.5, MARK),  # stem
 ]
 
-# Hand-tuned small-size grids. Every edge lands on a whole pixel, so nothing is
-# anti-aliased: at 16-48px the source geometry's fractional edges (3.1, 3.3,
-# 1.4) render as grey half-pixels and the mark goes soft exactly where it is
-# viewed smallest. At 16px the end serifs are also dropped — they are sub-pixel
-# there — and the strokes thickened so the T still reads in a tab or SERP row.
+# Hand-tuned small-size grids: every edge on a whole pixel, so the mark stays
+# crisp in a browser tab instead of going soft on half-pixels.
 SNAPPED = {
-    16: [
-        (2, 3, 12, 2, INK),    # top bar
-        (7, 5, 2, 7, INK),     # stem
-        (5, 11, 6, 2, INK),    # base serif
-        (2, 14, 12, 1, BRASS), # brass rule
-    ],
-    32: [
-        (6, 7, 20, 3, INK),
-        (6, 10, 2, 2, INK), (24, 10, 2, 2, INK),
-        (14, 10, 4, 12, INK),
-        (11, 22, 10, 3, INK),
-        (6, 27, 20, 2, BRASS),
-    ],
-    48: [
-        (9, 10, 30, 5, INK),
-        (9, 15, 3, 3, INK), (36, 15, 3, 3, INK),
-        (21, 15, 6, 20, INK),
-        (16, 33, 16, 4, INK),
-        (9, 41, 30, 2, BRASS),
-    ],
+    16: [(3, 3, 10, 2, MARK), (7, 5, 2, 8, MARK)],
+    32: [(8, 8, 16, 4, MARK), (14, 12, 4, 12, MARK)],
+    48: [(12, 12, 24, 5, MARK), (21, 17, 6, 19, MARK)],
 }
 
 
@@ -58,7 +46,7 @@ def coverage(px, py, x, y, w, h):
 
 def render(size, rects, scale):
     """Painter's algorithm over `rects` (in source units) at `size` px."""
-    buf = [list(PAPER) for _ in range(size * size)]
+    buf = [list(GROUND) for _ in range(size * size)]
     for (x, y, w, h, col) in rects:
         x, y, w, h = x * scale, y * scale, w * scale, h * scale
         for py in range(max(0, int(y)), min(size, int(y + h) + 1)):
@@ -127,3 +115,5 @@ if __name__ == "__main__":
     for s in (96, 192, 512):
         n = write_png(f"{pub}/icon-{s}.png", s, icon(s))
         print(f"icon-{s}.png  {n} bytes")
+    n = write_png(f"{pub}/apple-touch-icon.png", 180, icon(180))
+    print(f"apple-touch-icon.png  {n} bytes")

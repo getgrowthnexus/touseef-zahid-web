@@ -15,22 +15,20 @@ export default function manifest(): MetadataRoute.Manifest {
       "Personal site of Touseef Zahid — Entrepreneur & Lead Developer. Fast, hand-built web work.",
     start_url: "/",
     display: "standalone",
-    background_color: color.paper,
-    theme_color: color.ink,
+    background_color: color.canvas,
+    theme_color: color.canvas,
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
       { src: "/icon-96.png", type: "image/png", sizes: "96x96" },
       { src: "/icon-192.png", type: "image/png", sizes: "192x192" },
-      // `purpose: "any"`, not "maskable": the mark is drawn edge-to-edge, and
-      // the brass rule runs from 18% to 82% width — a maskable safe zone is the
-      // centre 80% circle, which would clip both ends of the rule on Android.
-      // Claiming maskable without the padding to back it up is how logos end up
-      // cropped on home screens.
+      // The green ground fills the tile and the T sits well inside the centre
+      // 80% circle, so the same file is safe for "any" and "maskable".
+      { src: "/icon-512.png", type: "image/png", sizes: "512x512", purpose: "any" },
       {
         src: "/icon-512.png",
         type: "image/png",
         sizes: "512x512",
-        purpose: "any",
+        purpose: "maskable",
       },
     ],
   };
