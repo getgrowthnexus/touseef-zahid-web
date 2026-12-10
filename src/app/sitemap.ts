@@ -18,7 +18,7 @@ const lastModified = {
   "/about": "2026-11-09",
   "/career": "2026-11-09",
   "/get-in-touch": "2026-07-28",
-  "/faq": "2026-11-09",
+  "/faq": "2026-12-10",
   "/press": "2026-11-09",
 } as const;
 

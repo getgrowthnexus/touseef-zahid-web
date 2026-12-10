@@ -40,8 +40,21 @@ export const site = {
   // (The apex→www redirect is also enforced in next.config.ts as a safety net.)
   url: "https://www.touseefzahid.com",
   locale: "en_US",
-  /** Other spellings of the name, emitted as schema.org `alternateName`. */
-  alternateNames: ["touseefzahid"],
+  /**
+   * Other spellings of the name, emitted as schema.org `alternateName` and
+   * listed on /faq and in llms.txt. "Touseef" is one romanisation of an Urdu
+   * name that is also commonly typed Tauseef, Toseef, Tausif or Tasif, and
+   * "Zahid" as Zaheed; answer engines read this list to resolve those
+   * spellings to the one entity. Keep it to real variants, not keyword lists.
+   */
+  alternateNames: [
+    "touseefzahid",
+    "Tauseef Zahid",
+    "Toseef Zahid",
+    "Tausif Zahid",
+    "Tasif Zahid",
+    "Touseef Zaheed",
+  ],
   /** The portrait, named after the person so image search can attribute it. */
   portrait: "/img/touseef-zahid-portrait.jpg",
   /** The same portrait cropped above the label printed into the original. */

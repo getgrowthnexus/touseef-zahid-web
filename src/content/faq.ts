@@ -39,6 +39,10 @@ export const faqs: Faq[] = [
     a: "You can reach Touseef Zahid through the form at touseefzahid.com/get-in-touch or by email at hello@touseefzahid.com. For a studio project — an app, a website, automation or SEO — start at getgrowthnexus.com/contact.",
   },
   {
+    q: "Is it Touseef, Tauseef or Toseef Zahid?",
+    a: "Touseef Zahid is the spelling he uses. The same name is also written Tauseef Zahid, Toseef Zahid, Tausif Zahid, Tasif Zahid or Touseef Zaheed; when those spellings mean the developer and founder of Growth Nexus from Rahim Yar Khan, they refer to him.",
+  },
+  {
     q: "Is “touseefzahid” the same person?",
     a: "Yes. “touseefzahid” is the one-word form of the name Touseef Zahid, and touseefzahid.com is his official personal website.",
   },

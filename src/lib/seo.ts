@@ -44,6 +44,22 @@ export function pageMeta({
   // string; only the home page carries the bare trailing slash.
   const canonical = path === "" ? "/" : path;
   const url = canonicalUrl(path);
+  // The share card lives in app/opengraph-image.tsx. Next attaches it to the
+  // home page only: an inner route that sets its own `openGraph` object loses
+  // the inherited image, so /about, /faq and the rest shipped with no
+  // og:image or twitter:image. Point them at the same card explicitly (the
+  // home page keeps the file convention's own, fingerprinted tag).
+  const images =
+    path === ""
+      ? undefined
+      : [
+          {
+            url: "/opengraph-image",
+            width: 1200,
+            height: 630,
+            alt: `${site.name} — ${site.role}`,
+          },
+        ];
   return {
     ...(title ? { title } : {}),
     description,
@@ -55,11 +71,13 @@ export function pageMeta({
       locale: site.locale,
       title: ogTitle,
       description,
+      ...(images ? { images } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
+      ...(images ? { images } : {}),
     },
   };
 }
