@@ -23,7 +23,8 @@ export async function submitContact(
 ): Promise<ContactState> {
   // Honeypot: a hidden field no human fills. If it has a value it's a bot —
   // report success so the bot learns nothing, and send nothing.
-  if ((formData.get("company") as string)?.trim()) {
+  const company = formData.get("company");
+  if (typeof company === "string" && company.trim()) {
     return {
       ok: true,
       message: "Got it — a reply will follow as soon as possible.",
