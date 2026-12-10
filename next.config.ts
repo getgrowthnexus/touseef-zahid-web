@@ -14,17 +14,20 @@ const isDev = process.env.NODE_ENV === "development";
 
 // Cloudflare Turnstile (§8.2) is the only optional third party. It is loaded
 // ONLY when a site key is configured, so a default deploy still makes zero
-// third-party requests; these allowances simply let it work once turned on.
-const turnstile = "https://challenges.cloudflare.com";
+// third-party requests. The CSP allows its origin only in a build where the
+// site key is set (NEXT_PUBLIC_* is inlined at build time, so the two agree).
+const turnstile = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  ? " https://challenges.cloudflare.com"
+  : "";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${turnstile}${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${turnstile}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  `connect-src 'self' ${turnstile}`,
-  `frame-src ${turnstile}`,
+  `connect-src 'self'${turnstile}`,
+  `frame-src ${turnstile ? turnstile.trim() : "'none'"}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -39,8 +42,10 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value:
+      "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
   },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
@@ -48,6 +53,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Don't advertise the framework in an X-Powered-By header.
+  poweredByHeader: false,
   // Hostinger shared hosting caps how many processes an account can run, so
   // the build compiles in the main process with a single static-gen worker.
   experimental: {
